@@ -1,0 +1,34 @@
+# Agrim Sharma
+
+> Personal site of Agrim Sharma, a creative, AI-forward engineer in Toronto who is building offline and decentralized tools for Mars. He studies Computer Engineering at the University of Toronto and graduates in April 2027.
+
+The site is one page at https://agrimshar.com/. Each link below is a section of that page. Agrim comes up with ideas and builds them, mostly with AI agents he designs himself. Data engineering is his work experience, not his focus.
+
+## Sections
+
+- [Mars](https://agrimshar.com/#mars): Why he builds for Mars, where the nearest data center is 3 to 22 light-minutes away. Also Mars Autonomy Labs, his own engineering program drafted in December 2026, with Mars Scout (an autonomous drone), Mars Mesh (decentralized robot networking), Mars Vision (mapping and perception) and a first build called Jamlog (a pipeline for drone flight logs). Nothing has flown yet.
+- [HIYP](https://agrimshar.com/#hiyp): His capstone, pronounced "hip". A wearable survival system that works with no signal. An ESP32-S3 reads body and air sensors, a Radxa Rock 5B+ runs the model on the device, and it answers by voice from a survival knowledge base. In progress, 2026 to 2027.
+- [Building with AI](https://agrimshar.com/#ai): A coding agent of eight Claude Code skills that all 12 engineers on his team at Flipp adopted, The Wartime Report, agentpkg, an offline local agent, and a seminar talk at the University of Toronto.
+- [Projects](https://agrimshar.com/#projects): Go Out, Trust Mesh, Little Eyes, Sentinel-2 Satellite Warehouse, PolicyCraft, Real-Time Card Fraud Detection, GIS Mapper and a merged pull request to terax-ai.
+- [Experience](https://agrimshar.com/#experience): Data Engineer at Flipp (May 2025 to Sep 2026), Data Engineering Intern at Westlake Pipe and Fittings (Jan to Aug 2024), and a BASc in Computer Engineering at the University of Toronto (2022 to April 2027).
+- [Background](https://agrimshar.com/#record): Roles, education and awards, including President of the U of T ECE Club.
+- [Skills](https://agrimshar.com/#skills): AI agent tooling, local LLMs, Python, TypeScript, React Native, embedded hardware, and data tools such as Spark, Databricks, Kafka and Airflow.
+- [Older projects](https://agrimshar.com/#archive): Fourteen earlier builds from school and for fun, mostly operating systems, networking and embedded work.
+- [Notes](https://agrimshar.com/#notes): Dated personal notes, unedited, on local AI models, building with AI, and his capstone.
+- [Contact](https://agrimshar.com/#contact): Email, LinkedIn, GitHub and Discord.
+
+## Project links
+
+- [Go Out](https://www.gooutapp.site/): An iOS venue discovery app with a live crowd heatmap, friend activity and RSVPs. 1,000+ venues in 3 cities.
+- [The Wartime Report](https://thewartimereport.com): A daily briefing on the 2026 Iran war, researched and written by a pipeline of Claude agents.
+- [agentpkg](https://github.com/agrimshar/agentpkg): Write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.
+- [Sentinel-2 Satellite Warehouse](https://github.com/agrimshar/s2-warehouse): Vegetation per H3 cell over the Toronto region from 200 satellite scenes.
+- [Real-Time Card Fraud Detection](https://github.com/agrimshar/fraud_detection_pipeline_realtime): A streaming pipeline that flags fraud 8 seconds p95 after each transaction at 4,000 events a second.
+- [PolicyCraft](https://policycraft.cloud): A legal document generator, live with payments.
+- [GIS Mapper](https://github.com/agrimshar/ArcGIS-Mapper): A C++ map application with A* routing and a travelling salesman solver.
+
+## Contact
+
+- Email: agrimshars@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/agrimshar)
+- [GitHub](https://github.com/agrimshar)
