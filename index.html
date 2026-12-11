@@ -632,6 +632,9 @@ ul,ol{padding:0;list-style:none}
 .note-in{overflow:hidden;min-height:0;padding-left:calc(250px + var(--space-5));max-width:calc(250px + var(--space-5) + 42em)}
 .note-in p{font-size:17px;line-height:1.7;color:#d6d0c8;padding-bottom:var(--space-4)}
 .note-in p:last-child{padding-bottom:var(--space-7)}
+.note-in .note-link{font:400 12px/1.5 var(--font-mono)}
+.note-in .note-link a{color:var(--ash)}
+.note-in .note-link a:hover{color:var(--ink)}
 /* closed by default once script runs. The row opens by growing its grid track, and the paragraphs rise in one after another. */
 .js .note-head .note-x{display:block}
 .js .note-body{grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.3,1,.3,1)}
@@ -652,7 +655,8 @@ html:not(.js) .note-x,html:not(.js) .note-tease{display:none}
   <h2 class="h2">Notes</h2>
   <p class="lede">I don't really take notes, but I want to start documenting my thoughts and ideas. Might as well document them publicly. What's the worst that could happen?</p>
   <div class="notes">
-      <!-- To add a note: copy one <article class="note"> block and put it first. Change the id, the aria-controls and body id to match, the date, and the one-line teaser. -->
+      <!-- Notes are generated. To add one, create _notes/YYYY-MM-DD.md and run python3 _tools/build_notes.py -->
+      <!-- notes:start -->
       <article class="note" id="note-2026-09-27">
         <h3><button class="note-head" type="button" aria-expanded="false" aria-controls="note-2026-09-27-body"><time datetime="2026-09-27">September 27, 2026</time><span class="note-tease">It's been a while since I updated this.</span><span class="note-x" aria-hidden="true"></span></button></h3>
         <div class="note-body" id="note-2026-09-27-body"><div class="note-in">
@@ -660,6 +664,7 @@ html:not(.js) .note-x,html:not(.js) .note-tease{display:none}
           <p>A lot has happened since I last wrote, and it's currently 6:00AM, so I won't be going into extreme detail, but my work term finished and I'm back in school to now finish up my last year. School is much, much busier than work. I don't mind the engineering grind, but I gotta say, taking all of these classes is definitley not necessary. Feels like a waste of money tbh, but it is what it is. I've been grinding and working on my data skills as well, and now I'm ready to head back into the market and search for a job once I graduate. Hopefully I land something good.</p>
           <p>The one good thing about school that I'm excited about though is my capstone project. We're building a shirt that has AI embedded inside of it. It's a cool idea that I had after I nearly died hiking in Switzerland, and I really want to see how this project turns out... If it goes well, maybe I could start a company? Well, let's see how it goes.</p>
           <p>Oh and btw, I got an M5 Max Macbook Pro! I've been able to run some stronger abliterated local ai models, and I'm having a lot of fun getting uncensored responses to my ideas and questions. I can only imagine how much power the big labs have with the uncensored versions of their models.</p>
+          <p class="note-link"><a href="https://agrimshar.com/notes/2026-09-27/">Open this note on its own page</a></p>
         </div></div>
       </article>
       <article class="note" id="note-2026-03-30">
@@ -671,6 +676,7 @@ html:not(.js) .note-x,html:not(.js) .note-tease{display:none}
           <p>But I do understand that solely depending on AI can build fragile, slow, and insecure systems. If you vibe code harde enough, and your context is nearly maxed out, any button that is created could potentially drop your entire database. That's why understanding how the AI works, and optimizing for AI development is also important. Techincal knowledge also does come in very handy. Understanding the tools and systems you're using/building is vital. As long as you know what the right tool/framework/architecture is good for the job, and you know how to debug and quality test your product (which takes the longest time), I think products will come out fine. And with AIs getting even better, and as you learn to give the AI clearer instructions, this testing time will also reduce.</p>
           <p>Anyways, I love AI because a lot of my ideas can come to life. It's still a lot of time and effort (and money), but it's a lot easier now, which I appreciate</p>
           <p>PS: I pasted my thoughts into chatgpt, and it gave me this insight: "Instead of caring about implementation details, care about failure modes." I shoud always have a security mindset first when developing AI. Asking questions like: What’s the worst thing this system could accidentally do? How easy is it to detect when it breaks? How reversible are my mistakes? Because of my interest in security, I think I've sort of been doing this unintentionally, but now I realized how important it is to vibe code with a 'prevent failure first' mindeset. Thanks chatgpt!</p>
+          <p class="note-link"><a href="https://agrimshar.com/notes/2026-03-30/">Open this note on its own page</a></p>
         </div></div>
       </article>
       <article class="note" id="note-2026-01-04">
@@ -678,8 +684,10 @@ html:not(.js) .note-x,html:not(.js) .note-tease{display:none}
         <div class="note-body" id="note-2026-01-04-body"><div class="note-in">
           <p>This is my first note. I wanted to make it because I saw that I could download an entire AI model to my computer and run it offline/locally. I know I'm pretty late to this, but better late than never. This seems like a really cool idea because in the case that the internet or power grid goes offline, I can still use my model to answer any questions I have (assuming that I have power). I know for a fact that I wouldn't surive out in the wild without internet, but having a local model could definitly guide me in the right direction. Hopefully, my odds of survival would go up.</p>
           <p>Though, in the case that the world doesn't end, I do think it's still pretty cool have your own model running locally, kind of like having a true personal assistant that doesn't intrude on my privacy. I could use it offline, have it more private and secure, and tune it just for me. There are also uncensored models, which would give me more freedom to use it for whatever I want. Maybe I could pack a model (or multiple) into a small device and use it as a wearable assistant. Imagine all the possibilties that could come from that.</p>
+          <p class="note-link"><a href="https://agrimshar.com/notes/2026-01-04/">Open this note on its own page</a></p>
         </div></div>
       </article>
+      <!-- notes:end -->
   </div>
 </section>
 

@@ -27,6 +27,12 @@ The site is one page at https://agrimshar.com/. Each link below is a section of 
 - [PolicyCraft](https://policycraft.cloud): A legal document generator, live with payments.
 - [GIS Mapper](https://github.com/agrimshar/ArcGIS-Mapper): A C++ map application with A* routing and a travelling salesman solver.
 
+## Notes
+
+- [September 27, 2026](https://agrimshar.com/notes/2026-09-27/): It's been a while since I updated this.
+- [March 30, 2026](https://agrimshar.com/notes/2026-03-30/): I just released my first public project.
+- [January 4, 2026](https://agrimshar.com/notes/2026-01-04/): This is my first note.
+
 ## Contact
 
 - Email: agrimshars@gmail.com
