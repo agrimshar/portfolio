@@ -1205,7 +1205,7 @@ function email(){
     };
     a.addEventListener('click',e=>{
       e.preventDefault();
-      const ok=legacy(addr);try{a.focus({preventScroll:true})}catch(_){}
+      const ok=legacy(addr);if(e.detail===0){try{a.focus({preventScroll:true})}catch(_){}}   /* give focus back only for keyboard use, so taps and clicks show no focus ring */
       const to=a.dataset.goto&&$(a.dataset.goto);if(to)to.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
       if(ok){show(true);return}
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(addr).then(()=>show(true),()=>show(false));else show(false);
