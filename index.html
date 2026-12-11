@@ -1,93 +1,1134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Agrim Sharma, data engineer and computer engineering student at the University of Toronto.">
-  <meta property="og:title" content="Agrim Sharma">
-  <meta property="og:description" content="Data engineer and computer engineering student at the University of Toronto.">
-  <meta property="og:image" content="https://agrimshar.com/me.jpg">
-  <meta property="og:url" content="https://agrimshar.com/">
-  <title>Agrim Sharma</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agrim Sharma</title>
+<meta name="claude:search" content="Personal site of Agrim Sharma, a creative, AI-forward engineer building offline infrastructure for Mars. A dark, framed single page with a Mars program, the HIYP wearable, AI agent work, projects, experience, skills and notes. Scroll and cursor effects include a liquid reveal, a particle planet, a 3D carousel and a physics playground.">
+<meta name="description" content="Agrim Sharma. A creative, AI-forward engineer building offline and decentralized tools for Mars.">
+<meta property="og:title" content="Agrim Sharma">
+<meta property="og:description" content="Engineer building for Mars.">
+<meta property="og:image" content="https://agrimshar.com/me.jpg">
+<meta property="og:url" content="https://agrimshar.com/">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0b0a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e4572e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Martian+Mono:wght@300..600&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':' boot')</script>
+<style>
+/* Agrim Sharma design system. One framed column, hairline rules with survey ticks, everything drawn in dots.
+   Two worlds, two hues: earth = shipped and present, oxide = Mars and in progress. Single dark theme by choice. */
+:root{
+  --void:#0c0b0a; --surface:#141210; --raised:#1d1a17; --rule:#2a2622; --border:#6e655c;
+  --ink:#f3efe9; --ash:#9a938b; --dust:#6f6861;
+  --oxide:#e4572e; --oxide-bright:#ff7a4d; --oxide-deep:#7c2a12;
+  --earth:#7fa6b8; --earth-deep:#2c4652; --go:#6fd58e;
+  --font-sans:"Host Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:72px; --space-9:120px;
+  --radius-sm:2px; --radius-md:6px; --radius-lg:10px;
+  --frame:1240px; --gutter:48px; --nav:56px;
+  color-scheme:dark;
+}
+@media (max-width:820px){:root{--gutter:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--void);overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--ink);font:400 16px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration-color:var(--border);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--oxide)}
+:focus-visible{outline:2px solid var(--oxide-bright);outline-offset:3px;border-radius:var(--radius-sm)}
+::selection{background:var(--oxide);color:var(--void)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+.mono{font:400 12px/1.5 var(--font-mono);letter-spacing:-.01em;color:var(--ash);font-variant-numeric:tabular-nums}
+.frame{max-width:var(--frame);margin:0 auto;border-inline:1px solid var(--rule);position:relative}
+.sec{position:relative;border-top:1px solid var(--rule);padding:var(--space-9) var(--gutter)}
+.tick::before,.tick::after{content:"";position:absolute;top:-6px;width:11px;height:11px;z-index:3;pointer-events:none;
+  background:linear-gradient(var(--border),var(--border)) center/100% 1px no-repeat,linear-gradient(var(--border),var(--border)) center/1px 100% no-repeat}
+.tick::before{left:-6px}.tick::after{right:-6px}
+@media (max-width:1270px){.tick::before,.tick::after{display:none}}
+.h2{font:400 clamp(32px,4.4vw,52px)/1.06 var(--font-sans);letter-spacing:-.03em;text-wrap:balance;max-width:18em}
+.lede{font-size:18px;line-height:1.6;color:var(--ash);max-width:34em;margin-top:var(--space-5)}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:var(--radius-md);font:500 14px/1 var(--font-sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--oxide);color:var(--void)}
+.btn-primary:hover{background:var(--oxide-bright)}
+.btn-quiet{border-color:var(--border);color:var(--ink);background:transparent}
+.btn-quiet:hover{border-color:var(--ink)}
+.chip{display:inline-block;font:400 11px/1 var(--font-mono);color:var(--earth);white-space:nowrap}
+.chip.building{color:var(--oxide-bright)}
+/* copy feedback: the label swaps to a drawn check and "Copied" in green, with one ring pulse */
+.cp-stack{display:inline-grid;align-items:center;justify-items:center}
+.cp-stack>span{grid-area:1/1;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:transform .4s cubic-bezier(.2,1.5,.4,1),opacity .18s}
+.cp-b{opacity:0;transform:translateY(80%) scale(.8);color:var(--go)}
+.cp-b svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16}
+.cp.copied .cp-a,.cp.shown .cp-a{opacity:0;transform:translateY(-80%) scale(.8)}
+.cp.copied .cp-b,.cp.shown .cp-b{opacity:1;transform:none}
+.cp.shown .cp-b{color:inherit}
+.cp.copied .cp-b svg{animation:cpTick .38s .1s cubic-bezier(.6,0,.2,1) forwards,cpPop .45s .1s cubic-bezier(.2,1.8,.4,1) backwards}
+.btn.cp{position:relative}
+.btn.cp.copied{background:var(--surface);border-color:var(--go)}
+.btn.cp.copied::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--go);pointer-events:none;animation:cpRing .7s ease-out forwards}
+@keyframes cpTick{to{stroke-dashoffset:0}}
+@keyframes cpPop{from{transform:scale(.3) rotate(-20deg)}}
+@keyframes cpRing{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.3,1.9)}}
+@media (prefers-reduced-motion:reduce){.cp-b svg{stroke-dashoffset:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* pinned scroll stages: plain blocks without script, sticky with it */
+.js:not(.rm) .pin{height:calc(var(--len,3)*100vh)}
+.js:not(.rm) .pin>.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+/* boot: the page opens from a thin line */
+#boot{display:none}
+.boot #boot{display:block;position:fixed;inset:0;z-index:100;pointer-events:none;--line:linear-gradient(90deg,transparent,var(--oxide) 22%,var(--oxide-bright) 50%,var(--oxide) 78%,transparent)}
+.boot #boot b,.boot #boot s{position:absolute;left:0;right:0;height:50.2%;background:var(--void);will-change:transform;animation:bootT 1.5s cubic-bezier(.77,0,.18,1) .95s forwards}
+.boot #boot b{top:0}.boot #boot s{bottom:0;animation-name:bootB}
+/* each half carries the light on its inner edge as it opens, so the line splits in two and fades */
+.boot #boot b::after,.boot #boot s::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--line);opacity:0;animation:bootE 1.5s cubic-bezier(.4,0,.2,1) .95s forwards}
+.boot #boot b::after{bottom:0}.boot #boot s::after{top:0}
+.boot #boot i{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:var(--line);transform:scaleX(0);animation:bootL .95s cubic-bezier(.65,0,.35,1) .1s forwards,bootF .01s linear .96s forwards}
+@keyframes bootL{to{transform:scaleX(1)}}
+@keyframes bootF{to{opacity:0}}
+@keyframes bootE{0%{opacity:1}55%{opacity:.7}100%{opacity:0}}
+@keyframes bootT{to{transform:translateY(-100.5%)}}
+@keyframes bootB{to{transform:translateY(100.5%)}}
+/* the page settles in behind the opening: the terrain eases back, then the words rise in order */
+.boot #liquid{animation:bootZ 2.6s cubic-bezier(.16,1,.3,1) .95s both}
+.boot .hero h1,.boot .hero .lede,.boot .hero-cta,.boot .hero-facts{animation:bootU 1.2s cubic-bezier(.16,1,.3,1) both}
+.boot .hero h1{animation-delay:1.3s}.boot .hero .lede{animation-delay:1.44s}.boot .hero-cta{animation-delay:1.56s}.boot .hero-facts{animation-delay:1.7s}
+.boot .nav{animation:bootN 1.1s cubic-bezier(.16,1,.3,1) 1.5s both}
+.boot .fab-btn{animation:bootP .7s cubic-bezier(.2,1.5,.4,1) 2s both}
+@keyframes bootZ{from{transform:scale(1.1)}}
+@keyframes bootU{from{opacity:0;transform:translateY(26px)}}
+@keyframes bootN{from{opacity:0;transform:translateY(-100%)}}
+@keyframes bootP{from{opacity:0;transform:scale(.3)}}
+</style>
 </head>
-
 <body>
-  <img src="me.jpg" alt="A picture of Agrim Sharma" height="200" />
-  <h1>Agrim Sharma</h1>
-  <p>Hi! I'm a data engineer and a fourth-year computer engineering student at the University of Toronto, graduating in April 2027. I'm also president of the ECE Club. I'm interested in building stuff that works. I have a ton of ideas, and I like it when they come to life. When I'm not building, I go to the gym, train martial arts, and hike.</p>
-  <p>I'm looking for a full-time data engineering role starting in 2027. If you're hiring, <a href="mailto:agrimsharma2004@gmail.com">email me</a>.</p>
+<div id="boot" aria-hidden="true"><b></b><s></s><i></i></div>
 
-  <h2>Work</h2>
-  <h3>Associate Data Engineer, Flipp</h3>
-  <p>16 months on DET (Data Enablement Team)</p>
-  <ul>
-  <li>Built medallion (bronze, silver, gold) Delta Lake pipelines on Databricks in Spark and Scala, and modelled SCD Type 2 dimensions and star schemas in the gold layer.</li>
-  <li>Delivered a Databricks runtime migration two weeks early. Jobs run 33% faster and cost about 8% less.</li>
-  <li>Reduced on-call alert noise for the team.</li>
-  <li>Built ship-ticket, an AI agent workflow that the whole team adopted.</li>
-  </ul>
-  
-  <h3>Founder and Engineer, <a href="https://www.gooutapp.site/" target="_blank">Go Out</a></h3>
-  <p>A venue discovery app, on the App Store with 500+ DAU. Built with React Native, Expo, TypeScript, Supabase, and Mapbox. I built it with AI coding agents inside a workflow of test-driven development, human review, custom skills, and strict context management.</p>
-  
-  <h2>My Projects</h2>
-  <dl>
-    <dt><a href="https://github.com/agrimshar/s2-warehouse" target="_blank">Sentinel-2 Satellite Data Warehouse</a></dt>
-    <dd>Turns satellite images of the GTA into a table of vegetation per H3 cell per date, to find where the region lost green between summer 2022 and summer 2026. Python, PySpark, Delta Lake, dbt on DuckDB, Airflow 3, S3, and GitHub Actions. The answer so far was actually not what I expected... summer 2026 was greener overall, showing that the GTA has been getting more green over the past 5 years, which was surprising.</dd>
-    <dt><a href="https://thewartimereport.com" target="_blank">The Wartime Report</a></dt>
-    <dd>A daily briefing on the 2026 Iran war, researched and written by a pipeline of Claude agents orchestrated through OpenClaw that pulls and cross-checks reporting from wire services and major outlets. 200+ daily reports since February 2026.</dd>
-    <dt><a href="https://github.com/agrimshar/agentpkg" target="_blank">agentpkg</a></dt>
-    <dd>Write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI, or APM.</dd>
-    <dt><a href="https://github.com/crynta/terax-ai/pulls?q=is%3Apr+author%3Aagrimshar+is%3Amerged" target="_blank">terax-ai (contributor)</a></dt>
-    <dd>Merged a Rust pull request into this open-source AI terminal workspace.</dd>
-    <dt>AEGIS (capstone, in progress)</dt>
-    <dd>A wearable AI survival system for the backcountry that runs fully offline with real-time sensing, offline inference, and curated survival advice. I'm working on cleaning and processing the raw sensor data for the model as well as developing a survival RAG database that can be queried by voice.</dd>
-  </dl>
-   
-  <details>
-    <summary>Older projects</summary>
-    <p>Some of these were for school, and others were just for fun.</p>
-    <ul>
-      <li><a href="https://github.com/agrimshar/tcpserver" target="_blank">TCP Server</a></li>
-      <li><a href="https://github.com/agrimshar/toralize" target="_blank">Toralize</a></li>
-      <li><a href="https://github.com/agrimshar/custom-ext2-filesystem" target="_blank">Custom Ext2 Filesystem</a></li>
-      <li><a href="https://github.com/agrimshar/thread-safe-hash-table" target="_blank">Thread Safe Hash Table</a></li>
-      <li><a href="https://github.com/agrimshar/user-threads" target="_blank">User Threads Library</a></li>
-      <li><a href="https://github.com/agrimshar/Fork-Simulator" target="_blank">Fork Simulator</a></li>
-      <li><a href="https://github.com/agrimshar/Process-Manager" target="_blank">Subreaper/Process Manager</a></li>
-      <li><a href="https://github.com/agrimshar/Process-Viewer" target="_blank">Process Viewer</a></li>
-      <li><a href="https://github.com/agrimshar/flaskr-tdd" target="_blank">Flask Blog Application</a></li>
-      <li><a href="https://github.com/agrimshar/ArcGIS-Mapper" target="_blank">Large Scale GIS System</a></li>
-      <li><a href="https://github.com/agrimshar/ChatBox" target="_blank">DE1-SoC Chatbox</a></li>
-      <li><a href="https://github.com/agrimshar/No-Internet-Dinosaur-Game-FPGA" target="_blank">No Internet Dinosaur Game on FPGA</a></li>
-      <li><a href="https://github.com/agrimshar/Reversi" target="_blank">Reversi AI</a></li>
-      <li><a href="https://github.com/agrimshar/Experimental-Database" target="_blank">Linked List Database</a></li>
-    </ul>
-  </details>
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav);background:rgba(12,11,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav-in{max-width:var(--frame);height:100%;margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:var(--space-6);border-inline:1px solid var(--rule)}
+.mark{font:500 16px/1 var(--font-sans);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.nav nav{margin-right:auto}
+.nav ul{display:flex;gap:var(--space-5)}
+.nav ul a{font-size:14px;color:var(--ash);text-decoration:none}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{height:34px;padding:0 12px;font-size:13px}
+@media (max-width:820px){.nav nav{display:none}.nav-in{justify-content:space-between}}
+</style>
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="#top">Agrim Sharma</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#mars">Mars</a></li>
+      <li><a href="#hiyp">HIYP</a></li>
+      <li><a href="#ai">AI</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#notes">Notes</a></li>
+    </ul></nav>
+    <a class="btn btn-primary cp" href="mailto:agrimshars@gmail.com" data-copy="agrimshars@gmail.com"><span class="cp-stack"><span class="cp-a">Email me</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Copied</span></span></a>
+  </div>
+</header>
 
-  <h2>Skills</h2>
-    <ul>
-    <li>Languages: Python, SQL, Scala, Java, C/C++, TypeScript</li>
-    <li>Data: Spark (PySpark and Scala), Databricks, Delta Lake, Kafka, Airflow, dbt, DuckDB</li>
-    <li>Cloud and tools: AWS (S3, EC2), Docker, Linux, GitHub Actions</li>
-    <li>Apps: React Native, Expo, Node.js, Supabase, Mapbox</li>
-    <li>AI: Claude Code, MCP servers, multi-agent pipelines</li>
+<main class="frame" id="top">
+
+<style>
+.hero{position:relative;min-height:min(100svh,920px);padding:calc(var(--nav) + 72px) var(--gutter) 0;display:flex;flex-direction:column;overflow:clip;isolation:isolate}
+#liquid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hero.nogl{background:radial-gradient(circle at 80% 90%,rgba(228,87,46,.28),transparent 46%),radial-gradient(var(--rule) 1.2px,transparent 1.6px) 0 0/9px 9px}
+.hero h1{font:400 clamp(42px,6.6vw,84px)/1.02 var(--font-sans);letter-spacing:-.035em;max-width:11em}
+.hero h1 span{display:block;color:var(--dust)}
+.hero .lede{max-width:30em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+.hero-facts{margin-top:auto;padding:var(--space-8) 0 var(--space-5);display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.hero-facts li{font:400 11.5px/1.5 var(--font-mono);color:var(--ink);padding:5px 10px;background:var(--void);border:1px solid var(--rule);border-radius:var(--radius-sm)}
+@media (max-width:820px){.hero{padding-top:calc(var(--nav) + 40px)}.hero-facts{flex-direction:column;align-items:flex-start}}
+</style>
+<section class="hero" aria-label="Introduction">
+  <canvas id="liquid" aria-hidden="true"></canvas>
+  <h1>Agrim Sharma <span>Building for Mars.</span></h1>
+  <p class="lede">I'm a creative, AI-forward engineer. I come up with ideas and build them, from a survival wearable to an AI agent that runs with the internet off. Mars is where I want all of it to end up.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#contact">Get in touch</a>
+    <a class="btn btn-quiet" href="#mars">See what I'm building</a>
+  </div>
+  <ul class="hero-facts">
+    <li>Computer Engineering, University of Toronto, April 2027</li>
+    <li>President, ECE Club</li>
   </ul>
-  
-  <h2>My Links</h2>
-  <p>If you'd like to connect, or learn more about me, please click on any of the links below.</p>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/agrimshar" target="_blank">LinkedIn</a></li>
-    <li><a href="https://www.github.com/agrimshar" target="_blank">GitHub</a></li>
-    <li><a href="https://www.discord.com/users/heyreaper" target="_blank">Discord</a></li>
-    <li><a href="mailto:agrimsharma2004@gmail.com" target="_blank">Email</a></li>
-  </ul>
-  
-  <h2>My Thoughts</h2>
-  <ul>
-    <li><a href="notes.html">My notes</a></li>
-  </ul>
-  
+</section>
+
+<style>
+.mars{position:relative;border-top:1px solid var(--rule);--len:4}
+.mars .stage{position:relative;perspective:1100px;perspective-origin:50% 42%}
+#planet{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sheet{position:relative;z-index:1;padding:var(--space-9) var(--gutter);transform-origin:50% 100%;will-change:transform,opacity}
+.js:not(.rm) .sheet{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(var(--rule) 1.2px,transparent 1.7px) 0 0/28px 28px}
+.sheet .h2{font-size:clamp(40px,6.4vw,88px);max-width:9em}
+.sheet p{font-size:clamp(17px,1.7vw,21px);line-height:1.55;color:var(--ash);max-width:30em;margin-top:var(--space-5)}
+.sheet p strong{color:var(--ink);font-weight:400}
+.program{position:relative;z-index:2;padding:0 var(--gutter) var(--space-9);max-width:560px}
+.js:not(.rm) .program{position:absolute;left:0;bottom:0;padding-bottom:var(--space-7);opacity:0;will-change:opacity,transform}
+.program h3{font:400 clamp(26px,2.8vw,34px)/1.12 var(--font-sans);letter-spacing:-.03em}
+.program>p{margin-top:var(--space-3);font-size:15px;color:var(--ash);max-width:30em}
+.program dl{margin-top:var(--space-5);border-top:1px solid var(--rule)}
+.program dl div{display:grid;grid-template-columns:118px 1fr;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--rule);background:linear-gradient(90deg,rgba(12,11,10,.78),rgba(12,11,10,.35))}
+.program dt{font:500 15px/1.45 var(--font-sans)}
+.program dd{font-size:14.5px;line-height:1.45;color:var(--ash)}
+@media (max-width:820px){.program dl div{grid-template-columns:96px 1fr}.js:not(.rm) .program{padding-top:var(--space-7);padding-bottom:var(--space-5);background:linear-gradient(transparent,var(--void) 22%)}}
+</style>
+<section class="pin mars tick" id="mars">
+  <div class="stage" id="marsStage">
+    <canvas id="planet" aria-hidden="true"></canvas>
+    <div class="sheet" id="sheet">
+      <h2 class="h2">Mars has no cloud.</h2>
+      <p><strong>The nearest data center is 3 to 22 light-minutes away.</strong> Nobody can restart your server for you. Whatever you bring has to run on its own, talk to its neighbours, and repair itself.</p>
+      <p>A hiker with no signal has the same problem. So does a city with the grid down. I want to build tools for all three that are offline, decentralized, and in the hands of the person using them.</p>
+    </div>
+    <div class="program" id="program">
+      <span class="chip building">drafted December 2026</span>
+      <h3 style="margin-top:14px">Mars Autonomy Labs</h3>
+      <p>My own engineering program. Nothing here has flown yet. I am building it in the open, one piece at a time.</p>
+      <dl>
+        <div><dt>Mars Scout</dt><dd>An autonomous drone that explores without a pilot or a link home.</dd></div>
+        <div><dt>Mars Mesh</dt><dd>Decentralized networking for robots that only have each other.</dd></div>
+        <div><dt>Mars Vision</dt><dd>Mapping and perception built from what the machines see.</dd></div>
+        <div><dt>First build</dt><dd>Jamlog, a pipeline for drone flight logs.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.flip{position:relative;border-top:1px solid var(--rule);--len:3.4}
+.flip .stage{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--space-7);padding:calc(var(--nav) + 24px) var(--gutter) var(--space-6)}
+.flip-copy .lede{font-size:17px}
+.steps{margin-top:var(--space-6);display:grid;gap:0;border-top:1px solid var(--rule)}
+.steps li{padding:var(--space-4) 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:88px 1fr;gap:var(--space-4);color:var(--ash);transition:color .3s}
+.steps li b{font:500 17px/1.4 var(--font-sans);letter-spacing:-.01em}
+.steps li span{font-size:14.5px;line-height:1.5}
+.steps li.on{color:var(--ink)}.steps li.on span{color:#cfc9c1}
+.rig{perspective:1300px;display:grid;place-items:center;height:min(60vh,480px)}
+.slab{--w:min(300px,64vw);--h:calc(var(--w)*1.3);--d:34px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(-24deg)}
+.slab>div{position:absolute;backface-visibility:hidden}
+.face{inset:0;border-radius:var(--radius-lg);background:radial-gradient(var(--rule) 1.1px,transparent 1.5px) 6px 6px/12px 12px,var(--surface);box-shadow:inset 0 0 0 1px var(--border);padding:var(--space-5);display:flex;flex-direction:column}
+.face.f{transform:translateZ(calc(var(--d)/2))}
+.face.b{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.face .word{margin-top:auto;font:400 clamp(44px,5.4vw,64px)/1 var(--font-sans);letter-spacing:-.04em}
+.face .parts{margin-top:var(--space-3);font:400 11px/1.7 var(--font-mono);color:var(--ash)}
+.edge{top:0;height:100%;width:var(--d);left:calc(50% - var(--d)/2);background:var(--raised);box-shadow:inset 0 0 0 1px var(--border)}
+.edge.r{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.edge.l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+@media (max-width:820px){.flip .stage{grid-template-columns:1fr;gap:var(--space-4);align-content:start;padding-top:calc(var(--nav) + 16px)}.rig{height:36vh;order:-1}.slab{--w:min(190px,46vw);--h:calc(var(--w)*1.18)}.flip-copy .lede{display:none}.steps{margin-top:var(--space-4)}.steps li{grid-template-columns:64px 1fr;padding:10px 0}.steps li span{font-size:13.5px}.face{padding:var(--space-4)}}
+.rm .flip .stage,html:not(.js) .flip .stage{padding-block:var(--space-9)}
+</style>
+<section class="pin flip tick" id="hiyp">
+  <div class="stage">
+    <div class="flip-copy">
+      <span class="chip building">building, capstone 2026 to 2027</span>
+      <h2 class="h2" style="margin-top:16px">HIYP</h2>
+      <p class="lede">A wearable survival system that works with no signal. It reads your body and the air around you, runs its model on the device, and answers by voice. The idea came after I nearly died hiking in Switzerland. I pitched it, recruited three teammates, and we are building it now. You say it like hip.</p>
+      <ol class="steps" id="steps">
+        <li class="on"><b>Sense</b><span>An ESP32-S3 reads heart rate and blood oxygen, temperature, pressure and humidity, and a microphone.</span></li>
+        <li><b>Infer</b><span>A Radxa Rock 5B+ runs the model on the device. Nothing leaves it.</span></li>
+        <li><b>Advise</b><span>Ask out loud. It answers from a survival knowledge base built to be queried by voice.</span></li>
+      </ol>
+    </div>
+    <div class="rig" aria-hidden="true">
+      <div class="slab" id="slab">
+        <div class="face f"><span class="word" id="fw">Sense</span><span class="parts" id="fp">MAX30102 pulse and SpO2<br>BME280 air<br>INMP441 microphone</span></div>
+        <div class="face b"><span class="word">Infer</span><span class="parts">Radxa Rock 5B+<br>on-device model<br>0 bytes sent</span></div>
+        <div class="edge r"></div><div class="edge l"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.work-grid{position:relative;margin-top:var(--space-7);display:grid;grid-template-columns:1.25fr 1fr;gap:var(--space-5);align-items:start}
+.job{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:var(--space-6)}
+.job-col{display:grid;gap:var(--space-5)}
+.job h3{font:500 20px/1.25 var(--font-sans);letter-spacing:-.02em}
+.job .mono{margin-top:6px}
+.job ul{margin-top:var(--space-5);display:grid;gap:var(--space-3)}
+.job li{position:relative;padding-left:18px;font-size:15px;line-height:1.5;color:#cfc9c1}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--border)}
+.job li strong{font-weight:500;color:var(--ink)}
+/* agentic build: blocks start as wireframes and get filled in */
+.blk{transition:color .35s,background-color .35s,box-shadow .5s;border-radius:var(--radius-sm)}
+.blk.todo{color:transparent!important;background:repeating-linear-gradient(90deg,var(--raised) 0 62%,transparent 62% 66%) 0 50%/100% 60% no-repeat;box-shadow:0 0 0 1px transparent}
+.blk.todo *{color:transparent!important}
+.blk.todo::before{opacity:0}
+.blk.flash{box-shadow:0 0 0 1px var(--oxide)}
+.agent{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform}
+.agent.on{opacity:1}
+.agent svg{display:block;width:16px;height:16px;fill:var(--ink);stroke:var(--void);stroke-width:1.2}
+.agent span{position:absolute;left:14px;top:14px;padding:3px 7px;border-radius:var(--radius-sm);font:500 10px/1.2 var(--font-mono);white-space:nowrap;background:var(--ink);color:var(--void)}
+.agent:nth-of-type(odd) span{background:var(--oxide)}
+.agent:nth-of-type(3n) span{background:var(--earth)}
+@media (max-width:820px){.work-grid{grid-template-columns:1fr}.job{padding:var(--space-5)}}
+.job h3 a{text-decoration:none}
+.job h3 a::after{content:" \2197";color:var(--dust);font-weight:400}
+</style>
+<section class="sec tick" id="ai">
+  <h2 class="h2">Building with AI</h2>
+  <p class="lede">Most of what I make now, I make with AI agents. I design the workflow, they write the code, and I review all of it.</p>
+  <div class="work-grid" id="build">
+    <div class="job-col">
+      <article class="job">
+        <h3 class="blk">A coding agent my whole team adopted</h3>
+        <p class="mono blk">Built at Flipp</p>
+        <ul>
+          <li class="blk">Eight Claude Code skills that take a Jira ticket to a review-ready pull request.</li>
+          <li class="blk">It looks up context through MCP, hands work to subagents, and checks itself with hooks.</li>
+          <li class="blk"><strong>All 12 engineers on my team adopted it.</strong> Sprint velocity rose 20% in the first month.</li>
+          <li class="blk">I trained the team on it, and built an MCP server that connects Claude Code to Databricks.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3 class="blk">Offline local agent</h3>
+        <p class="mono blk">llama.cpp, GGUF, OpenCode, Gemma, Qwen</p>
+        <ul>
+          <li class="blk">An agent harness that runs fully on my laptop, with no subscription and no network.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="job-col">
+      <article class="job">
+        <h3 class="blk"><a href="https://thewartimereport.com" target="_blank" rel="noopener">The Wartime Report</a></h3>
+        <p class="mono blk">Python, Claude, OpenClaw</p>
+        <ul>
+          <li class="blk">A daily briefing on the 2026 Iran war, researched and written by a pipeline of Claude agents.</li>
+          <li class="blk">It pulls from 50+ news sources, clusters the stories and cross-checks them.</li>
+          <li class="blk"><strong>3,500 peak visitors.</strong> I cut context use and API costs by 50%.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3 class="blk"><a href="https://github.com/agrimshar/agentpkg" target="_blank" rel="noopener">agentpkg</a></h3>
+        <p class="mono blk">Open source</p>
+        <ul>
+          <li class="blk">Write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3 class="blk">Talk at U of T</h3>
+        <p class="mono blk">Seminar, 2026</p>
+        <ul>
+          <li class="blk">How I use AI and built my skills.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{margin-top:var(--space-8);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+.card{display:flex;flex-direction:column;gap:var(--space-3);min-height:268px;padding:var(--space-5);background:var(--surface);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--rule);will-change:transform}
+.card h3{font:500 19px/1.25 var(--font-sans);letter-spacing:-.02em}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:" \2197";color:var(--dust);font-weight:400}
+.card h3 a:hover::after{color:var(--oxide)}
+.card p{font-size:14.5px;line-height:1.5;color:var(--ash)}
+.card .res{color:var(--ink)}
+.card .stack{margin-top:auto;padding-top:var(--space-3);font:400 11px/1.6 var(--font-mono);color:var(--ash)}
+.card.wide{grid-column:span 2}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}.card.wide{grid-column:span 2}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.card.wide{grid-column:auto}.card{min-height:0}}
+</style>
+<section class="sec tick" id="projects">
+  <h2 class="h2">Projects</h2>
+  <div class="cards" id="genie">
+    <article class="card wide">
+      <span class="chip">shipped</span>
+      <h3><a href="https://www.gooutapp.site/" target="_blank" rel="noopener">Go Out</a></h3>
+      <p>An iOS venue discovery app with a live crowd heatmap, friend activity and RSVPs. My idea, built start to finish and shipped to real users.</p>
+      <p class="res">1,000+ venues in 3 cities. Ranking query p95 from 1.8 s to 250 ms.</p>
+      <p class="stack">TypeScript, React Native, Supabase, Mapbox, Puppeteer</p>
+    </article>
+    <article class="card">
+      <span class="chip building">building</span>
+      <h3>Trust Mesh</h3>
+      <p>A trust graph for reaching people through people you already know. Connect in person, ask the network who has what you need, and get a vouched introduction.</p>
+      <p class="stack">Expo, React Native. HackAI Toronto, December 2026</p>
+    </article>
+    <article class="card">
+      <span class="chip building">building</span>
+      <h3>Little Eyes</h3>
+      <p>A crowdsourced map of surveillance cameras, confirmed or disputed by the community.</p>
+      <p class="stack">React Native, Expo, Supabase, PostGIS</p>
+    </article>
+    <article class="card">
+      <span class="chip">shipped</span>
+      <h3><a href="https://github.com/agrimshar/s2-warehouse" target="_blank" rel="noopener">Sentinel-2 Satellite Warehouse</a></h3>
+      <p>Turns 200 satellite scenes of the Toronto region into vegetation per H3 cell per date, to find where the region lost green between 2022 and 2026. It didn't. Summer 2026 came out greener.</p>
+      <p class="stack">PySpark, Delta Lake, dbt, DuckDB, Airflow 3, S3</p>
+    </article>
+    <article class="card">
+      <span class="chip">shipped</span>
+      <h3><a href="https://policycraft.cloud" target="_blank" rel="noopener">PolicyCraft</a></h3>
+      <p>A legal document generator, live with payments.</p>
+      <p class="stack">Netlify, Stripe</p>
+    </article>
+    <article class="card">
+      <span class="chip">shipped</span>
+      <h3><a href="https://github.com/agrimshar/fraud_detection_pipeline_realtime" target="_blank" rel="noopener">Real-Time Card Fraud Detection</a></h3>
+      <p>A streaming pipeline that merges Kafka, PostgreSQL and file feeds into 10 Delta tables and flags fraud against a live watchlist.</p>
+      <p class="res">Alerts land 8 s p95 after each transaction at 4,000 events a second.</p>
+      <p class="stack">Kafka, Spark Structured Streaming, Databricks, Delta Lake</p>
+    </article>
+    <article class="card">
+      <span class="chip">shipped</span>
+      <h3><a href="https://github.com/agrimshar/ArcGIS-Mapper" target="_blank" rel="noopener">GIS Mapper</a></h3>
+      <p>A map application with A* routing and a travelling salesman solver using simulated annealing.</p>
+      <p class="res">2,200 lines across 115 commits.</p>
+      <p class="stack">C++, GTK, libcurl, OpenStreetMap</p>
+    </article>
+    <article class="card">
+      <span class="chip">shipped</span>
+      <h3><a href="https://github.com/crynta/terax-ai/pulls?q=is%3Apr+author%3Aagrimshar+is%3Amerged" target="_blank" rel="noopener">terax-ai</a></h3>
+      <p>Merged a Rust pull request into an open-source AI terminal with 7.3k stars.</p>
+      <p class="stack">Rust, contributor</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.xp{margin-top:var(--space-7);border-top:1px solid var(--rule)}
+.xp-row{display:grid;grid-template-columns:320px minmax(0,1fr);gap:var(--space-6);padding:var(--space-6) 0;border-bottom:1px solid var(--rule)}
+.xp-row h3{font:500 18px/1.3 var(--font-sans);letter-spacing:-.02em}
+.xp-row .mono{margin-top:6px}
+.xp-row ul{display:grid;gap:var(--space-2);max-width:46em}
+.xp-row li{font-size:15px;line-height:1.5;color:var(--ash)}
+@media (max-width:820px){.xp-row{grid-template-columns:1fr;gap:var(--space-3);padding:var(--space-5) 0}}
+</style>
+<section class="sec tick" id="experience">
+  <h2 class="h2">Experience</h2>
+  <div class="xp">
+    <article class="xp-row">
+      <div><h3>Data Engineer, Flipp</h3><p class="mono">Toronto. May 2025 to Sep 2026.</p></div>
+      <ul>
+        <li>Built batch and Kafka streaming pipelines processing 2 PB+ monthly for analytics, billing and AI across 6,000+ businesses.</li>
+        <li>Led the Databricks runtime migration and moved streams to nightly batch. Compute dropped $16k a month and runtimes fell 33%.</li>
+        <li>Designed a bronze, silver and gold Delta Lake model with 100+ tables serving 8+ teams and 20+ dashboards.</li>
+        <li>Rebuilt the geocodes pipeline and its Airflow DAG to run daily, supporting expansion into 5 new countries.</li>
+      </ul>
+    </article>
+    <article class="xp-row">
+      <div><h3>Data Engineering Intern, Westlake Pipe and Fittings</h3><p class="mono">Toronto. Jan to Aug 2024.</p></div>
+      <ul>
+        <li>Wrote daily Python ETL jobs that parse unstructured SOP data from CSV and PDF files into MySQL.</li>
+        <li>Built an SOP training system on that data for 300+ employees, cutting onboarding time by 85%.</li>
+      </ul>
+    </article>
+    <article class="xp-row">
+      <div><h3>BASc, Computer Engineering</h3><p class="mono">University of Toronto. 2022 to April 2027.</p></div>
+      <ul>
+        <li>President of the ECE Club, after four straight years of club roles.</li>
+        <li>PEY Co-op. Courses in databases, distributed computing, operating systems, computer security and networks.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<style>
+.cyl-wrap{position:relative;margin:var(--space-7) calc(var(--gutter)*-1) 0;overflow:clip}
+.cyl-stage{--cw:300px;--ch:320px}
+.cyl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-4);padding:0 var(--gutter)}
+.rec{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-5);min-height:200px;background:var(--surface);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--rule)}
+.rec .mono{color:var(--oxide-bright)}
+.rec h3{font:500 18px/1.25 var(--font-sans);letter-spacing:-.02em}
+.rec p{font-size:14px;line-height:1.45;color:var(--ash)}
+.rec p.org{color:var(--ink);margin-top:auto}
+.is3d .cyl-stage{height:calc(var(--ch) + 150px);perspective:1250px;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.is3d .cyl-stage:active{cursor:grabbing}
+.is3d .cyl{display:block;padding:0;position:absolute;left:50%;top:56px;width:0;height:var(--ch);transform-style:preserve-3d}
+.is3d .rec{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:var(--ch);backface-visibility:hidden;min-height:0}
+.cyl-ctl{display:none;gap:var(--space-2);justify-content:center;padding-top:var(--space-2)}
+.is3d .cyl-ctl{display:flex}
+.cyl-ctl .btn{height:36px}
+@media (max-width:820px){.cyl-stage{--cw:220px;--ch:280px}}
+</style>
+<section class="sec tick" id="record">
+  <h2 class="h2">Background</h2>
+  <div class="cyl-wrap" id="cylWrap">
+    <div class="cyl-stage" id="cylStage" tabindex="0" role="group" aria-label="Roles, education and awards. Use the left and right arrow keys to rotate.">
+      <div class="cyl" id="cyl">
+        <article class="rec"><span class="mono">2026 to now</span><h3>President</h3><p>Runs the club. Leading the dinner dance on February 12, 2027.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><span class="mono">2025 to 2026</span><h3>Data Engineer</h3><p>16 months on Data Enablement. 2 PB+ a month, 100+ Delta tables.</p><p class="org">Flipp</p></article>
+        <article class="rec"><span class="mono">2026</span><h3>Speaker</h3><p>A seminar talk on how I use AI and built my skills.</p><p class="org">University of Toronto</p></article>
+        <article class="rec"><span class="mono">2026 to 2027</span><h3>Capstone lead</h3><p>Proposed HIYP and recruited a team of four.</p><p class="org">U of T Engineering</p></article>
+        <article class="rec"><span class="mono">2024 to 2026</span><h3>Finance Director</h3><p>Managed the club budget, fundraising, sponsor outreach and reporting.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><span class="mono">2024</span><h3>Data Engineering Intern</h3><p>8 months on Internal Platforms. Python ETL, MySQL, an SOP training system.</p><p class="org">Westlake Pipe and Fittings</p></article>
+        <article class="rec"><span class="mono">2024</span><h3>Google Cybersecurity Certificate</h3><p>NIST, OWASP, Splunk, Wireshark, Linux, SQL and Python.</p><p class="org">Google, via Coursera</p></article>
+        <article class="rec"><span class="mono">2023 to 2024</span><h3>Facilities Manager</h3><p>Booked spaces, kept equipment and inventory, worked with university staff.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><span class="mono">2022 to 2023</span><h3>First Year Class Rep</h3><p>The link between my class and the faculty.</p><p class="org">U of T ECE</p></article>
+        <article class="rec"><span class="mono">award</span><h3>Lieutenant Governor's Community Volunteer Award</h3><p class="org">Ontario</p></article>
+        <article class="rec"><span class="mono">award</span><h3>PureFacts PureScholars Award</h3><p class="org">In Electrical and Computer Engineering</p></article>
+        <article class="rec"><span class="mono">award</span><h3>Rogers Edward Admission Scholarship</h3><p class="org">University of Toronto admission award</p></article>
+      </div>
+    </div>
+    <div class="cyl-ctl"><button class="btn btn-quiet" id="cylPrev" type="button">Previous</button><button class="btn btn-quiet" id="cylNext" type="button">Next</button></div>
+  </div>
+</section>
+
+<style>
+.pit{position:relative;margin-top:var(--space-7);display:flex;flex-wrap:wrap;gap:var(--space-2);align-content:flex-start}
+.disc{--r:44px;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;display:grid;place-items:center;text-align:center;padding:8px;font:500 12px/1.15 var(--font-sans);letter-spacing:-.01em;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--border);cursor:pointer;border:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.disc.l{--r:56px;font-size:14px}.disc.s{--r:35px;font-size:11px}
+.disc.c1{background:var(--oxide);color:var(--void);box-shadow:none}
+.disc.c2{background:var(--earth);color:var(--void);box-shadow:none}
+.disc.c3{background:var(--ink);color:var(--void);box-shadow:none}
+.is-phys.pit{display:block;height:480px;border:1px solid var(--rule);border-radius:var(--radius-lg);overflow:hidden;background:radial-gradient(var(--rule) 1.1px,transparent 1.5px) 7px 7px/14px 14px;touch-action:pan-y}
+.is-phys .disc{position:absolute;left:0;top:0;will-change:transform}
+@media (max-width:820px){.disc{--r:31px;font-size:10px;padding:5px}.disc.l{--r:39px;font-size:11px}.disc.s{--r:26px;font-size:9px}.is-phys.pit{height:560px}}
+</style>
+<section class="sec tick" id="skills">
+  <h2 class="h2">Skills</h2>
+  <div class="pit" id="pit">
+    <button class="disc" type="button">Claude Code</button><button class="disc" type="button">MCP servers</button><button class="disc l" type="button">Agent pipelines</button><button class="disc" type="button">Local LLMs</button><button class="disc" type="button">llama.cpp</button><button class="disc" type="button">Python</button><button class="disc" type="button">TypeScript</button><button class="disc l" type="button">React Native</button><button class="disc s" type="button">Expo</button><button class="disc" type="button">Supabase</button><button class="disc" type="button">Mapbox</button><button class="disc" type="button">C and C++</button><button class="disc s" type="button">ESP32</button><button class="disc l" type="button">Embedded sensors</button><button class="disc s" type="button">SQL</button><button class="disc s" type="button">Spark</button><button class="disc" type="button">Databricks</button><button class="disc" type="button">Delta Lake</button><button class="disc s" type="button">Kafka</button><button class="disc" type="button">Airflow</button><button class="disc s" type="button">dbt</button><button class="disc" type="button">DuckDB</button><button class="disc" type="button">Postgres</button><button class="disc s" type="button">AWS</button><button class="disc" type="button">Docker</button><button class="disc l" type="button">GitHub Actions</button><button class="disc s" type="button">Linux</button><button class="disc s" type="button">Scala</button><button class="disc s" type="button">Rust</button><button class="disc" type="button">Puppeteer</button><button class="disc" type="button">Django</button>
+  </div>
+</section>
+
+<style>
+.tunnel{position:relative;border-top:1px solid var(--rule);--len:6.5}
+.tunnel .stage{position:relative}
+.tunnel-head{padding:var(--space-9) var(--gutter) var(--space-6);position:relative;z-index:2}
+.js:not(.rm) .tunnel-head{position:absolute;left:0;top:var(--nav);padding-block:var(--space-6);will-change:opacity}
+#warp{position:absolute;inset:0;width:100%;height:100%;display:none}
+.js:not(.rm) #warp{display:block}
+.plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--space-3);padding:0 var(--gutter) var(--space-9)}
+.plate{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-4);min-height:118px;padding:var(--space-4) var(--space-5);background:var(--surface);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--rule);text-decoration:none}
+.plate b{font:500 19px/1.2 var(--font-sans);letter-spacing:-.02em}
+.plate:hover{box-shadow:inset 0 0 0 1px var(--oxide)}
+.js:not(.rm) .plates{position:absolute;inset:0;z-index:2;display:block;padding:0;perspective:800px;perspective-origin:50% 50%}
+.js:not(.rm) .plate{transition:box-shadow .3s}
+.js:not(.rm) .plate.near{box-shadow:inset 0 0 0 1px var(--oxide-bright)}
+.tunnel-hud{display:none}
+.js:not(.rm) .tunnel-hud{display:flex;align-items:center;gap:var(--space-4);position:absolute;left:var(--gutter);right:var(--gutter);bottom:var(--space-5);z-index:3;opacity:0}
+.tunnel-hud i{flex:1;height:1px;background:var(--rule);position:relative}
+.tunnel-hud b{position:absolute;left:0;top:-1px;width:100%;height:3px;background:var(--oxide);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:820px){.js:not(.rm) .tunnel-hud{right:88px;bottom:34px}}
+.js:not(.rm) .plate{position:absolute;left:50%;top:50%;width:300px;min-height:132px;margin:-66px 0 0 -150px;padding:var(--space-5);will-change:transform,opacity;opacity:0}
+.js:not(.rm) .plate b{font-size:21px}
+@media (max-width:820px){.js:not(.rm) .plate{width:210px;margin-left:-105px}}
+</style>
+<section class="pin tunnel tick" id="archive">
+  <div class="stage" id="tunnelStage">
+    <canvas id="warp" aria-hidden="true"></canvas>
+    <div class="tunnel-head" id="tunnelHead">
+      <h2 class="h2">Older projects</h2>
+      <p class="lede">Some of these were for school, and others were just for fun.</p>
+    </div>
+    <div class="tunnel-hud" id="tunnelHud" aria-hidden="true"><span class="mono" id="tunnelCount">01 / 14</span><i><b id="tunnelBar"></b></i></div>
+    <div class="plates" id="plates">
+      <a class="plate" href="https://github.com/agrimshar/tcpserver" target="_blank" rel="noopener"><b>TCP Server</b><span class="mono">networking</span></a>
+      <a class="plate" href="https://github.com/agrimshar/toralize" target="_blank" rel="noopener"><b>Toralize</b><span class="mono">networking</span></a>
+      <a class="plate" href="https://github.com/agrimshar/custom-ext2-filesystem" target="_blank" rel="noopener"><b>Custom Ext2 Filesystem</b><span class="mono">operating systems</span></a>
+      <a class="plate" href="https://github.com/agrimshar/thread-safe-hash-table" target="_blank" rel="noopener"><b>Thread Safe Hash Table</b><span class="mono">concurrency</span></a>
+      <a class="plate" href="https://github.com/agrimshar/user-threads" target="_blank" rel="noopener"><b>User Threads Library</b><span class="mono">operating systems</span></a>
+      <a class="plate" href="https://github.com/agrimshar/Fork-Simulator" target="_blank" rel="noopener"><b>Fork Simulator</b><span class="mono">operating systems</span></a>
+      <a class="plate" href="https://github.com/agrimshar/Process-Manager" target="_blank" rel="noopener"><b>Subreaper and Process Manager</b><span class="mono">operating systems</span></a>
+      <a class="plate" href="https://github.com/agrimshar/Process-Viewer" target="_blank" rel="noopener"><b>Process Viewer</b><span class="mono">operating systems</span></a>
+      <a class="plate" href="https://github.com/agrimshar/flaskr-tdd" target="_blank" rel="noopener"><b>Flask Blog Application</b><span class="mono">web</span></a>
+      <a class="plate" href="https://github.com/agrimshar/ArcGIS-Mapper" target="_blank" rel="noopener"><b>Large Scale GIS System</b><span class="mono">geospatial</span></a>
+      <a class="plate" href="https://github.com/agrimshar/ChatBox" target="_blank" rel="noopener"><b>DE1-SoC Chatbox</b><span class="mono">embedded</span></a>
+      <a class="plate" href="https://github.com/agrimshar/No-Internet-Dinosaur-Game-FPGA" target="_blank" rel="noopener"><b>No Internet Dinosaur Game</b><span class="mono">FPGA</span></a>
+      <a class="plate" href="https://github.com/agrimshar/Reversi" target="_blank" rel="noopener"><b>Reversi AI</b><span class="mono">algorithms</span></a>
+      <a class="plate" href="https://github.com/agrimshar/Experimental-Database" target="_blank" rel="noopener"><b>Linked List Database</b><span class="mono">data structures</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.notes{margin-top:var(--space-7);border-top:1px solid var(--rule)}
+.note{border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--nav) + 16px)}
+.note h3{font:inherit}
+.note-head{display:grid;grid-template-columns:250px minmax(0,1fr) 28px;align-items:baseline;gap:var(--space-5);width:100%;padding:var(--space-5) 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.note-head time{font:400 clamp(19px,1.8vw,22px)/1.25 var(--font-sans);letter-spacing:-.02em;white-space:nowrap;transition:color .2s}
+.note-head:hover time{color:var(--oxide-bright)}
+.note-tease{font-size:15px;color:var(--ash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.note.open .note-tease{opacity:0}
+.note-x{position:relative;width:14px;height:14px;align-self:center;justify-self:end}
+.note-x::before,.note-x::after{content:"";position:absolute;left:0;top:6.25px;width:14px;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.note-x::after{transform:rotate(90deg)}
+.note.open .note-x::before,.note.open .note-x::after{transform:rotate(180deg)}
+.note-body{display:grid;grid-template-rows:1fr}
+.note-in{overflow:hidden;min-height:0;padding-left:calc(250px + var(--space-5));max-width:calc(250px + var(--space-5) + 42em)}
+.note-in p{font-size:17px;line-height:1.7;color:#d6d0c8;padding-bottom:var(--space-4)}
+.note-in p:last-child{padding-bottom:var(--space-7)}
+/* closed by default once script runs. The row opens by growing its grid track, and the paragraphs rise in one after another. */
+.js .note-head .note-x{display:block}
+.js .note-body{grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.3,1,.3,1)}
+.js .note.open .note-body{grid-template-rows:1fr}
+.js .note-in{visibility:hidden;transition:visibility 0s .65s}
+.js .note.open .note-in{visibility:visible;transition:visibility 0s}
+.js .note-in p{opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s}
+.js .note.open .note-in p{opacity:1;transform:none;transition:opacity .55s,transform .75s cubic-bezier(.2,.9,.25,1);transition-delay:calc(var(--n,0)*60ms + 140ms)}
+html:not(.js) .note-x,html:not(.js) .note-tease{display:none}
+@media (max-width:820px){
+  .note-head{grid-template-columns:minmax(0,1fr) 28px;gap:4px var(--space-4);padding:var(--space-4) 0}
+  .note-tease{grid-column:1;grid-row:2}
+  .note-x{grid-column:2;grid-row:1 / span 2}
+  .note-in{padding-left:0}
+}
+</style>
+<section class="sec tick" id="notes">
+  <h2 class="h2">Notes</h2>
+  <p class="lede">I don't really take notes, but I want to start documenting my thoughts and ideas. Might as well document them publicly. What's the worst that could happen?</p>
+  <div class="notes">
+      <!-- To add a note: copy one <article class="note"> block and put it first. Change the id, the aria-controls and body id to match, the date, and the one-line teaser. -->
+      <article class="note" id="note-2026-09-27">
+        <h3><button class="note-head" type="button" aria-expanded="false" aria-controls="note-2026-09-27-body"><time datetime="2026-09-27">September 27, 2026</time><span class="note-tease">It's been a while since I updated this.</span><span class="note-x" aria-hidden="true"></span></button></h3>
+        <div class="note-body" id="note-2026-09-27-body"><div class="note-in">
+          <p>It's been a while since I updated this. I completely forgot I started this virtual diary lol.</p>
+          <p>A lot has happened since I last wrote, and it's currently 6:00AM, so I won't be going into extreme detail, but my work term finished and I'm back in school to now finish up my last year. School is much, much busier than work. I don't mind the engineering grind, but I gotta say, taking all of these classes is definitley not necessary. Feels like a waste of money tbh, but it is what it is. I've been grinding and working on my data skills as well, and now I'm ready to head back into the market and search for a job once I graduate. Hopefully I land something good.</p>
+          <p>The one good thing about school that I'm excited about though is my capstone project. We're building a shirt that has AI embedded inside of it. It's a cool idea that I had after I nearly died hiking in Switzerland, and I really want to see how this project turns out... If it goes well, maybe I could start a company? Well, let's see how it goes.</p>
+          <p>Oh and btw, I got an M5 Max Macbook Pro! I've been able to run some stronger abliterated local ai models, and I'm having a lot of fun getting uncensored responses to my ideas and questions. I can only imagine how much power the big labs have with the uncensored versions of their models.</p>
+        </div></div>
+      </article>
+      <article class="note" id="note-2026-03-30">
+        <h3><button class="note-head" type="button" aria-expanded="false" aria-controls="note-2026-03-30-body"><time datetime="2026-03-30">March 30, 2026</time><span class="note-tease">I just released my first public project.</span><span class="note-x" aria-hidden="true"></span></button></h3>
+        <div class="note-body" id="note-2026-03-30-body"><div class="note-in">
+          <p>I just released my first public project. How exciting! It's an independant reporting website that uses AI to automate almost everything. Pretty cool how it works in my opinion. It's crazy how all of this is now possible. A few years ago, this was all just science fiction (for me at least). Now I'm a Claude power user using the 20x pro plan. Lmao.</p>
+          <p>Right now, AI has enabled me to work on many projects that I've been envisioning for a while. AI is amazing in that sense. Whatever my idea is, I tell it to claude, and in a few hours, I have an MVP up and running. Of course, it's not perfect, and it takes days or weeks to get that project to a state that I'm ok with, but a few years ago, it would've taken me months to do what I can do now. But everyone already knows this.</p>
+          <p>I'm a person who has a lot of ideas. I get bored getting bogged down in the techincal work, and I'd rather focus on the bigger picture. For some people, they love getting extremely techincal and nerding out on how they optimized the last function they worked on. That's cool. But for me, that never really felt rewarding. I feel rewarded when an idea I have comes to life. I like it when I build an idea from the ground up that I genuinely care about, and it works. I don't really care too much about how it was implemented because then I lose sight of the bigger picture. Obviously, the implementation, software architecture, and optimizations are crucial to having a great app, but tbh, the idea matters more.</p>
+          <p>But I do understand that solely depending on AI can build fragile, slow, and insecure systems. If you vibe code harde enough, and your context is nearly maxed out, any button that is created could potentially drop your entire database. That's why understanding how the AI works, and optimizing for AI development is also important. Techincal knowledge also does come in very handy. Understanding the tools and systems you're using/building is vital. As long as you know what the right tool/framework/architecture is good for the job, and you know how to debug and quality test your product (which takes the longest time), I think products will come out fine. And with AIs getting even better, and as you learn to give the AI clearer instructions, this testing time will also reduce.</p>
+          <p>Anyways, I love AI because a lot of my ideas can come to life. It's still a lot of time and effort (and money), but it's a lot easier now, which I appreciate</p>
+          <p>PS: I pasted my thoughts into chatgpt, and it gave me this insight: "Instead of caring about implementation details, care about failure modes." I shoud always have a security mindset first when developing AI. Asking questions like: What’s the worst thing this system could accidentally do? How easy is it to detect when it breaks? How reversible are my mistakes? Because of my interest in security, I think I've sort of been doing this unintentionally, but now I realized how important it is to vibe code with a 'prevent failure first' mindeset. Thanks chatgpt!</p>
+        </div></div>
+      </article>
+      <article class="note" id="note-2026-01-04">
+        <h3><button class="note-head" type="button" aria-expanded="false" aria-controls="note-2026-01-04-body"><time datetime="2026-01-04">January 4, 2026</time><span class="note-tease">This is my first note.</span><span class="note-x" aria-hidden="true"></span></button></h3>
+        <div class="note-body" id="note-2026-01-04-body"><div class="note-in">
+          <p>This is my first note. I wanted to make it because I saw that I could download an entire AI model to my computer and run it offline/locally. I know I'm pretty late to this, but better late than never. This seems like a really cool idea because in the case that the internet or power grid goes offline, I can still use my model to answer any questions I have (assuming that I have power). I know for a fact that I wouldn't surive out in the wild without internet, but having a local model could definitly guide me in the right direction. Hopefully, my odds of survival would go up.</p>
+          <p>Though, in the case that the world doesn't end, I do think it's still pretty cool have your own model running locally, kind of like having a true personal assistant that doesn't intrude on my privacy. I could use it offline, have it more private and secure, and tune it just for me. There are also uncensored models, which would give me more freedom to use it for whatever I want. Maybe I could pack a model (or multiple) into a small device and use it as a wearable assistant. Imagine all the possibilties that could come from that.</p>
+        </div></div>
+      </article>
+  </div>
+</section>
+
+<style>
+.contact{padding-bottom:0;overflow:clip}
+.links{margin-top:var(--space-7);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);margin-inline:calc(var(--gutter)*-1)}
+.links a{display:block;padding:var(--space-5) var(--gutter);border-left:1px solid var(--rule);text-decoration:none;transition:background .15s}
+.links a:first-child{border-left:0}
+.links a:hover{background:var(--surface)}
+.links b{display:block;font:500 17px/1.3 var(--font-sans);letter-spacing:-.01em}
+.links a>span{display:block;margin-top:4px;font:400 11.5px/1.5 var(--font-mono);color:var(--ash);overflow-wrap:anywhere}
+.links a>.cp-stack{display:grid;justify-items:start}
+.ghost{margin:var(--space-8) calc(var(--gutter)*-1) 0;padding:0 var(--gutter);border-top:1px solid var(--rule);font:500 clamp(40px,11vw,152px)/1.25 var(--font-sans);letter-spacing:-.055em;color:var(--surface);white-space:nowrap;user-select:none}
+.foot{max-width:var(--frame);margin:0 auto;padding:var(--space-5) var(--gutter);border:1px solid var(--rule);border-bottom:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2) var(--space-5)}
+@media (max-width:820px){.links{grid-template-columns:1fr 1fr}.links a:nth-child(odd){border-left:0}.links a:nth-child(n+3){border-top:1px solid var(--rule)}}
+</style>
+<section class="sec tick contact" id="contact">
+  <h2 class="h2">Contact</h2>
+  <p class="lede">If you're working on space, autonomy or offline AI, I'd like to hear from you. I graduate in April 2027.</p>
+  <div class="links">
+    <a class="cp" href="mailto:agrimshars@gmail.com" data-copy="agrimshars@gmail.com"><b>Email</b><span class="cp-stack"><span class="cp-a">agrimshars@gmail.com</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Copied</span></span></a>
+    <a href="https://www.linkedin.com/in/agrimshar" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/agrimshar</span></a>
+    <a href="https://www.github.com/agrimshar" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/agrimshar</span></a>
+    <a href="https://www.discord.com/users/heyreaper" target="_blank" rel="noopener"><b>Discord</b><span>heyreaper</span></a>
+  </div>
+  <div class="ghost" aria-hidden="true">Agrim Sharma</div>
+</section>
+</main>
+<footer class="foot mono">
+  <span>Agrim Sharma. Toronto, Earth.</span>
+  <span>Updated December 2026</span>
+</footer>
+
+<style>
+/* floating section menu for small screens: pops out of the button on a spring, links arrive in a stagger */
+.fab{display:none}
+@media (max-width:820px){
+  .fab{display:block}
+  .fab-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:62;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
+  .fab-btn:active{transform:scale(.9)}
+  .fab.open .fab-btn{transform:rotate(90deg)}
+  .fab-btn span{width:20px;height:2px;border-radius:1px;background:currentColor;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .15s}
+  .fab.open .fab-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .fab.open .fab-btn span:nth-child(2){opacity:0;transform:scaleX(.2)}
+  .fab.open .fab-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .fab-scrim{position:fixed;inset:0;z-index:60;background:rgba(12,11,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+  .fab.open .fab-scrim{opacity:1;pointer-events:auto}
+  .fab-menu{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:61;width:min(250px,calc(100vw - 32px));padding:6px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.65);transform-origin:calc(100% - 28px) calc(100% + 40px);transform:scale(.15);opacity:0;visibility:hidden;pointer-events:none;transition:transform .18s ease-in,opacity .14s,visibility 0s .18s}
+  .fab.open .fab-menu{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .16s,visibility 0s}
+  .fab-menu a{display:block;padding:12px 14px;border-radius:var(--radius-md);font-size:17px;line-height:1.2;color:var(--ink);text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .12s,transform .12s}
+  .fab.open .fab-menu a{opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i,0)*26ms + 70ms)}
+  .fab-menu a:active{background:var(--raised)}
+}
+</style>
+<div class="fab" id="fab">
+  <div class="fab-scrim" id="fabScrim"></div>
+  <nav class="fab-menu" id="fabMenu" aria-label="Jump to a section"><ul>
+    <li><a href="#mars">Mars</a></li>
+    <li><a href="#hiyp">HIYP</a></li>
+    <li><a href="#ai">AI</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#record">Background</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#notes">Notes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <button class="fab-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="fabMenu"><span></span><span></span><span></span></button>
+</div>
+<span class="sr" role="status" aria-live="polite" id="copyStatus"></span>
+
+<script>
+(()=>{'use strict';
+const D=document,R=D.documentElement,RM=R.classList.contains('rm');
+const $=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
+const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+
+/* one frame loop. A module only ticks while its element is near the viewport. */
+const mods=[];
+const io=new IntersectionObserver(es=>{for(const e of es)e.target._vis=e.isIntersecting},{rootMargin:'120px 0px'});
+const add=(el,tick)=>{el._vis=false;io.observe(el);mods.push({el,tick})};
+const prog=el=>{const r=el.getBoundingClientRect(),span=r.height-innerHeight;return span>0?clamp(-r.top/span):0};
+let sv=0,lastY=scrollY,lastT=performance.now();
+function frame(t){
+  const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  const y=scrollY;sv=lerp(sv,y-lastY,.2);lastY=y;
+  for(const m of mods)if(m.el._vis){try{m.tick(t/1000,dt)}catch(e){console.error(e);m.el._vis=false;io.unobserve(m.el)}}
+  requestAnimationFrame(frame);
+}
+if(R.classList.contains('boot'))setTimeout(()=>R.classList.remove('boot'),3200);
+
+function glProg(gl,vs,fs){
+  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+  const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,vs));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p;
+}
+
+/* 1. Liquid cursor reveal. A real fluid solve on the GPU (advect, project, advect dye). The dye decides where Mars shows through Earth. */
+function liquid(){
+  const sec=$('.hero'),cv=$('#liquid');let gl=null;
+  try{gl=cv.getContext('webgl2',{antialias:false,alpha:false})}catch(e){}
+  if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'))){sec.classList.add('nogl');return}
+  const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const H='precision highp float;varying vec2 v;';
+  const ADV=H+'uniform sampler2D V,S;uniform vec2 px;uniform float dt,diss;void main(){gl_FragColor=diss*texture2D(S,v-dt*texture2D(V,v).xy*px);}';
+  const SPL=H+'uniform sampler2D S;uniform vec2 pt;uniform vec3 col;uniform float rad,asp,cap;void main(){vec2 d=v-pt;d.x*=asp;vec3 b=texture2D(S,v).xyz+exp(-dot(d,d)/rad)*col;gl_FragColor=vec4(clamp(b,-cap,cap),1.);}';
+  const DIV=H+'uniform sampler2D V;uniform vec2 px;void main(){float L=texture2D(V,v-vec2(px.x,0.)).x,R=texture2D(V,v+vec2(px.x,0.)).x,B=texture2D(V,v-vec2(0.,px.y)).y,T=texture2D(V,v+vec2(0.,px.y)).y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}';
+  const PRE=H+'uniform sampler2D P,D;uniform vec2 px;void main(){float L=texture2D(P,v-vec2(px.x,0.)).x,R=texture2D(P,v+vec2(px.x,0.)).x,B=texture2D(P,v-vec2(0.,px.y)).x,T=texture2D(P,v+vec2(0.,px.y)).x;gl_FragColor=vec4((L+R+B+T-texture2D(D,v).x)*.25,0.,0.,1.);}';
+  const GRA=H+'uniform sampler2D P,V;uniform vec2 px;void main(){float L=texture2D(P,v-vec2(px.x,0.)).x,R=texture2D(P,v+vec2(px.x,0.)).x,B=texture2D(P,v-vec2(0.,px.y)).x,T=texture2D(P,v+vec2(0.,px.y)).x;gl_FragColor=vec4(texture2D(V,v).xy-vec2(R-L,T-B),0.,1.);}';
+  const FAD=H+'uniform sampler2D S;uniform float k;void main(){gl_FragColor=k*texture2D(S,v);}';
+  const REN=H+`uniform sampler2D T;uniform vec2 res;uniform float G;
+float h1(float n){return fract(sin(n*127.1)*43758.5453);}
+float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
+float fb(float x){return n1(x)*.5+n1(x*2.03+7.1)*.25+n1(x*4.01+3.3)*.125+n1(x*8.1+1.7)*.0625;}
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec4 scene(vec2 c,vec2 cell,float mars){
+  float asp=res.x/res.y,x=c.x*asp,env=mix(.14,1.,smoothstep(.12,1.,c.x));
+  for(int j=0;j<5;j++){
+    float k=float(4-j),t=k/4.;
+    float amp=mix(.5,.15,t)*(1.+.3*mars),base=mix(.2,.02,t);
+    float hg=(base+amp*fb(x*(1.1+k*.5)+k*13.7+mars*91.3))*env;
+    if(c.y<hg){
+      float fall=mix(1.,.5,smoothstep(0.,.22,hg-c.y));
+      vec3 e=mix(vec3(.15,.25,.30),vec3(.50,.58,.63),t);
+      vec3 ma=mix(vec3(.46,.15,.07),vec3(1.,.47,.28),t);
+      return vec4(mix(e,ma,mars)*fall,(.26+.14*t)*smoothstep(0.,.03,hg-c.y));
+    }
+  }
+  if(mars>.5){
+    vec2 sp=(c-vec2(.8,.8))*vec2(asp,1.);
+    if(dot(sp,sp)<.0016)return vec4(1.,.84,.66,.42);
+    if(h2(cell)>.987)return vec4(.62,.46,.4,.16);
+  }
+  return vec4(0.);
+}
+void main(){
+  vec2 f=gl_FragCoord.xy,cell=floor(f/G),c=(cell+.5)*G/res;float l=length(fract(f/G)-.5);
+  float m=smoothstep(.12,.5,texture2D(T,c).x),soft=smoothstep(.04,.75,texture2D(T,v).x);
+  vec4 e=scene(c,cell,0.),ms=scene(c,cell,1.);
+  float fade=mix(.45,1.,smoothstep(.15,.6,v.x));
+  float re=mix(e.a,e.a*.35,m),rm=ms.a*mix(.35,1.,m);
+  vec3 bg=mix(vec3(.047,.043,.039),vec3(.105,.045,.03),soft);
+  vec3 col=bg+e.rgb*(1.-smoothstep(re-.1,re,l))*fade*.85*(1.-m)+ms.rgb*(1.-smoothstep(rm-.1,rm,l))*m;
+  gl_FragColor=vec4(col,1.);
+}`;
+  let P;try{P={adv:glProg(gl,VS,ADV),spl:glProg(gl,VS,SPL),div:glProg(gl,VS,DIV),pre:glProg(gl,VS,PRE),gra:glProg(gl,VS,GRA),fad:glProg(gl,VS,FAD),ren:glProg(gl,VS,REN)}}catch(e){console.error(e);sec.classList.add('nogl');return}
+  const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const locs=new Map(),U=(p,n)=>{let m=locs.get(p);if(!m){m={};locs.set(p,m)}return n in m?m[n]:(m[n]=gl.getUniformLocation(p,n))};
+  function mk(w,h){
+    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('fbo');
+    gl.viewport(0,0,w,h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+    return{t,f,w,h};
+  }
+  const dbl=(w,h)=>{const o={a:mk(w,h),b:mk(w,h),swap(){const t=o.a;o.a=o.b;o.b=t}};return o};
+  const dpr=Math.min(devicePixelRatio||1,1.5);let W=0,H2=0,vel,dye,dv,pr,ok=false;
+  function resize(){
+    const r=cv.getBoundingClientRect(),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+    if(!w||!h||(w===W&&h===H2))return false;
+    W=cv.width=w;H2=cv.height=h;const asp=w/h,sw=144,sh=Math.max(32,Math.round(sw/asp)),dw=448,dh=Math.max(64,Math.round(dw/asp));
+    try{vel=dbl(sw,sh);dye=dbl(dw,dh);dv=mk(sw,sh);pr=dbl(sw,sh);ok=true}catch(e){ok=false;sec.classList.add('nogl')}
+    return ok;
+  }
+  let unit=0;
+  function use(p){gl.useProgram(p);const a=gl.getAttribLocation(p,'p');gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);unit=0}
+  const tex=(p,n,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform1i(U(p,n),unit++)};
+  const out=t=>{gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.f:null);gl.viewport(0,0,t?t.w:W,t?t.h:H2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  function splat(x,y,dx,dy,amt,rad){
+    const p=P.spl,asp=W/H2;
+    use(p);tex(p,'S',vel.a);gl.uniform2f(U(p,'pt'),x,y);gl.uniform3f(U(p,'col'),dx,dy,0);gl.uniform1f(U(p,'rad'),rad*1.4);gl.uniform1f(U(p,'asp'),asp);gl.uniform1f(U(p,'cap'),900);out(vel.b);vel.swap();
+    use(p);tex(p,'S',dye.a);gl.uniform2f(U(p,'pt'),x,y);gl.uniform3f(U(p,'col'),amt,0,0);gl.uniform1f(U(p,'rad'),rad);gl.uniform1f(U(p,'asp'),asp);gl.uniform1f(U(p,'cap'),1);out(dye.b);dye.swap();
+  }
+  function step(dt){
+    let p=P.div;use(p);tex(p,'V',vel.a);gl.uniform2f(U(p,'px'),1/vel.a.w,1/vel.a.h);out(dv);
+    p=P.fad;use(p);tex(p,'S',pr.a);gl.uniform1f(U(p,'k'),.8);out(pr.b);pr.swap();
+    p=P.pre;for(let i=0;i<14;i++){use(p);tex(p,'P',pr.a);tex(p,'D',dv);gl.uniform2f(U(p,'px'),1/vel.a.w,1/vel.a.h);out(pr.b);pr.swap()}
+    p=P.gra;use(p);tex(p,'P',pr.a);tex(p,'V',vel.a);gl.uniform2f(U(p,'px'),1/vel.a.w,1/vel.a.h);out(vel.b);vel.swap();
+    p=P.adv;use(p);tex(p,'V',vel.a);tex(p,'S',vel.a);gl.uniform2f(U(p,'px'),1/vel.a.w,1/vel.a.h);gl.uniform1f(U(p,'dt'),dt);gl.uniform1f(U(p,'diss'),Math.exp(-1.6*dt));out(vel.b);vel.swap();
+    use(p);tex(p,'V',vel.a);tex(p,'S',dye.a);gl.uniform2f(U(p,'px'),1/vel.a.w,1/vel.a.h);gl.uniform1f(U(p,'dt'),dt);gl.uniform1f(U(p,'diss'),Math.exp(-.42*dt));out(dye.b);dye.swap();
+  }
+  function draw(){const p=P.ren;use(p);tex(p,'T',dye.a);gl.uniform2f(U(p,'res'),W,H2);gl.uniform1f(U(p,'G'),Math.round(8*dpr));out(null)}
+  /* pointer: moving paints and pushes, resting keeps a pool open under the cursor, leaving lets it close on its own */
+  let mx=0,my=0,lx=0,ly=0,inside=false,seen=false,leftAt=-9,ax=.7,ay=.4;
+  const at=e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=1-(e.clientY-r.top)/r.height};
+  sec.addEventListener('pointerenter',e=>{at(e);lx=mx;ly=my;inside=true;seen=true});
+  sec.addEventListener('pointermove',e=>{at(e);if(!inside){lx=mx;ly=my;inside=true;seen=true}},{passive:true});
+  const leave=()=>{inside=false;leftAt=performance.now()/1000};
+  sec.addEventListener('pointerleave',leave);sec.addEventListener('pointercancel',leave);
+  function input(t,dt){
+    if(inside){
+      const dx=mx-lx,dy=my-ly,asp=W/H2,dist=Math.hypot(dx*asp,dy);
+      if(dist>.0008){
+        const n=Math.min(8,Math.max(1,Math.ceil(dist/.02))),f=24/Math.sqrt(n);
+        for(let i=1;i<=n;i++)splat(lx+dx*i/n,ly+dy*i/n,dx*vel.a.w*f,dy*vel.a.h*f,Math.min(.5,.1+dist*5)/Math.sqrt(n),.0045);
+      }else splat(mx,my,0,0,2.4*dt,.0038);
+      lx=mx;ly=my;
+    }else if(!seen||t-leftAt>3.5){
+      const nx=.68+.2*Math.sin(t*.4),ny=.44+.2*Math.sin(t*.62+1.3);
+      splat(nx,ny,(nx-ax)*vel.a.w*900*dt,(ny-ay)*vel.a.h*900*dt,3.2*dt,.005);ax=nx;ay=ny;
+    }
+  }
+  if(RM){const still=()=>{if(resize()){for(let i=0;i<70;i++){const t=i/60;splat(.62+.2*t,.38+.12*Math.sin(t*4),6,2,.2,.006);step(1/60)}draw()}};still();addEventListener('resize',still);return}
+  add(sec,(t,dt)=>{resize();if(!ok)return;const d=Math.max(.004,Math.min(dt,1/30));input(t,d);step(d);draw()});
+}
+
+/* 10. Agentic build. Blocks start as wireframes. A swarm of named cursors fills them in as the section scrolls into view. */
+function agents(){
+  const root=$('#build');if(RM||!root)return;
+  const blks=$$('.blk',root),names=['ticket','context','build','test','review'];
+  const cs=names.map(n=>{const d=D.createElement('div');d.className='agent';d.setAttribute('aria-hidden','true');
+    d.innerHTML='<svg viewBox="0 0 16 16"><path d="M1.5 1.5l4.8 12 1.9-5 5-1.9z"/></svg><span>'+n+'</span>';root.appendChild(d);return{d,x:0,y:0,init:false}});
+  blks.forEach(b=>b.classList.add('todo'));let built=0;
+  add(root,t=>{
+    const r=root.getBoundingClientRect(),vh=innerHeight;
+    const p=clamp((vh*.85-r.top)/(r.height+vh*.35));
+    const want=Math.round(clamp(p*1.08)*blks.length);
+    if(want!==built){
+      blks.forEach((b,i)=>{const on=i<want;
+        if(on&&b.classList.contains('todo')){b.classList.remove('todo');b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),480)}
+        else if(!on)b.classList.add('todo')});
+      built=want;
+    }
+    const active=p>0&&built<blks.length;
+    cs.forEach((c,i)=>{
+      const b=blks[Math.min(blks.length-1,built+i)],br=b.getBoundingClientRect();
+      const tx=Math.min(r.width-96,br.left-r.left+20+((i*97+built*53)%Math.max(40,br.width-90))),ty=br.top-r.top+br.height*.5+Math.sin(t*3+i)*3;
+      if(!c.init){c.x=clamp(tx+(i-2)*140,0,r.width-96);c.y=ty+260;c.init=true}
+      c.x=lerp(c.x,tx,.13);c.y=lerp(c.y,ty,.13);
+      c.d.style.transform='translate('+c.x.toFixed(1)+'px,'+c.y.toFixed(1)+'px)';c.d.classList.toggle('on',active);
+    });
+  });
+}
+
+/* 5. Genie scroll. Cards lean into the scroll so their leading edge narrows in perspective, trail slightly behind, and settle on a spring when you stop. */
+function genie(){
+  const root=$('#genie');if(RM||!root)return;
+  const cards=$$('.card',root).map((el,i)=>({el,k:0,rate:.2-.035*(i%3)}));let k=0,kv=0,vs=0,dirty=false;
+  add(root,(t,dt)=>{
+    vs=lerp(vs,sv,.12);
+    const target=clamp(vs/80,-1,1);
+    kv+=((target-k)*70-kv*15)*dt;k+=kv*dt;
+    if(Math.abs(k)<.002&&Math.abs(kv)<.02&&Math.abs(target)<.002){if(dirty){cards.forEach(c=>{c.k=0;c.el.style.transform=''});dirty=false}return}
+    dirty=true;
+    for(const c of cards){
+      c.k=lerp(c.k,k,c.rate);
+      c.el.style.transform='perspective(1100px) translateY('+(c.k*16).toFixed(2)+'px) rotateX('+(c.k*8).toFixed(3)+'deg) scale('+(1-Math.abs(c.k)*.025).toFixed(4)+')';
+    }
+  });
+}
+
+/* 6. 3D product flip. Scroll spins the HIYP module once. The label swaps while the face is turned away. */
+function flip(){
+  const sec=$('#hiyp'),slab=$('#slab'),steps=$$('#steps li'),fw=$('#fw'),fp=$('#fp');
+  if(RM){steps.forEach(li=>li.classList.add('on'));return}
+  const A=[fw.textContent,fp.innerHTML],C=['Advise','voice query<br>survival knowledge base<br>works offline'];
+  let cur=-1,third=false;
+  add(sec,()=>{
+    const a=ss(.06,.94,prog(sec))*360;
+    slab.style.transform='rotateX(-10deg) rotateY('+(a-24).toFixed(2)+'deg)';
+    const idx=a<114?0:a<294?1:2;
+    if(idx!==cur){cur=idx;steps.forEach((li,i)=>li.classList.toggle('on',i===idx))}
+    const wantC=a>204;if(wantC!==third){third=wantC;fw.textContent=(wantC?C:A)[0];fp.innerHTML=(wantC?C:A)[1]}
+  });
+}
+
+/* 2 + 4. Page fly-through and particle disintegration. The manifesto tilts back into a ground plane while a planet of particles rises. */
+function planet(){
+  const sec=$('#mars'),stage=$('#marsStage'),cv=$('#planet'),sheet=$('#sheet'),program=$('#program');
+  const small=innerWidth<820,N=small?60000:150000;let gl=null,P=null,buf=null,ready=false;
+  try{gl=cv.getContext('webgl',{antialias:false,alpha:false})}catch(e){}
+  const VS=`attribute vec3 pos,rnd;attribute float nz;
+uniform float rot,asp,scale,psize,burst,time;uniform vec2 ctr;uniform vec3 trail[12];
+varying vec3 col;varying float al;
+void main(){
+  vec3 p=pos*(1.+.035*(nz-.5));
+  float c=cos(rot),s=sin(rot);
+  p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);
+  p=vec3(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y,p.z);
+  vec2 ia=vec2(1./asp,1.);
+  vec2 ndc=ctr+p.xy*scale*ia;
+  vec2 push=vec2(0.);float f=0.;
+  for(int i=0;i<12;i++){vec2 d=(ndc-trail[i].xy)*vec2(asp,1.);float g=exp(-dot(d,d)/.034)*trail[i].z;f+=g;push+=(normalize(d+vec2(1e-4))*.6+(rnd.xy-.5)*.5)*g;}
+  push/=max(1.,f);f=min(f,1.);f=f*f*(3.-2.*f);
+  push+=vec2(sin(time*1.3+rnd.x*6.283),cos(time*1.1+rnd.y*6.283))*.14*f;
+  ndc+=push*.085*mix(.3,1.,rnd.z)*ia+(rnd.xy-.5)*burst*2.6*ia;
+  float lit=clamp(dot(normalize(p),normalize(vec3(-.55,.45,.7))),0.,1.);
+  float front=smoothstep(-.15,.2,p.z);
+  vec3 base=mix(vec3(.36,.11,.05),vec3(.89,.34,.18),smoothstep(.3,.58,nz));
+  base=mix(base,vec3(1.,.72,.5),smoothstep(.62,.82,nz));
+  base=mix(base,vec3(.95,.93,.9),smoothstep(.9,.95,abs(pos.y)+(nz-.5)*.1));
+  col=base*(.1+.95*lit)+vec3(1.,.5,.3)*f*.12;
+  al=mix(.04,.62,front)*(.45+.55*rnd.z)*(1.-.6*burst)*(1.-.25*f);
+  gl_Position=vec4(ndc,0.,1.);
+  gl_PointSize=psize*(.7+.9*rnd.z)*(1.+f*.25);
+}`;
+  const FS='precision mediump float;varying vec3 col;varying float al;void main(){float a=(1.-smoothstep(.2,.5,length(gl_PointCoord-.5)))*al;gl_FragColor=vec4(col*a,1.);}';
+  function build(){
+    try{P=glProg(gl,VS,FS)}catch(e){console.error(e);gl=null;return}
+    const hs=(x,y,z)=>{const n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return n-Math.floor(n)};
+    const vn=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);let a=x-xi,b=y-yi,c=z-zi;a=a*a*(3-2*a);b=b*b*(3-2*b);c=c*c*(3-2*c);
+      const L=(p,q,t)=>p+(q-p)*t;
+      return L(L(L(hs(xi,yi,zi),hs(xi+1,yi,zi),a),L(hs(xi,yi+1,zi),hs(xi+1,yi+1,zi),a),b),L(L(hs(xi,yi,zi+1),hs(xi+1,yi,zi+1),a),L(hs(xi,yi+1,zi+1),hs(xi+1,yi+1,zi+1),a),b),c)};
+    const d=new Float32Array(N*7),ga=Math.PI*(3-Math.sqrt(5));
+    for(let i=0;i<N;i++){
+      const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*ga,x=Math.cos(th)*r,z=Math.sin(th)*r,o=i*7;
+      d[o]=x;d[o+1]=y;d[o+2]=z;d[o+3]=Math.random();d[o+4]=Math.random();d[o+5]=Math.random();
+      d[o+6]=vn(x*1.7+5,y*1.7,z*1.7)*.5+vn(x*3.6,y*3.6+9,z*3.6)*.27+vn(x*7.5,y*7.5,z*7.5+3)*.15+vn(x*15,y*15,z*15)*.08;
+    }
+    buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);
+    gl.useProgram(P);
+    [['pos',3,0],['rnd',3,12],['nz',1,24]].forEach(([n,s,o])=>{const a=gl.getAttribLocation(P,n);if(a<0)return;gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,s,gl.FLOAT,false,28,o)});
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.047,.043,.039,1);
+    ready=true;
+  }
+  /* the cursor leaves a slow trail of soft influences. Each one eases in, then eases out, so particles lift and settle instead of jumping. */
+  const TN=12,trail=new Float32Array(TN*3),ages=new Float32Array(TN).fill(9);let head=0,px=0,py=0,sx=0,sy=0,over=false,fresh=true,lastDrop=0,lastT=0;
+  stage.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=1-(e.clientY-r.top)/r.height*2;over=true},{passive:true});
+  stage.addEventListener('pointerleave',()=>{over=false;fresh=true});
+  const dpr=Math.min(devicePixelRatio||1,2);let W=0,H=0;
+  function render(t,p){
+    if(!gl||!ready)return;
+    const r=cv.getBoundingClientRect(),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+    if(!w||!h)return;if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}
+    const dt=Math.min(.05,Math.max(0,t-lastT));lastT=t;
+    if(over){
+      if(fresh){sx=px;sy=py;fresh=false}
+      sx=lerp(sx,px,.1);sy=lerp(sy,py,.1);
+      if(t-lastDrop>.16){trail[head*3]=sx;trail[head*3+1]=sy;ages[head]=0;head=(head+1)%TN;lastDrop=t}
+    }
+    for(let i=0;i<TN;i++){ages[i]+=dt;trail[i*3+2]=ss(0,.45,ages[i])*(1-ss(.6,1.9,ages[i]))}
+    const u=n=>gl.getUniformLocation(P,n),asp=W/H,rise=ss(.2,.78,p);
+    gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(P);
+    gl.uniform1f(u('rot'),t*.07+p*1.6);gl.uniform1f(u('time'),t);gl.uniform1f(u('asp'),asp);gl.uniform1f(u('scale'),asp<1?.5*asp+.12:.64);
+    gl.uniform1f(u('psize'),dpr*(small?1.5:1.75));gl.uniform1f(u('burst'),1-ss(.22,.72,p));
+    gl.uniform2f(u('ctr'),asp<1.25?0:.4,lerp(-1.8,asp<1.25?.5:.08,rise));
+    gl.uniform3fv(u('trail[0]'),trail);
+    gl.drawArrays(gl.POINTS,0,N);
+  }
+  if(gl)setTimeout(()=>{build();if(RM)render(0,1)},RM?50:700);
+  if(RM)return;
+  add(sec,t=>{
+    const p=prog(sec),tilt=ss(.14,.6,p);
+    sheet.style.transform='translateY('+(tilt*8).toFixed(2)+'%) rotateX('+(tilt*76).toFixed(2)+'deg) scale('+(1+tilt*.3).toFixed(3)+')';
+    sheet.style.opacity=(1-ss(.44,.74,p)).toFixed(3);
+    const s=ss(.66,.84,p);program.style.opacity=s.toFixed(3);program.style.transform='translateY('+((1-s)*30).toFixed(1)+'px)';
+    program.style.pointerEvents=s>.5?'auto':'none';
+    render(t,p);
+  });
+}
+
+/* 9. Cylinder carousel. Twelve cards on a tilted drum. Drag, use the arrow keys, or let the scroll spin it. */
+function cylinder(){
+  const wrap=$('#cylWrap'),stage=$('#cylStage'),cyl=$('#cyl');if(RM||!wrap)return;
+  const recs=$$('.rec',cyl),n=recs.length,stepA=360/n;wrap.classList.add('is3d');
+  let Rd=0;const lay=()=>{const cw=recs[0].offsetWidth;Rd=Math.round((cw+18)/2/Math.tan(Math.PI/n));recs.forEach((r,i)=>r.style.transform='rotateY('+(i*stepA)+'deg) translateZ('+Rd+'px)')};
+  lay();addEventListener('resize',lay);
+  let ang=0,vel=0,target=null,drag=false,lx=0;
+  stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;target=null;try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;vel=dx*.2;ang+=vel});
+  const up=()=>{drag=false};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  const go=d=>{target=Math.round((target===null?ang:target)/stepA)*stepA-d*stepA};
+  $('#cylNext').addEventListener('click',()=>go(1));$('#cylPrev').addEventListener('click',()=>go(-1));
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+  add(wrap,()=>{
+    if(target!==null){ang=lerp(ang,target,.12);vel=0;if(Math.abs(ang-target)<.05){ang=target;target=null}}
+    else if(!drag){vel=lerp(vel,-.045-sv*.035,.06);ang+=vel}
+    cyl.style.transform='translateZ('+(-Rd)+'px) rotateX(-5deg) rotateZ(-4deg) rotateY('+ang.toFixed(2)+'deg)';
+    recs.forEach((r,i)=>{const a=((i*stepA+ang)%360+540)%360-180;r.style.opacity=clamp(1.2-Math.abs(a)/72).toFixed(2)});
+  });
+}
+
+/* 3. Object click momentum. Every skill is a body with its own physics. Sweep the cursor to knock them, click to recolor. */
+function physics(){
+  const pit=$('#pit');if(!pit)return;const els=$$('.disc',pit);
+  els.forEach(el=>el.addEventListener('click',()=>{
+    el._c=((el._c||0)+1)%4;el.classList.remove('c1','c2','c3');if(el._c)el.classList.add('c'+el._c);
+    if(el._b){el._b.vy-=520+Math.random()*260;el._b.vx+=(Math.random()-.5)*620}
+  }));
+  if(RM)return;
+  const radii=els.map(e=>e.offsetWidth/2);pit.classList.add('is-phys');
+  let W=pit.clientWidth,H=pit.clientHeight;
+  const bs=els.map((el,i)=>{const r=radii[i],b={el,r,x:r+Math.random()*(W-2*r),y:-r-i*40-Math.random()*40,vx:(Math.random()-.5)*90,vy:0};el._b=b;return b});
+  addEventListener('resize',()=>{W=pit.clientWidth;H=pit.clientHeight});
+  let px=-999,py=-999,pvx=0,pvy=0,pin=false;
+  pit.addEventListener('pointermove',e=>{const r=pit.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(pin){pvx=lerp(pvx,(x-px)*60,.5);pvy=lerp(pvy,(y-py)*60,.5)}px=x;py=y;pin=true},{passive:true});
+  pit.addEventListener('pointerleave',()=>{pin=false});
+  add(pit,(t,dt)=>{
+    const h=Math.min(dt,.033)/2,sp=Math.hypot(pvx,pvy),n=bs.length;
+    for(let s=0;s<2;s++){
+      for(const b of bs){
+        b.vy+=1500*h;b.vx*=.996;b.x+=b.vx*h;b.y+=b.vy*h;
+        if(b.x<b.r){b.x=b.r;b.vx=-b.vx*.4}else if(b.x>W-b.r){b.x=W-b.r;b.vx=-b.vx*.4}
+        if(b.y>H-b.r){b.y=H-b.r;b.vy=-b.vy*.3;b.vx*=.9}
+        if(pin&&sp>90){const dx=b.x-px,dy=b.y-py,d=Math.hypot(dx,dy),m=b.r+22;
+          if(d<m&&d>0){const k=Math.min(1,sp/900);b.vx+=(dx/d*260+pvx*.5)*k;b.vy+=(dy/d*260+pvy*.5)*k}}
+        b.vx=clamp(b.vx,-2400,2400);b.vy=clamp(b.vy,-2400,2400);
+      }
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+        const a=bs[i],b=bs[j],dx=b.x-a.x,dy=b.y-a.y,min=a.r+b.r,d2=dx*dx+dy*dy;
+        if(d2<min*min&&d2>0){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,o=(min-d)/2;
+          a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
+          const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const jm=-1.25*rv/2;a.vx-=nx*jm;a.vy-=ny*jm;b.vx+=nx*jm;b.vy+=ny*jm}}
+      }
+    }
+    pvx*=.85;pvy*=.85;
+    for(const b of bs)b.el.style.transform='translate('+(b.x-b.r).toFixed(1)+'px,'+(b.y-b.r).toFixed(1)+'px)';
+  });
+}
+
+/* 7. Hyperspace tunnel. Scroll glides the camera past the archive. A perspective starfield sits still as points and stretches into streaks with speed. */
+function tunnel(){
+  const sec=$('#archive'),stage=$('#tunnelStage'),head=$('#tunnelHead'),cv=$('#warp'),hud=$('#tunnelHud'),count=$('#tunnelCount'),bar=$('#tunnelBar');if(RM||!sec)return;
+  const plates=$$('.plate',sec),n=plates.length,GAP=760,ctx=cv.getContext('2d'),TAU=6.2832,NEAR=.14;
+  const pos=plates.map((el,i)=>({el,a:i*2.39996+.6,z:-(i*GAP+340)}));
+  const tints=['243,239,233','243,239,233','243,239,233','243,239,233','243,239,233','243,239,233','255,160,120','150,185,205'];
+  const mkq=()=>.07+.93*Math.sqrt(Math.random());
+  const stars=Array.from({length:innerWidth<820?260:520},()=>({a:Math.random()*TAU,q:mkq(),d:NEAR+Math.random()*(1-NEAR),w:Math.random(),c:tints[Math.floor(Math.random()*tints.length)]}));
+  const dpr=Math.min(devicePixelRatio||1,2),pad=k=>(k<10?'0':'')+k;let cam=-1,vz=0,boost=0,near=-1,shown=0,lp=0;
+  add(sec,(t,dt)=>{
+    const r=stage.getBoundingClientRect(),W=r.width,H=r.height,cw=Math.round(W*dpr),ch=Math.round(H*dpr);
+    if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+    const p=prog(sec),target=p*(n*GAP+420);
+    if(cam<0)cam=target;
+    const prev=cam;cam+=(target-cam)*(1-Math.exp(-dt*5.5));          /* the camera eases toward the scroll position instead of snapping to it */
+    vz=lerp(vz,dt>0?(cam-prev)/dt:0,.18);
+    if(p>.004&&lp<=.004)boost=1;lp=p;boost*=Math.pow(.95,dt*60);
+    const dir=vz<-40?-1:1,warp=Math.min(1.4,Math.abs(vz)/4200+boost*.7),rx=Math.min(W*(W<820?.16:.26),360),ry=Math.min(H*.17,150);
+    head.style.opacity=(1-ss(.01,.07,p)).toFixed(2);
+    let best=-1,bd=1e9;
+    pos.forEach((q,i)=>{
+      const z=q.z+cam,st=q.el.style;
+      if(z<-2500||z>270){st.opacity=0;st.pointerEvents='none';return}
+      const o=ss(-2500,-1300,z)*(1-ss(40,270,z));
+      st.opacity=o.toFixed(3);st.pointerEvents=o>.5?'auto':'none';st.zIndex=Math.round(z+4000);
+      st.transform='translate3d('+(Math.cos(q.a)*rx).toFixed(1)+'px,'+(Math.sin(q.a)*ry).toFixed(1)+'px,'+z.toFixed(1)+'px) rotateY('+(-Math.cos(q.a)*9).toFixed(1)+'deg)';
+      const d=Math.abs(z+140);if(d<bd){bd=d;best=i}
+    });
+    if(bd>300)best=-1;
+    if(best!==near){if(near>=0)plates[near].classList.remove('near');if(best>=0)plates[best].classList.add('near');near=best}
+    const k=clamp(Math.round((cam-200)/GAP)+1,1,n);if(k!==shown){shown=k;count.textContent=pad(k)+' / '+pad(n)}
+    hud.style.opacity=(ss(.015,.07,p)*(1-ss(.975,1,p))).toFixed(2);bar.style.transform='scaleX('+p.toFixed(4)+')';
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2,maxR=Math.hypot(cx,cy)*1.04,wz=Math.min(1,warp);
+    if(wz>.02){
+      const g=ctx.createRadialGradient(cx,cy,0,cx,cy,maxR*.5);
+      g.addColorStop(0,'rgba(255,140,100,'+(.14*wz).toFixed(3)+')');g.addColorStop(.4,'rgba(228,87,46,'+(.04*wz).toFixed(3)+')');g.addColorStop(1,'rgba(228,87,46,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    }
+    ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+    const v=(.012+warp*.62)*dir,step=v*dt,len=Math.abs(v)*.085;
+    for(const s of stars){
+      s.d-=step*(.7+s.w*.6);
+      let rr=s.q*NEAR/s.d;
+      if(rr>1.03||s.d<.02){s.d=1;s.q=mkq();s.a=Math.random()*TAU;rr=s.q*NEAR}
+      else if(s.d>1){s.q=mkq();s.a=Math.random()*TAU;s.d=Math.max(NEAR*s.q/1.02,.03);rr=s.q*NEAR/s.d}
+      const depth=1-s.d,al=clamp(depth*1.9)*clamp((1.03-rr)*12)*(.3+.7*s.w),size=.45+depth*(.9+s.w*.9);
+      if(al<.02)continue;
+      const r1=rr*maxR,r0=s.q*NEAR/Math.min(1.2,s.d+dir*len*s.d*1.6)*maxR,c=Math.cos(s.a),sn=Math.sin(s.a),L=Math.abs(r1-r0);
+      if(L<1.6){ctx.fillStyle='rgba('+s.c+','+al.toFixed(3)+')';ctx.beginPath();ctx.arc(cx+c*r1,cy+sn*r1,size,0,TAU);ctx.fill();continue}
+      const rm=r0+(r1-r0)*.6;
+      ctx.lineWidth=size*.9;ctx.strokeStyle='rgba('+s.c+','+(al*.28).toFixed(3)+')';
+      ctx.beginPath();ctx.moveTo(cx+c*r0,cy+sn*r0);ctx.lineTo(cx+c*rm,cy+sn*rm);ctx.stroke();
+      ctx.lineWidth=size*1.6;ctx.strokeStyle='rgba('+s.c+','+al.toFixed(3)+')';
+      ctx.beginPath();ctx.moveTo(cx+c*rm,cy+sn*rm);ctx.lineTo(cx+c*r1,cy+sn*r1);ctx.stroke();
+    }
+    ctx.globalCompositeOperation='source-over';
+  });
+}
+
+/* Notes open and close in place. A note linked by its id opens on arrival. */
+function notes(){
+  const list=$$('.note');
+  list.forEach(nt=>{
+    const b=$('.note-head',nt);$$('.note-in p',nt).forEach((p,i)=>p.style.setProperty('--n',Math.min(i,6)));
+    nt._set=o=>{nt.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')};
+    b.addEventListener('click',()=>nt._set(!nt.classList.contains('open')));
+  });
+  const byHash=()=>{const nt=list.find(x=>'#'+x.id===location.hash);if(nt)nt._set(true)};
+  byHash();addEventListener('hashchange',byHash);
+}
+
+/* Email controls copy the address and confirm it. Two copy methods, and the label only says Copied when one of them worked. */
+function email(){
+  const live=$('#copyStatus');
+  const legacy=t=>{try{const ta=D.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';D.body.appendChild(ta);ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,t.length);const ok=D.execCommand('copy');ta.remove();return ok}catch(e){return false}};
+  $$('[data-copy]').forEach(a=>{
+    const addr=a.dataset.copy,b=$('.cp-b',a),okHTML=b.innerHTML;let tm=0;
+    const show=ok=>{
+      clearTimeout(tm);a.classList.remove('copied','shown');void a.offsetWidth;
+      if(ok){b.innerHTML=okHTML;a.classList.add('copied')}else{b.textContent=addr;a.classList.add('shown')}
+      if(live)live.textContent=ok?'Email address copied':addr;
+      tm=setTimeout(()=>{a.classList.remove('copied','shown');if(live)live.textContent=''},ok?2300:4500);
+    };
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      const ok=legacy(addr);try{a.focus({preventScroll:true})}catch(_){}
+      if(ok){show(true);return}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(addr).then(()=>show(true),()=>show(false));else show(false);
+    });
+  });
+}
+/* Floating section menu on small screens. */
+function menu(){
+  const fab=$('#fab'),btn=$('#menuBtn');if(!fab||!btn)return;
+  const links=$$('.fab-menu a',fab);links.forEach((a,i)=>a.style.setProperty('--i',links.length-1-i));
+  const set=o=>{fab.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu')};
+  btn.addEventListener('click',()=>set(!fab.classList.contains('open')));
+  links.forEach(a=>a.addEventListener('click',()=>set(false)));
+  $('#fabScrim').addEventListener('click',()=>set(false));
+  D.addEventListener('keydown',e=>{if(e.key==='Escape'&&fab.classList.contains('open')){set(false);btn.focus()}});
+  addEventListener('resize',()=>{if(innerWidth>820)set(false)});
+}
+for(const f of[liquid,agents,genie,flip,planet,cylinder,physics,tunnel,notes,email,menu]){try{f()}catch(e){console.error(f.name,e)}}
+requestAnimationFrame(frame);
+})();
+
+</script>
 </body>
-
 </html>
