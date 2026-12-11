@@ -202,7 +202,7 @@ ul,ol{padding:0;list-style:none}
       <li><a href="#experience">Experience</a></li>
       <li><a href="#notes">Notes</a></li>
     </ul></nav>
-    <a class="btn btn-primary cp" href="mailto:agrimshars@gmail.com" data-copy="agrimshars@gmail.com"><span class="cp-stack"><span class="cp-a">Email me</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Copied</span></span></a>
+    <a class="btn btn-primary cp" href="#contact" data-copy="agrimshars@gmail.com" data-goto="#contact"><span class="cp-stack"><span class="cp-a">Contact me</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Email copied</span></span></a>
   </div>
 </header>
 
@@ -708,7 +708,7 @@ html:not(.js) .note-x,html:not(.js) .note-tease{display:none}
   <h2 class="h2">Contact</h2>
   <p class="lede">If you're working on space, autonomy or offline AI, I'd like to hear from you. I graduate in April 2027.</p>
   <div class="links">
-    <a class="cp" href="mailto:agrimshars@gmail.com" data-copy="agrimshars@gmail.com"><b>Email</b><span class="cp-stack"><span class="cp-a">agrimshars@gmail.com</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Copied</span></span></a>
+    <a class="cp" href="mailto:agrimshars@gmail.com" data-copy="agrimshars@gmail.com"><b>Email</b><span class="cp-stack"><span class="cp-a">agrimshars@gmail.com</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Email copied</span></span></a>
     <a href="https://www.linkedin.com/in/agrimshar" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/agrimshar</span></a>
     <a href="https://www.github.com/agrimshar" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/agrimshar</span></a>
     <a href="https://www.discord.com/users/heyreaper" target="_blank" rel="noopener"><b>Discord</b><span>heyreaper</span></a>
@@ -1190,6 +1190,7 @@ function email(){
     a.addEventListener('click',e=>{
       e.preventDefault();
       const ok=legacy(addr);try{a.focus({preventScroll:true})}catch(_){}
+      const to=a.dataset.goto&&$(a.dataset.goto);if(to)to.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
       if(ok){show(true);return}
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(addr).then(()=>show(true),()=>show(false));else show(false);
     });
