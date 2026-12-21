@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agrim Sharma</title>
-<meta name="claude:search" content="Personal site of Agrim Sharma, a creative, AI-forward engineer building offline infrastructure for Mars. A dark, framed single page with a Mars program, the HIYP wearable, AI agent work, projects, experience, skills and notes. Scroll and cursor effects include a liquid reveal, a particle planet, a 3D carousel and a physics playground.">
-<meta name="description" content="Agrim Sharma. A creative, AI-forward engineer building offline and decentralized tools for Mars.">
+<meta name="claude:search" content="Personal site of Agrim Sharma, a computer engineering student at the University of Toronto who builds things with AI and wants them to work offline, even on Mars. A dark, framed single page with a Mars program, the HIYP wearable, AI agent work, projects, experience, skills and notes. Scroll and cursor effects include a liquid reveal, a particle planet, a 3D carousel and a physics playground.">
+<meta name="description" content="I'm Agrim, a computer engineering student at U of T. I have a ton of ideas, and I build them with AI. The goal is to get them working offline, even on Mars.">
 <meta property="og:title" content="Agrim Sharma">
-<meta property="og:description" content="Engineer building for Mars.">
+<meta property="og:description" content="I have a ton of ideas, and I like it when they come to life. Right now I'm building for Mars.">
 <meta property="og:url" content="https://agrimshar.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://agrimshar.com/og.png">
@@ -26,7 +26,7 @@
    "@id": "https://agrimshar.com/#website",
    "url": "https://agrimshar.com/",
    "name": "Agrim Sharma",
-   "description": "Personal site of Agrim Sharma, a creative, AI-forward engineer building offline and decentralized tools for Mars.",
+   "description": "Personal site of Agrim Sharma, a computer engineering student in Toronto building offline and decentralized tools for Mars.",
    "inLanguage": "en",
    "publisher": {
     "@id": "https://agrimshar.com/#person"
@@ -46,7 +46,7 @@
    "mainEntity": {
     "@id": "https://agrimshar.com/#person"
    },
-   "dateModified": "2026-12-11"
+   "dateModified": "2026-12-21"
   },
   {
    "@type": "Person",
@@ -54,7 +54,7 @@
    "name": "Agrim Sharma",
    "url": "https://agrimshar.com/",
    "email": "mailto:agrimshars@gmail.com",
-   "description": "Creative, AI-forward engineer building offline and decentralized tools for Mars.",
+   "description": "Computer engineering student at the University of Toronto building offline and decentralized tools for Mars.",
    "jobTitle": "Engineer",
    "homeLocation": {
     "@type": "Place",
@@ -228,7 +228,7 @@ ul,ol{padding:0;list-style:none}
 <section class="hero" aria-label="Introduction">
   <canvas id="liquid" aria-hidden="true"></canvas>
   <h1>Agrim Sharma <span>Building for Mars.</span></h1>
-  <p class="lede">I'm a creative, AI-forward engineer. I come up with ideas and build them, from a survival wearable to an AI agent that runs with the internet off. Mars is where I want all of it to end up.</p>
+  <p class="lede">I have a ton of ideas, and I like it when they come to life. Right now I'm working on a survival wearable and an AI agent that runs with the internet off. The goal is to get all of it working on Mars one day.</p>
   <div class="hero-cta">
     <a class="btn btn-primary" href="#contact">Get in touch</a>
     <a class="btn btn-quiet" href="#mars">See what I'm building</a>
@@ -262,18 +262,18 @@ ul,ol{padding:0;list-style:none}
   <div class="stage" id="marsStage">
     <canvas id="planet" aria-hidden="true"></canvas>
     <div class="sheet" id="sheet">
-      <h2 class="h2">Mars has no cloud.</h2>
-      <p><strong>The nearest data center is 3 to 22 light-minutes away.</strong> Nobody can restart your server for you. Whatever you bring has to run on its own, talk to its neighbours, and repair itself.</p>
-      <p>A hiker with no signal has the same problem. So does a city with the grid down. I want to build tools for all three that are offline, decentralized, and in the hands of the person using them.</p>
+      <h2 class="h2">Why Mars?</h2>
+      <p><strong>From Mars, the closest data center is 3 to 22 light-minutes away.</strong> If your server goes down up there, nobody's coming to restart it. Whatever you bring has to run on its own, talk to whatever's nearby, and fix itself.</p>
+      <p>It's the same problem if you're hiking with no signal, or if the power goes out in your whole city. I want to build tools that still work in all three cases, where everything runs offline and you don't have to rely on someone else's servers.</p>
     </div>
     <div class="program" id="program">
       <span class="chip building">drafted December 2026</span>
       <h3 style="margin-top:14px">Mars Autonomy Labs</h3>
-      <p>My own engineering program. Nothing here has flown yet. I am building it in the open, one piece at a time.</p>
+      <p>This is my own engineering program. I just started it, so nothing has flown yet. I'm building it publicly, one piece at a time.</p>
       <dl>
-        <div><dt>Mars Scout</dt><dd>An autonomous drone that explores without a pilot or a link home.</dd></div>
-        <div><dt>Mars Mesh</dt><dd>Decentralized networking for robots that only have each other.</dd></div>
-        <div><dt>Mars Vision</dt><dd>Mapping and perception built from what the machines see.</dd></div>
+        <div><dt>Mars Scout</dt><dd>A drone that explores by itself, with no pilot and no connection back home.</dd></div>
+        <div><dt>Mars Mesh</dt><dd>A decentralized network so robots can talk to each other without a central server.</dd></div>
+        <div><dt>Mars Vision</dt><dd>Turns what the robots see into maps they can use.</dd></div>
         <div><dt>First build</dt><dd>Jamlog, a pipeline for drone flight logs.</dd></div>
       </dl>
     </div>
@@ -323,17 +323,17 @@ ul,ol{padding:0;list-style:none}
     <div class="flip-copy">
       <span class="chip building">building, capstone 2026 to 2027</span>
       <h2 class="h2" style="margin-top:16px">HIYP</h2>
-      <p class="lede">A wearable survival system that works with no signal. It reads your body and the air around you, runs its model on the device, and answers by voice. The idea came after I nearly died hiking in Switzerland. I pitched it, recruited three teammates, and we are building it now. You say it like hip.</p>
+      <p class="lede">My capstone project. It's a shirt with AI built into it that helps you survive when you have no signal. I had the idea after I nearly died hiking in Switzerland, so I pitched it, found three teammates, and now we're building it. It's pronounced "hip".</p>
       <ol class="steps" id="steps">
-        <li class="on"><b>Sense</b><span>An ESP32-S3 reads heart rate and blood oxygen, temperature, pressure and humidity, and a microphone.</span></li>
-        <li><b>Infer</b><span>A Radxa Rock 5B+ runs the model on the device. Nothing leaves it.</span></li>
-        <li><b>Advise</b><span>Ask out loud. It answers from a survival knowledge base built to be queried by voice.</span></li>
+        <li class="on"><b>Sense</b><span>An ESP32-S3 reads your heart rate and blood oxygen, plus the temperature, pressure and humidity around you. There's also a microphone.</span></li>
+        <li><b>Infer</b><span>A Radxa Rock 5B+ runs the AI model right on the device, so none of your data gets sent anywhere.</span></li>
+        <li><b>Advise</b><span>You ask it a question out loud, and it answers using a survival knowledge base we're putting together.</span></li>
       </ol>
     </div>
     <div class="rig" aria-hidden="true">
       <div class="slab" id="slab">
         <div class="face f"><span class="word" id="fw">Sense</span><span class="parts" id="fp">MAX30102 pulse and SpO2<br>BME280 air<br>INMP441 microphone</span></div>
-        <div class="face b"><span class="word">Infer</span><span class="parts">Radxa Rock 5B+<br>on-device model<br>0 bytes sent</span></div>
+        <div class="face b"><span class="word">Infer</span><span class="parts">Radxa Rock 5B+<br>on-device model<br>no internet needed</span></div>
         <div class="edge r"></div><div class="edge l"></div>
       </div>
     </div>
@@ -368,24 +368,24 @@ ul,ol{padding:0;list-style:none}
 </style>
 <section class="sec tick" id="ai">
   <h2 class="h2">Building with AI</h2>
-  <p class="lede">Most of what I make now, I make with AI agents. I design the workflow, they write the code, and I review all of it.</p>
+  <p class="lede">I make most of my stuff with AI agents now. I come up with the idea and the workflow, they write the code, and I review all of it. A few years ago, this would've taken me months.</p>
   <div class="work-grid" id="build">
     <div class="job-col">
       <article class="job">
-        <h3 class="blk">A coding agent my whole team adopted</h3>
+        <h3 class="blk">A coding agent my whole team ended up using</h3>
         <p class="mono blk">Built at Flipp</p>
         <ul>
-          <li class="blk">Eight Claude Code skills that take a Jira ticket to a review-ready pull request.</li>
-          <li class="blk">It looks up context through MCP, hands work to subagents, and checks itself with hooks.</li>
-          <li class="blk"><strong>All 12 engineers on my team adopted it.</strong> Sprint velocity rose 20% in the first month.</li>
-          <li class="blk">I trained the team on it, and built an MCP server that connects Claude Code to Databricks.</li>
+          <li class="blk">It's eight Claude Code skills that take a Jira ticket and turn it into a pull request that's ready for review.</li>
+          <li class="blk">It uses MCP to look up context, subagents to split up the work, and hooks to check itself.</li>
+          <li class="blk"><strong>All 12 engineers on my team started using it.</strong> Our sprint velocity went up 20% in the first month.</li>
+          <li class="blk">I taught the team how to use it, and I also built an MCP server that connects Claude Code to Databricks.</li>
         </ul>
       </article>
       <article class="job">
         <h3 class="blk">Offline local agent</h3>
         <p class="mono blk">llama.cpp, GGUF, OpenCode, Gemma, Qwen</p>
         <ul>
-          <li class="blk">An agent harness that runs fully on my laptop, with no subscription and no network.</li>
+          <li class="blk">An AI agent that runs completely on my laptop. No subscription, and it still works if the internet goes down.</li>
         </ul>
       </article>
     </div>
@@ -395,22 +395,22 @@ ul,ol{padding:0;list-style:none}
         <p class="mono blk">Python, Claude, OpenClaw</p>
         <ul>
           <li class="blk">A daily briefing on the 2026 Iran war, researched and written by a pipeline of Claude agents.</li>
-          <li class="blk">It pulls from 50+ news sources, clusters the stories and cross-checks them.</li>
-          <li class="blk"><strong>3,500 peak visitors.</strong> I cut context use and API costs by 50%.</li>
+          <li class="blk">It pulls from 50+ news sources, groups the same stories together, and cross-checks them.</li>
+          <li class="blk"><strong>It peaked at 3,500 visitors.</strong> I also got the context usage and API costs down by 50%.</li>
         </ul>
       </article>
       <article class="job">
         <h3 class="blk"><a href="https://github.com/agrimshar/agentpkg" target="_blank" rel="noopener">agentpkg</a></h3>
         <p class="mono blk">Open source</p>
         <ul>
-          <li class="blk">Write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.</li>
+          <li class="blk">You write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.</li>
         </ul>
       </article>
       <article class="job">
         <h3 class="blk">Talk at U of T</h3>
         <p class="mono blk">Seminar, 2026</p>
         <ul>
-          <li class="blk">How I use AI and built my skills.</li>
+          <li class="blk">I gave a talk on how I use AI and how I built my Claude Code skills.</li>
         </ul>
       </article>
     </div>
@@ -437,52 +437,52 @@ ul,ol{padding:0;list-style:none}
     <article class="card wide">
       <span class="chip">shipped</span>
       <h3><a href="https://www.gooutapp.site/" target="_blank" rel="noopener">Go Out</a></h3>
-      <p>An iOS venue discovery app with a live crowd heatmap, friend activity and RSVPs. My idea, built start to finish and shipped to real users.</p>
-      <p class="res">1,000+ venues in 3 cities. Ranking query p95 from 1.8 s to 250 ms.</p>
+      <p>An iOS app for finding places to go out. You can see how busy places are on a live heatmap, see what your friends are up to, and RSVP. It was my idea, and I built the whole thing.</p>
+      <p class="res">1,000+ venues in 3 cities. I got the ranking query down from 1.8 s to 250 ms (p95).</p>
       <p class="stack">TypeScript, React Native, Supabase, Mapbox, Puppeteer</p>
     </article>
     <article class="card">
       <span class="chip building">building</span>
       <h3>Trust Mesh</h3>
-      <p>A trust graph for reaching people through people you already know. Connect in person, ask the network who has what you need, and get a vouched introduction.</p>
+      <p>Helps you meet people through people you already know. You connect with someone in person, ask your network who can help with something, and get introduced by someone who can vouch for you.</p>
       <p class="stack">Expo, React Native. HackAI Toronto, December 2026</p>
     </article>
     <article class="card">
       <span class="chip building">building</span>
       <h3>Little Eyes</h3>
-      <p>A crowdsourced map of surveillance cameras, confirmed or disputed by the community.</p>
+      <p>A map of surveillance cameras that anyone can add to. Other people can confirm a camera or dispute it.</p>
       <p class="stack">React Native, Expo, Supabase, PostGIS</p>
     </article>
     <article class="card">
       <span class="chip">shipped</span>
       <h3><a href="https://github.com/agrimshar/s2-warehouse" target="_blank" rel="noopener">Sentinel-2 Satellite Warehouse</a></h3>
-      <p>Turns 200 satellite scenes of the Toronto region into vegetation per H3 cell per date, to find where the region lost green between 2022 and 2026. It didn't. Summer 2026 came out greener.</p>
+      <p>Turns 200 satellite images of the Toronto area into a table of vegetation per H3 cell per date. I wanted to find where we lost green between 2022 and 2026, but summer 2026 was actually greener overall, which was surprising.</p>
       <p class="stack">PySpark, Delta Lake, dbt, DuckDB, Airflow 3, S3</p>
     </article>
     <article class="card">
       <span class="chip">shipped</span>
       <h3><a href="https://policycraft.cloud" target="_blank" rel="noopener">PolicyCraft</a></h3>
-      <p>A legal document generator, live with payments.</p>
+      <p>Generates legal documents for you. It's live and takes payments.</p>
       <p class="stack">Netlify, Stripe</p>
     </article>
     <article class="card">
       <span class="chip">shipped</span>
       <h3><a href="https://github.com/agrimshar/fraud_detection_pipeline_realtime" target="_blank" rel="noopener">Real-Time Card Fraud Detection</a></h3>
-      <p>A streaming pipeline that merges Kafka, PostgreSQL and file feeds into 10 Delta tables and flags fraud against a live watchlist.</p>
-      <p class="res">Alerts land 8 s p95 after each transaction at 4,000 events a second.</p>
+      <p>A streaming pipeline that takes data from Kafka, PostgreSQL and files, puts it into 10 Delta tables, and checks it against a live watchlist to catch fraud.</p>
+      <p class="res">Alerts go out within 8 s of a transaction (p95), at 4,000 events a second.</p>
       <p class="stack">Kafka, Spark Structured Streaming, Databricks, Delta Lake</p>
     </article>
     <article class="card">
       <span class="chip">shipped</span>
       <h3><a href="https://github.com/agrimshar/ArcGIS-Mapper" target="_blank" rel="noopener">GIS Mapper</a></h3>
-      <p>A map application with A* routing and a travelling salesman solver using simulated annealing.</p>
-      <p class="res">2,200 lines across 115 commits.</p>
+      <p>A map app that finds routes with A*. It also solves the travelling salesman problem using simulated annealing.</p>
+      <p class="res">2,200 lines of code and 115 commits.</p>
       <p class="stack">C++, GTK, libcurl, OpenStreetMap</p>
     </article>
     <article class="card">
       <span class="chip">shipped</span>
       <h3><a href="https://github.com/crynta/terax-ai/pulls?q=is%3Apr+author%3Aagrimshar+is%3Amerged" target="_blank" rel="noopener">terax-ai</a></h3>
-      <p>Merged a Rust pull request into an open-source AI terminal with 7.3k stars.</p>
+      <p>An open-source AI terminal with 7.3k stars. I got a Rust pull request merged into it.</p>
       <p class="stack">Rust, contributor</p>
     </article>
   </div>
@@ -503,24 +503,24 @@ ul,ol{padding:0;list-style:none}
     <article class="xp-row">
       <div><h3>Data Engineer, Flipp</h3><p class="mono">Toronto. May 2025 to Sep 2026.</p></div>
       <ul>
-        <li>Built batch and Kafka streaming pipelines processing 2 PB+ monthly for analytics, billing and AI across 6,000+ businesses.</li>
-        <li>Led the Databricks runtime migration and moved streams to nightly batch. Compute dropped $16k a month and runtimes fell 33%.</li>
-        <li>Designed a bronze, silver and gold Delta Lake model with 100+ tables serving 8+ teams and 20+ dashboards.</li>
-        <li>Rebuilt the geocodes pipeline and its Airflow DAG to run daily, supporting expansion into 5 new countries.</li>
+        <li>Built batch and Kafka streaming pipelines that process 2 PB+ a month, used for analytics, billing and AI across 6,000+ businesses.</li>
+        <li>Led the Databricks runtime migration and moved streams to nightly batch. This saved $16k a month in compute and cut runtimes by 33%.</li>
+        <li>Designed a Delta Lake model (bronze, silver, gold) with 100+ tables, used by 8+ teams and 20+ dashboards.</li>
+        <li>Rebuilt the geocodes pipeline and its Airflow DAG so it runs daily, which supported the expansion into 5 new countries.</li>
       </ul>
     </article>
     <article class="xp-row">
       <div><h3>Data Engineering Intern, Westlake Pipe and Fittings</h3><p class="mono">Toronto. Jan to Aug 2024.</p></div>
       <ul>
-        <li>Wrote daily Python ETL jobs that parse unstructured SOP data from CSV and PDF files into MySQL.</li>
-        <li>Built an SOP training system on that data for 300+ employees, cutting onboarding time by 85%.</li>
+        <li>Wrote Python ETL jobs that run daily, pull messy SOP data out of CSVs and PDFs, and load it into MySQL.</li>
+        <li>Used that data to build an SOP training system for 300+ employees, which cut onboarding time by 85%.</li>
       </ul>
     </article>
     <article class="xp-row">
       <div><h3>BASc, Computer Engineering</h3><p class="mono">University of Toronto. 2022 to April 2027.</p></div>
       <ul>
         <li>President of the ECE Club, after four straight years of club roles.</li>
-        <li>PEY Co-op. Courses in databases, distributed computing, operating systems, computer security and networks.</li>
+        <li>Did the PEY Co-op, and took courses in databases, distributed computing, operating systems, computer security and networks.</li>
       </ul>
     </article>
   </div>
@@ -549,15 +549,15 @@ ul,ol{padding:0;list-style:none}
   <div class="cyl-wrap" id="cylWrap">
     <div class="cyl-stage" id="cylStage" tabindex="0" role="group" aria-label="Roles, education and awards. Use the left and right arrow keys to rotate.">
       <div class="cyl" id="cyl">
-        <article class="rec"><span class="mono">2026 to now</span><h3>President</h3><p>Runs the club. Leading the dinner dance on February 12, 2027.</p><p class="org">U of T ECE Club</p></article>
-        <article class="rec"><span class="mono">2025 to 2026</span><h3>Data Engineer</h3><p>16 months on Data Enablement. 2 PB+ a month, 100+ Delta tables.</p><p class="org">Flipp</p></article>
-        <article class="rec"><span class="mono">2026</span><h3>Speaker</h3><p>A seminar talk on how I use AI and built my skills.</p><p class="org">University of Toronto</p></article>
-        <article class="rec"><span class="mono">2026 to 2027</span><h3>Capstone lead</h3><p>Proposed HIYP and recruited a team of four.</p><p class="org">U of T Engineering</p></article>
-        <article class="rec"><span class="mono">2024 to 2026</span><h3>Finance Director</h3><p>Managed the club budget, fundraising, sponsor outreach and reporting.</p><p class="org">U of T ECE Club</p></article>
-        <article class="rec"><span class="mono">2024</span><h3>Data Engineering Intern</h3><p>8 months on Internal Platforms. Python ETL, MySQL, an SOP training system.</p><p class="org">Westlake Pipe and Fittings</p></article>
-        <article class="rec"><span class="mono">2024</span><h3>Google Cybersecurity Certificate</h3><p>NIST, OWASP, Splunk, Wireshark, Linux, SQL and Python.</p><p class="org">Google, via Coursera</p></article>
-        <article class="rec"><span class="mono">2023 to 2024</span><h3>Facilities Manager</h3><p>Booked spaces, kept equipment and inventory, worked with university staff.</p><p class="org">U of T ECE Club</p></article>
-        <article class="rec"><span class="mono">2022 to 2023</span><h3>First Year Class Rep</h3><p>The link between my class and the faculty.</p><p class="org">U of T ECE</p></article>
+        <article class="rec"><span class="mono">2026 to now</span><h3>President</h3><p>I run the club. I'm also leading our dinner dance on February 12, 2027.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><span class="mono">2025 to 2026</span><h3>Data Engineer</h3><p>16 months on the Data Enablement Team, working with 2 PB+ a month and 100+ Delta tables.</p><p class="org">Flipp</p></article>
+        <article class="rec"><span class="mono">2026</span><h3>Speaker</h3><p>A seminar talk on how I use AI and how I built my Claude Code skills.</p><p class="org">University of Toronto</p></article>
+        <article class="rec"><span class="mono">2026 to 2027</span><h3>Capstone lead</h3><p>I pitched HIYP and found three teammates to build it with.</p><p class="org">U of T Engineering</p></article>
+        <article class="rec"><span class="mono">2024 to 2026</span><h3>Finance Director</h3><p>Took care of the club's budget, fundraising, sponsors and reporting.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><span class="mono">2024</span><h3>Data Engineering Intern</h3><p>8 months on Internal Platforms, working on Python ETL, MySQL and an SOP training system.</p><p class="org">Westlake Pipe and Fittings</p></article>
+        <article class="rec"><span class="mono">2024</span><h3>Google Cybersecurity Certificate</h3><p>Covered NIST, OWASP, Splunk, Wireshark, Linux, SQL and Python.</p><p class="org">Google, via Coursera</p></article>
+        <article class="rec"><span class="mono">2023 to 2024</span><h3>Facilities Manager</h3><p>Booked rooms, kept track of equipment and inventory, and worked with university staff.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><span class="mono">2022 to 2023</span><h3>First Year Class Rep</h3><p>I was the link between my class and the faculty.</p><p class="org">U of T ECE</p></article>
         <article class="rec"><span class="mono">award</span><h3>Lieutenant Governor's Community Volunteer Award</h3><p class="org">Ontario</p></article>
         <article class="rec"><span class="mono">award</span><h3>PureFacts PureScholars Award</h3><p class="org">In Electrical and Computer Engineering</p></article>
         <article class="rec"><span class="mono">award</span><h3>Rogers Edward Admission Scholarship</h3><p class="org">University of Toronto admission award</p></article>
@@ -726,7 +726,7 @@ html:not(.js) .note-x,html:not(.js) .note-tease{display:none}
 </style>
 <section class="sec tick contact" id="contact">
   <h2 class="h2">Contact</h2>
-  <p class="lede">If you're working on space, autonomy or offline AI, I'd like to hear from you. I graduate in April 2027.</p>
+  <p class="lede">If you're working on anything with space, autonomous systems or offline AI, I'd love to hear about it. I graduate in April 2027.</p>
   <div class="links">
     <a class="cp" href="mailto:agrimshars@gmail.com" data-copy="agrimshars@gmail.com"><b>Email</b><span class="cp-stack"><span class="cp-a">agrimshars@gmail.com</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Email copied</span></span></a>
     <a href="https://www.linkedin.com/in/agrimshar" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/agrimshar</span></a>
