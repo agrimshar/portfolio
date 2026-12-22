@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agrim Sharma</title>
-<meta name="claude:search" content="Personal site of Agrim Sharma, a computer engineering student at the University of Toronto who builds things with AI and wants them to work offline, even on Mars. A dark, framed single page with a Mars program, the HIYP wearable, AI agent work, projects, experience, skills and notes. Scroll and cursor effects include a liquid reveal, a particle planet, a 3D carousel and a physics playground.">
+<meta name="claude:search" content="Personal site of Agrim Sharma, a computer engineering student at the University of Toronto who builds things with AI and wants them to work offline, even on Mars. A dark, framed single page with a Mars program and a playable Mars game, the HIYP wearable, AI agent work, projects, experience, skills and notes. Scroll and cursor effects include a liquid reveal, a particle planet, a 3D carousel and a physics playground.">
 <meta name="description" content="I'm Agrim, a computer engineering student at U of T. I have a ton of ideas, and I build them with AI. The goal is to get them working offline, even on Mars.">
 <meta property="og:title" content="Agrim Sharma">
 <meta property="og:description" content="I have a ton of ideas, and I like it when they come to life. Right now I'm building for Mars.">
@@ -201,6 +201,7 @@ ul,ol{padding:0;list-style:none}
     <a class="mark" href="#top">Agrim Sharma</a>
     <nav aria-label="Sections"><ul>
       <li><a href="#mars">Mars</a></li>
+      <li><a href="#game">Game</a></li>
       <li><a href="#hiyp">HIYP</a></li>
       <li><a href="#ai">AI</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -278,6 +279,38 @@ ul,ol{padding:0;list-style:none}
       </dl>
     </div>
   </div>
+</section>
+
+<style>
+/* The game. A bright window into Mars in an otherwise dark page. The cursor carries a lens that shows the same view as the robots' map. */
+.game{padding-bottom:0}
+.game-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-5) var(--space-7);align-items:end}
+.game-cta{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.lens{--x:62%;--y:46%;--r:120px;position:relative;display:block;margin:var(--space-7) calc(var(--gutter)*-1) 0;aspect-ratio:24/11;overflow:clip;background:#d98f68}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lens .lens-map{position:absolute;inset:0;clip-path:circle(var(--r) at var(--x) var(--y))}
+.lens i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;border:2px solid var(--ink);pointer-events:none}
+.lens-tag{position:absolute;right:var(--gutter);bottom:var(--space-5);padding:11px 14px;border-radius:var(--radius-lg);background:var(--ink);color:#2a120a;font:500 14px/1.2 var(--font-sans);letter-spacing:-.01em}
+.lens:focus-visible{outline-offset:-5px}
+@media (max-width:820px){.game{padding-bottom:0}.game-head{grid-template-columns:minmax(0,1fr)}.lens{--r:88px;margin-top:var(--space-6)}}
+@media (max-width:560px){.lens{aspect-ratio:13/15}.lens-tag{right:auto;left:var(--gutter);bottom:var(--space-4)}}
+</style>
+<section class="sec game tick" id="game">
+  <div class="game-head">
+    <div>
+      <h2 class="h2">I turned it into a game</h2>
+      <p class="lede">You land on Mars with a drone, a few radios and a rover. Ask Earth for help, then try to find ice and bring it home before the answer gets back.</p>
+    </div>
+    <div class="game-cta">
+      <a class="btn btn-primary" href="/mars/#play">Play the game</a>
+      <a class="btn btn-quiet cp" href="/mars/" data-copy="https://agrimshar.com/mars" data-said="Link copied"><span class="cp-stack"><span class="cp-a">Copy the link</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Link copied</span></span></a>
+    </div>
+  </div>
+  <a class="lens" id="lens" href="/mars/#play" aria-label="Play the game">
+    <picture><source media="(max-width:560px)" srcset="/mars/world-phone.webp"><img src="/mars/world.webp" width="2160" height="990" alt="A small base on Mars with a drone, a rover and three radio relays in front of layered cliffs" loading="lazy" decoding="async"></picture>
+    <picture class="lens-map"><source media="(max-width:560px)" srcset="/mars/map-phone.webp"><img src="/mars/map.webp" width="2160" height="990" alt="" loading="lazy" decoding="async"></picture>
+    <i></i><span class="lens-tag">Inside the circle is what the robots see</span>
+  </a>
 </section>
 
 <style>
@@ -766,6 +799,7 @@ html:not(.js) .note-x,html:not(.js) .note-tease{display:none}
   <div class="fab-scrim" id="fabScrim"></div>
   <nav class="fab-menu" id="fabMenu" aria-label="Jump to a section"><ul>
     <li><a href="#mars">Mars</a></li>
+    <li><a href="#game">Game</a></li>
     <li><a href="#hiyp">HIYP</a></li>
     <li><a href="#ai">AI</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -1063,6 +1097,19 @@ void main(){
   });
 }
 
+/* The game window. The lens follows the cursor, grows while you hold it there, and wanders on its own when nobody is pointing. */
+function lens(){
+  const el=$('#lens');if(RM||!el)return;
+  let px=0,py=0,over=false,x=.62,y=.46,k=0;
+  const at=e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;over=true};
+  el.addEventListener('pointermove',at,{passive:true});el.addEventListener('pointerleave',()=>{over=false});
+  add(el,(t,dt)=>{
+    const w=el.clientWidth,tx=over?px:.5+Math.sin(t*.42)*.3,ty=over?py:.52+Math.sin(t*.67+1)*.2,f=1-Math.exp(-dt*(over?11:1.6));
+    x=lerp(x,tx,f);y=lerp(y,ty,f);k=lerp(k,over?1:0,1-Math.exp(-dt*7));
+    el.style.setProperty('--x',(x*100).toFixed(2)+'%');el.style.setProperty('--y',(y*100).toFixed(2)+'%');el.style.setProperty('--r',(clamp(w*.105,84,130)*(1+k*.32)).toFixed(1)+'px');
+  });
+}
+
 /* 9. Cylinder carousel. Twelve cards on a tilted drum. Drag, use the arrow keys, or let the scroll spin it. */
 function cylinder(){
   const wrap=$('#cylWrap'),stage=$('#cylStage'),cyl=$('#cyl');if(RM||!wrap)return;
@@ -1195,7 +1242,7 @@ function notes(){
   byHash();addEventListener('hashchange',byHash);
 }
 
-/* Email controls copy the address and confirm it. Two copy methods, and the label only says Copied when one of them worked. */
+/* Email and link controls copy their text and confirm it. Two copy methods, and the label only says Copied when one of them worked. */
 function email(){
   const live=$('#copyStatus');
   const legacy=t=>{try{const ta=D.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';D.body.appendChild(ta);ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,t.length);const ok=D.execCommand('copy');ta.remove();return ok}catch(e){return false}};
@@ -1204,7 +1251,7 @@ function email(){
     const show=ok=>{
       clearTimeout(tm);a.classList.remove('copied','shown');void a.offsetWidth;
       if(ok){b.innerHTML=okHTML;a.classList.add('copied')}else{b.textContent=addr;a.classList.add('shown')}
-      if(live)live.textContent=ok?'Email address copied':addr;
+      if(live)live.textContent=ok?a.dataset.said||'Email address copied':addr;
       tm=setTimeout(()=>{a.classList.remove('copied','shown');if(live)live.textContent=''},ok?2300:4500);
     };
     a.addEventListener('click',e=>{
@@ -1227,7 +1274,7 @@ function menu(){
   D.addEventListener('keydown',e=>{if(e.key==='Escape'&&fab.classList.contains('open')){set(false);btn.focus()}});
   addEventListener('resize',()=>{if(innerWidth>820)set(false)});
 }
-for(const f of[liquid,agents,genie,flip,planet,cylinder,physics,tunnel,notes,email,menu]){try{f()}catch(e){console.error(f.name,e)}}
+for(const f of[liquid,agents,genie,flip,planet,lens,cylinder,physics,tunnel,notes,email,menu]){try{f()}catch(e){console.error(f.name,e)}}
 requestAnimationFrame(frame);
 })();
 
