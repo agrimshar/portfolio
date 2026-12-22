@@ -31,7 +31,7 @@ async function boot() {
   game.onexit = hash => { B.classList.remove('playing'); $('#hud').hidden = true; world.want.fixed = 1; B.classList.toggle('lit', !!game.finished && world.light.name === 'dusk'); hero(); size(); setHash(hash); if (hash) $(hash)?.scrollIntoView(); else scrollTo(0, 0); $('#play').textContent = game.finished ? 'Go back to Mars' : 'Keep going'; if (!hash) $('#play').focus({ preventScroll: true }); };
   world.step(.016); world.render(); B.classList.add('ready'); const b = $('#play'); b.disabled = false; b.textContent = 'Land on Mars';
   const play = () => { B.classList.remove('kitted'); $('#kitview').hidden = true; $('main').hidden = $('header').hidden = false; scrollTo({ top: 0, behavior: 'instant' }); B.classList.add('playing'); $('#hud').hidden = false; world.want.fixed = 0; size(); game.play(); setHash('#play'); };
-  b.onclick = $('#again').onclick = play; $('#exit').onclick = () => game.exit(); addEventListener('hashchange', () => { if (location.hash === '#play' && !game.playing) play(); else if (location.hash !== '#play' && game.playing) game.exit(location.hash); });
+  b.onclick = $('#again').onclick = play; $('#exit').onclick = () => game.exit(); addEventListener('hashchange', () => { if (location.hash !== '#play' && game.playing) game.exit(location.hash); });
   studio = new Studio({ still }); let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).observe($('#hero'));
   const size = () => { world.size(); if (!game.playing) hero(); }; let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 80); size(); });
   document.fonts?.ready.then(size); let px = 0; addEventListener('pointermove', e => px = e.clientX / innerWidth - .5);
@@ -42,8 +42,8 @@ async function boot() {
       if (raw < .25) { slow += raw; if (++count === 50) { const a = slow / 50; if (a > .026 && world.dpr > .75) { world.dpr = Math.max(.75, world.dpr * .82); world.size(); } slow = count = 0; } } }
     if (!game.playing) studio.frame(dt);
   };
-  addEventListener('pointerdown', () => game.playing && sound.start()); // a link straight to #play has had no press yet, so sound waits for the first one
-  requestAnimationFrame(loop); if (location.hash === '#play') play(); window.mal = { world, game, studio };
+  // the page always opens on the start screen, even from an address copied in the middle of a game
+  requestAnimationFrame(loop); if (location.hash === '#play') setHash(''); window.mal = { world, game, studio };
 }
 function setHash(h) { try { history.replaceState(null, '', h || location.pathname + location.search); } catch { } }
 boot().catch(e => { console.error(e); const b = $('#play'); b.textContent = 'This device can\'t draw the world'; document.querySelectorAll('canvas').forEach(c => c.hidden = true); });
