@@ -22,7 +22,8 @@ let world, game, studio;
 const LINES = { '111': 'Scout looks, Vision maps, Mesh shares. The rover drives somewhere it\'s never been.', '011': 'Without Scout, nobody has seen the other side. The rover stops where its map ends.', '101': 'Without Mesh, Scout has the whole map and nobody else does. The rover sits and waits.', '110': 'Without Vision it\'s all just photos. Scout flew right over the road, but there\'s no map to drive on.' };
 document.querySelectorAll('.switches button').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); sound.start(); on ? sound.fix() : sound.cut(); studio?.view('toy').toggle(b.dataset.k); const k = [...document.querySelectorAll('.switches button')].map(x => +(x.getAttribute('aria-pressed') === 'true')).join(''), n = [...k].filter(c => c === '1').length; $('#verdict').textContent = LINES[k] || (n ? 'One part on its own can\'t get the rover anywhere.' : `Now it has to ask Earth. That's ${spell(lightDelay() * 2)} for every single question.`); });
 
-const hero = () => { const w = innerWidth / innerHeight, wide = w > 1.05; world.look({ at: heroAt, yaw: -.93, pitch: .035, dist: wide ? 38 : 34, sx: wide ? .12 : .06, sy: wide ? .15 : .1, fov: 30, ease: 1.6 }, !game.playing && !hero.done); world.want.fixed = 1; hero.done = true; };
+const hero = () => { const w = innerWidth / innerHeight, wide = w > 1.05, box = $('.intro'), low = (box.offsetTop + box.offsetHeight + 36) / $('#hero').clientHeight - .415; // on tall screens the base slides down until its mast is clear of the text
+  world.look({ at: heroAt, yaw: -.93, pitch: .035, dist: wide ? 38 : 34, sx: wide ? .12 : .06, sy: wide ? .15 : Math.min(.3, Math.max(.1, low)), fov: 30, ease: 1.6 }, !game.playing && !hero.done); world.want.fixed = 1; hero.done = true; };
 let heroAt;
 async function boot() {
   const [{ World }, { Game }, T, { BASE }, { Studio }] = await Promise.all([import('./world.js'), import('./game.js'), import('./vendor/three.module.min.js'), import('./land.js'), import('./studio.js')]);
@@ -33,10 +34,10 @@ async function boot() {
   b.onclick = $('#again').onclick = play; $('#exit').onclick = () => game.exit(); addEventListener('hashchange', () => { if (location.hash === '#play' && !game.playing) play(); else if (location.hash !== '#play' && game.playing) game.exit(location.hash); });
   studio = new Studio({ still }); let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).observe($('#hero'));
   const size = () => { world.size(); if (!game.playing) hero(); }; let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 80); size(); });
-  let px = 0; addEventListener('pointermove', e => px = e.clientX / innerWidth - .5);
+  document.fonts?.ready.then(size); let px = 0; addEventListener('pointermove', e => px = e.clientX / innerWidth - .5);
   let last = performance.now(), slow = 0, count = 0;
-  const loop = now => {
-    requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (document.hidden) return;
+  const loop = now => { // the first frame can carry a time from before `last`, and stepping backwards throws Scout into the sky
+    requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.max(.001, Math.min(.05, raw)); last = now; if (document.hidden) return;
     if (game.playing || seen) { if (!game.playing) { world.want.yaw = -.93 - (still ? 0 : px * .09 + Math.sin(now / 9000) * .03); } world.step(dt); game.tick(dt); world.render();
       if (raw < .25) { slow += raw; if (++count === 50) { const a = slow / 50; if (a > .026 && world.dpr > .75) { world.dpr = Math.max(.75, world.dpr * .82); world.size(); } slow = count = 0; } } }
     if (!game.playing) studio.frame(dt);
