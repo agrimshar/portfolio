@@ -6,7 +6,7 @@ The site is one page at https://agrimshar.com/, plus a game at https://agrimshar
 
 ## Sections
 
-- [Mars](https://agrimshar.com/#mars): Why he builds for Mars, where the nearest data center is 3 to 22 light-minutes away. Also Mars Autonomy Labs, his own engineering program drafted in December 2026, with Mars Scout (an autonomous drone), Mars Mesh (decentralized robot networking), Mars Vision (mapping and perception) and a first build called Jamlog (a pipeline for drone flight logs). Nothing has flown yet.
+- [Mars](https://agrimshar.com/#mars): Why he builds for Mars, where the nearest data center is 3 to 22 light-minutes away. Also Mars Autonomy Labs, his own engineering program drafted in December 2026, with Mars Scout (an autonomous drone), Mars Mesh (decentralized robot networking), Mars Vision (mapping and perception) and a first build called Jamlog (a pipeline for drone flight logs).
 - [Game](https://agrimshar.com/#game): A game that shows how Mars Scout, Mars Mesh and Mars Vision work together. Play it at https://agrimshar.com/mars/
 - [HIYP](https://agrimshar.com/#hiyp): His capstone, pronounced "hip". A shirt with AI built into it that helps you survive with no signal. An ESP32-S3 reads body and air sensors, a Radxa Rock 5B+ runs the model on the device, and it answers by voice from a survival knowledge base. In progress, 2026 to 2027.
 - [Building with AI](https://agrimshar.com/#ai): A coding agent of eight Claude Code skills that all 12 engineers on his team at Flipp started using, The Wartime Report, agentpkg, an offline local agent, and a seminar talk at the University of Toronto.
