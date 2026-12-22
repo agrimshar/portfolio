@@ -37,7 +37,10 @@ canvas{display:block;touch-action:pan-y}
 header{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--pad);color:var(--ink)}
 header a{text-decoration:none;font-weight:500;letter-spacing:-.01em;min-height:44px;display:inline-flex;align-items:center}
 header nav{display:flex;gap:26px}
-header nav a:hover{text-decoration:underline}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+header .name{gap:9px;white-space:nowrap}
+header .name svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--spring)}
+header .name:hover svg{transform:translateX(-4px)}
 .lit header,.lit .intro,.lit .honest{color:var(--bone)}
 
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#ecbf9c,#f8e2ca 46%,#dd9a72 62%,#cf835c)}
