@@ -1076,11 +1076,11 @@ void main(){
       if(t-lastDrop>.16){trail[head*3]=sx;trail[head*3+1]=sy;ages[head]=0;head=(head+1)%TN;lastDrop=t}
     }
     for(let i=0;i<TN;i++){ages[i]+=dt;trail[i*3+2]=ss(0,.45,ages[i])*(1-ss(.6,1.9,ages[i]))}
-    const u=n=>gl.getUniformLocation(P,n),asp=W/H,rise=ss(.2,.78,p);
+    const u=n=>gl.getUniformLocation(P,n),asp=W/H,rise=ss(.2,.78,p),side=r.width>=1000||asp>=1.25;   /* beside the text on any wide window, however tall it is. Above the text on phones and tablets */
     gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(P);
-    gl.uniform1f(u('rot'),t*.07+p*1.6);gl.uniform1f(u('time'),t);gl.uniform1f(u('asp'),asp);gl.uniform1f(u('scale'),asp<1?.5*asp+.12:.64);
+    gl.uniform1f(u('rot'),t*.07+p*1.6);gl.uniform1f(u('time'),t);gl.uniform1f(u('asp'),asp);gl.uniform1f(u('scale'),side?Math.min(.64,.512*asp):asp<1?.5*asp+.12:.64);
     gl.uniform1f(u('psize'),dpr*(small?1.5:1.75));gl.uniform1f(u('burst'),1-ss(.22,.72,p));
-    gl.uniform2f(u('ctr'),asp<1.25?0:.4,lerp(-1.8,asp<1.25?.5:.08,rise));
+    gl.uniform2f(u('ctr'),side?.4:0,lerp(-1.8,side?.08:.5,rise));
     gl.uniform3fv(u('trail[0]'),trail);
     gl.drawArrays(gl.POINTS,0,N);
   }
