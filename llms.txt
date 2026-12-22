@@ -2,11 +2,12 @@
 
 > Personal site of Agrim Sharma, a computer engineering student at the University of Toronto who is building offline and decentralized tools for Mars. He graduates in April 2027.
 
-The site is one page at https://agrimshar.com/. Each link below is a section of that page. Agrim has a ton of ideas and likes it when they come to life. He builds most of them with AI agents. His work experience is in data engineering, but that isn't his main focus.
+The site is one page at https://agrimshar.com/, plus a game at https://agrimshar.com/mars/. Each link below is a section of that page. Agrim has a ton of ideas and likes it when they come to life. He builds most of them with AI agents. His work experience is in data engineering, but that isn't his main focus.
 
 ## Sections
 
 - [Mars](https://agrimshar.com/#mars): Why he builds for Mars, where the nearest data center is 3 to 22 light-minutes away. Also Mars Autonomy Labs, his own engineering program drafted in December 2026, with Mars Scout (an autonomous drone), Mars Mesh (decentralized robot networking), Mars Vision (mapping and perception) and a first build called Jamlog (a pipeline for drone flight logs). Nothing has flown yet.
+- [Game](https://agrimshar.com/#game): A game that shows how Mars Scout, Mars Mesh and Mars Vision work together. Play it at https://agrimshar.com/mars/
 - [HIYP](https://agrimshar.com/#hiyp): His capstone, pronounced "hip". A shirt with AI built into it that helps you survive with no signal. An ESP32-S3 reads body and air sensors, a Radxa Rock 5B+ runs the model on the device, and it answers by voice from a survival knowledge base. In progress, 2026 to 2027.
 - [Building with AI](https://agrimshar.com/#ai): A coding agent of eight Claude Code skills that all 12 engineers on his team at Flipp started using, The Wartime Report, agentpkg, an offline local agent, and a seminar talk at the University of Toronto.
 - [Projects](https://agrimshar.com/#projects): Go Out, Trust Mesh, Little Eyes, Sentinel-2 Satellite Warehouse, PolicyCraft, Real-Time Card Fraud Detection, GIS Mapper and a merged pull request to terax-ai.
@@ -19,6 +20,7 @@ The site is one page at https://agrimshar.com/. Each link below is a section of 
 
 ## Project links
 
+- [Mars Autonomy Labs, the game](https://agrimshar.com/mars/): A 3D world in the browser. You fly a drone to find ice, drop radio relays to build a network, map a road and send a rover home before Earth can answer. The same page explains each part.
 - [Go Out](https://www.gooutapp.site/): An iOS app for finding places to go out, with a live crowd heatmap, friend activity and RSVPs. 1,000+ venues in 3 cities.
 - [The Wartime Report](https://thewartimereport.com): A daily briefing on the 2026 Iran war, researched and written by a pipeline of Claude agents.
 - [agentpkg](https://github.com/agrimshar/agentpkg): Write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.

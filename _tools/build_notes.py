@@ -10,7 +10,7 @@ What it writes
   notes/YYYY-MM-DD/index.html   one page per note, at https://agrimshar.com/notes/YYYY-MM-DD/
   notes/index.html              the list of all notes, at https://agrimshar.com/notes/
   index.html                    the Notes section, between the notes:start and notes:end markers
-  sitemap.xml                   the home page and every note
+  sitemap.xml                   the home page, the game at /mars/ and every note
   llms.txt                      the "## Notes" section
 
 _notes and _tools start with an underscore, so GitHub Pages does not publish them.
@@ -210,7 +210,7 @@ def main():
     idx = ROOT / "index.html"
     idx.write_text(between(idx.read_text(encoding="utf-8"), "<!-- notes:start -->", "<!-- notes:end -->", home_rows(notes), "index.html"), encoding="utf-8")
     today = datetime.date.today().isoformat()
-    urls = ["  <url><loc>%s/</loc><lastmod>%s</lastmod></url>" % (SITE, today), "  <url><loc>%s/notes/</loc><lastmod>%s</lastmod></url>" % (SITE, notes[0]["iso"])] + ["  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (n["url"], n["iso"]) for n in notes]
+    urls = ["  <url><loc>%s/</loc><lastmod>%s</lastmod></url>" % (SITE, today), "  <url><loc>%s/mars/</loc></url>" % SITE, "  <url><loc>%s/notes/</loc><lastmod>%s</lastmod></url>" % (SITE, notes[0]["iso"])] + ["  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (n["url"], n["iso"]) for n in notes]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
     llms = ROOT / "llms.txt"
     if llms.exists():
