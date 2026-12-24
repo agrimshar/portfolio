@@ -1,8 +1,8 @@
 // The simulation. Scout flies, the mesh links up, the map fills in and the rover drives.
 // Nothing in here knows about missions or menus: it just reports what happened through on().
 import * as T from './vendor/three.module.min.js';
-import { U, M, Light, makeSky, INK } from './look.js';
-import { BASE, ICE, REACH, DUNES, PIT, MESAS, SADDLE_Z, ground, normal, slope, inSight, ridgeX } from './land.js';
+import { U, M, Light, makeSky } from './look.js';
+import { BASE, ICE, REACH, DUNES, PIT, MESAS, SADDLE_Z, ground, normal, slope, inSight } from './land.js';
 import { route, idx, cx, cz, tooHigh, tooSteep, SIDE } from './plan.js';
 import { makeGround, makeDots, Knowledge } from './terrain.js';
 import { makeScout, makeRelay, makeRover, makeBase, makeHelicopter, makeOldRover, stone, shard, sprinkle } from './models.js';
@@ -12,22 +12,29 @@ import { rng, noise, clamp, lerp, damp, smooth } from './noise.js';
 
 const v3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), UP = v3(0, 1, 0), col = h => new T.Color(h);
 export const RANGE = 27, SIGHT = 10.5;
+/** Two radios hear each other if they're close enough and no rock is in the way. */
+export const hears = (a, b) => a.distanceTo(b) < RANGE && inSight(a.x, a.y, a.z, b.x, b.y, b.z, 2);
 const C = { signal: col('#bdeaff'), casing: col('#7a2f16'), bone: col('#fff6ea'), oxide: col('#ff6a3c'), road: col('#fff1dc'), dim: col('#e9b592'), ink: col('#4a1d0e') };
 
 export class World {
   constructor(canvas, { still = false } = {}) {
-    this.still = still; this.hooks = {}; this.t = 0; this.quality = Math.min(innerWidth, innerHeight) < 560 ? .7 : 1;
+    this.still = still; this.hooks = {}; this.t = 0; this.quality = Math.min(innerWidth, innerHeight) < 560 ? .7 : 1; this.scale = 1; this.shade = 0;
     const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; this.dpr = Math.min(devicePixelRatio || 1, this.quality < 1 ? 1.75 : 2);
+    r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
     const s = this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(30, 1, .5, 900);
-    this.light = new Light(s); this.sky = makeSky(); s.add(this.sky); this.reflect();
+    this.light = new Light(s); if (this.quality < 1) this.light.sun.shadow.mapSize.set(1024, 1024); this.sky = makeSky(); s.add(this.sky); this.reflect();
     s.add(this.land = makeGround(this.quality));
     this.know = new Knowledge(); this.lines = new Lines(); this.puffs = new Puffs(); this.motes = makeMotes(); this.devil = makeDevil(); s.add(this.lines.mesh, this.puffs.mesh, this.motes.m, this.devil.m);
     this.pick = []; this.placeRocks(); this.placeBase(); this.placeRobots(); this.placeFinds();
     this.dots = makeDots(this.know, this.surface, this.quality); s.add(this.dots);
     this.makeCursor();
     this.view = { at: v3(BASE.x, 2, BASE.z), yaw: .6, pitch: .4, dist: 40, sx: 0, sy: 0, fov: 30 }; this.want = { ...this.view, at: this.view.at.clone() }; this.follow = null; this.ease = 2.4;
-    this.know.look(BASE.x, BASE.z, 16); this.know.share(1e6); this.size();
+    this.know.look(BASE.x, BASE.z, 16); this.know.share(1e6); this.size(); this.watch(canvas);
+  }
+  /** The browser can take the graphics context away. three.js puts its own things back, but the reflections were drawn by hand. */
+  watch(canvas) {
+    canvas.addEventListener('webglcontextlost', () => { this.lost = true; this.say('gone'); });
+    canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.reflect(); this.shaded = null; this.say('back'); });
   }
   on(k, f) { (this.hooks[k] ||= []).push(f); return this; }
   say(k, ...a) { this.hooks[k]?.forEach(f => f(...a)); }
@@ -110,21 +117,24 @@ export class World {
   }
 
   // ------------------------------------------------------------ Mesh
-  drop() {
-    const s = this.scout, x = s.p.x, z = s.p.z, o = makeRelay(); const n = { id: 'relay' + (this.relays.length + 1), relay: true, at: v3(), up: false, o, x, z, y: s.p.y - 1, vy: -1, floor: ground(x, z), wob: 0, tilt: 0 };
-    o.g.position.set(x, n.y, z); o.g.rotation.y = Math.random() * 6; o.legs.forEach(l => l.rotation.x = 1.7); this.scene.add(o.g); this.relays.push(n); this.nodes.push(n);
+  /** Scout lets go of a relay. `spot` is where it should land, if that isn't straight down. */
+  drop(spot) {
+    const s = this.scout, { x, z } = spot || s.p, o = makeRelay(), near = Math.hypot(x - s.p.x, z - s.p.z) < 5; const n = { id: 'relay' + (this.made = (this.made || 0) + 1), relay: true, at: v3(), up: false, o, x, z, y: s.p.y - 1, top: s.p.y - 1, dx: near ? s.p.x - x : 0, dz: near ? s.p.z - z : 0, vy: -1, floor: ground(x, z), wob: 0, tilt: 0 };
+    o.g.position.set(x + n.dx, n.y, z + n.dz); o.g.rotation.y = Math.random() * 6; o.legs.forEach(l => l.rotation.x = 1.7); this.scene.add(o.g); this.relays.push(n); this.nodes.push(n);
     this.pick.unshift({ name: 'Relay', relay: n, at: () => v3(n.x, n.floor + 1.4, n.z), r: 1.7, hit: () => { if (n.down) this.toggle(n); } }); this.say('drop', n); return n;
   }
+  /** take one away for good */
+  clear(n) { for (const l of [this.relays, this.nodes]) l.splice(l.indexOf(n), 1); this.pick = this.pick.filter(p => p.relay !== n); this.links = this.links.filter(l => !l.includes(n)); this.netClock = 0; this.scene.remove(n.o.g); n.o.g.traverse(m => m.geometry?.dispose()); n.o.lamp.dispose(); }
   toggle(n, up = !n.up) { if (n.up === up) return; n.up = up; n.wob = 1; n.o.lamp.emissiveIntensity = up ? .9 : 0; n.o.lamp.color.set(up ? '#9fdcf5' : '#4b3a34'); if (!up) this.puffs.puff(n.x, n.floor + 1, n.z, { n: 14, spread: 1.6, up: 1.8, size: 1.1 }); this.netClock = 0; this.say(up ? 'fix' : 'break', n); }
   stepRelays(dt) {
     for (const n of this.relays) {
-      const o = n.o; if (!n.down) { n.vy -= 9 * dt; n.y += n.vy * dt; o.legs.forEach(l => l.rotation.x = damp(l.rotation.x, 0, 5, dt)); if (n.y <= n.floor) { n.y = n.floor; if (n.vy < -2.4) { n.vy *= -.28; } else { n.down = true; n.up = true; this.say('land', n); } n.wob = 1; this.puffs.puff(n.x, n.floor, n.z, { n: 10, spread: 2.4 }); } }
-      n.wob = Math.max(0, n.wob - dt * 1.3); n.tilt = damp(n.tilt, n.down && !n.up ? .42 : 0, 6, dt); const w = Math.sin(n.wob * 22) * n.wob * n.wob; o.g.position.y = n.y; o.body.scale.set(1 + w * .12, 1 - w * .18, 1 + w * .12); o.body.rotation.z = n.tilt; n.at.set(n.x, n.y + 2.68, n.z);
+      const o = n.o; if (!n.down) { n.vy -= 3.71 * dt; /* Mars */ n.y += n.vy * dt; o.legs.forEach(l => l.rotation.x = damp(l.rotation.x, 0, 5, dt)); if (n.y <= n.floor) { n.y = n.floor; if (n.vy < -2.4) { n.vy *= -.28; } else { n.down = true; n.up = true; this.say('land', n); } n.wob = 1; this.puffs.puff(n.x, n.floor, n.z, { n: 10, spread: 2.4 }); } }
+      n.wob = Math.max(0, n.wob - dt * 1.3); n.tilt = damp(n.tilt, n.down && !n.up ? .42 : 0, 6, dt); const w = Math.sin(n.wob * 22) * n.wob * n.wob; const f = n.down ? 0 : clamp((n.y - n.floor) / (n.top - n.floor || 1)); o.g.position.set(n.x + n.dx * f, n.y, n.z + n.dz * f); o.body.scale.set(1 + w * .12, 1 - w * .18, 1 + w * .12); o.body.rotation.z = n.tilt; n.at.set(n.x, n.y + 2.68, n.z);
     }
   }
   net(dt) {
     const [b, s, r] = this.nodes; s.at.copy(this.scout.p); r.at.copy(this.rover.p).y += 2.5; if ((this.netClock = (this.netClock || 0) - dt) > 0) return; this.netClock = .12;
-    const L = [], N = this.nodes.filter(n => n.up); for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const a = N[i], c = N[j]; if (a.at.distanceTo(c.at) < RANGE && inSight(a.at.x, a.at.y, a.at.z, c.at.x, c.at.y, c.at.z, 2)) L.push([a, c]); }
+    const L = [], N = this.nodes.filter(n => n.up); for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const a = N[i], c = N[j]; if (hears(a.at, c.at)) L.push([a, c]); }
     const hop = { base: null }, q = [b]; while (q.length) { const n = q.shift(); for (const [a, c] of L) { const o = a === n ? c : c === n ? a : null; if (o && !(o.id in hop)) { hop[o.id] = n; q.push(o); } } }
     const was = this.heard; this.links = L; this.hop = hop; this.heard = 'scout' in hop; this.route = new Set(); for (const { id } of N) { let n = this.nodes.find(k => k.id === id); while (n && hop[n.id]) { this.route.add(n.id + hop[n.id].id); this.route.add(hop[n.id].id + n.id); n = hop[n.id]; } }
     if (was !== undefined && was !== this.heard) this.say(this.heard ? 'online' : 'offline');
@@ -168,7 +178,7 @@ export class World {
     this.flyScout(dt); this.stepRelays(dt); this.net(dt); this.driveRover(dt); this.stepMap(dt); this.puffs.step(dt);
     if (this.heard && this.know.nShared < this.know.nSeen) this.know.share(Math.ceil(dt * 1500)); this.know.update(dt);
     const d = this.devilFind, a = this.t * .055 + 1; d.x = 34 + Math.cos(a) * 11; d.z = 27 + Math.sin(a * 1.3) * 9; this.devil.m.position.set(d.x, ground(d.x, d.z), d.z); this.devil.life = Math.min(1, this.devil.life + dt * (this.devil.life < 0 ? .3 : .25)); if (this.devil.pop) { this.devil.pop -= dt; this.devil.life = Math.max(0, this.devil.pop); if (this.devil.pop <= 0) { this.devil.pop = 0; this.devil.life = 0; } } this.devil.u.uLife.value = clamp(this.devil.life);
-    const b = this.base; b.power = damp(b.power, b.want, 1.1, dt); b.level = damp(b.level, b.levelWant, .8, dt); b.water.scale.y = b.level * 2.2; b.blink = Math.max(0, (b.blink || 0) - dt * .9); const fl = b.blink ? .5 + .5 * Math.sin(b.blink * 26) : 0; b.lamp.emissiveIntensity = .25 + b.power * 2.1 + fl * 1.2; b.growLight.intensity = b.power * 42; if (b.want) b.grow = Math.min(1, b.grow + dt * .3); b.plants.children.forEach((p, i) => { const k = smooth(i / 40, i / 40 + .35, b.grow); p.scale.setScalar(Math.max(.001, p.userData.s * (k + Math.sin(k * Math.PI) * .18))); }); b.dish.rotation.y = this.t * .12;
+    const b = this.base; b.power = damp(b.power, b.want, 1.1, dt); b.level = damp(b.level, b.levelWant, .8, dt); b.water.scale.y = b.level * 2.2; b.blink = Math.max(0, (b.blink || 0) - dt * .9); const fl = b.blink ? .5 + .5 * Math.sin(b.blink * 26) : 0; b.lamp.emissiveIntensity = .25 + b.power * 2.1 + fl * 1.2; b.growLight.intensity = b.power * 42; if (b.want) b.grow = Math.min(1, b.grow + dt * .3); b.plants.visible = b.grow > 0; if (b.plants.visible) b.plants.children.forEach((p, i) => { const k = smooth(i / 40, i / 40 + .35, b.grow); p.scale.setScalar(Math.max(.001, p.userData.s * (k + Math.sin(k * Math.PI) * .18))); }); b.dish.rotation.y = this.t * .12;
     for (const o of this.rocks) if (o.hop) { o.hop = Math.max(0, o.hop - dt * 1.7); const k = 1 - o.hop; this._m ||= new T.Matrix4(); this._m.compose(v3(o.x, o.y + Math.sin(k * Math.PI) * 1.5 * (o.s.x < .7 ? 1 : .5), o.z), o.q.clone().multiply(new T.Quaternion().setFromAxisAngle(v3(1, 0, 0), k * 6.283)), o.s); this.rockMeshes[o.k].setMatrixAt(o.i, this._m); this.rockMeshes[o.k].instanceMatrix.needsUpdate = true; if (!o.hop) this.puffs.puff(o.x, o.y, o.z, { n: 6 }); }
     this.draw(dt); this.moveCam(dt);
   }
@@ -177,24 +187,27 @@ export class World {
     const far = 1 + .45 * smooth(48, 92, this.view.dist); if (this.showNet !== false) for (const [a, b] of this.links) { const hot = this.route?.has(a.id + b.id), away = this.hop[b.id] === a, p = away ? b.at : a.at, q = away ? a.at : b.at; if (hot) { L.seg(p, q, { c: C.casing, a: .34 * (1 - m), w: 5.2 * far }); L.seg(p, q, { c: C.signal, a: .75, w: 2 * far }); L.seg(p, q, { c: C.signal, a: 1, w: 7 * far, dash: 2.6 * far, flow: this.still ? 0 : 1.5 }); } else L.seg(p, q, { c: C.signal, a: .26, w: 1.5 }); }
     if (this.showMarks !== false) for (const [d, f] of s.marks || []) { const k = smooth(13, 9.5, d); L.seg(s.p, f, { c: C.bone, a: k * (.34 + .3 * m), w: 1.3 }); L.seg(f, v3(f.x, f.y + .001, f.z + .001), { c: C.bone, a: k * .95, w: 7, dash: 0 }); }
     if (s.path) { const p = [s.p.clone().setY(ground(s.p.x, s.p.z) + .4), ...s.path.slice(s.i)]; L.path(dense(p, 1.4), { c: C.bone, a: .95, w: 5, dash: 1.15 }); }
-    if (this.roadShown) { const R = this.roadShown, k = R.ok ? 1 : 0; if (R.pts.length > 1) { if (k) L.path(R.pts, { c: C.oxide, a: 1, w: 7.5, dash: 1.3, flow: this.still ? 0 : .8 }); else for (let i = 0, at = 0; i < R.pts.length - 1; i++) { L.seg(R.pts[i], R.pts[i + 1], { c: R.known[i] ? C.oxide : C.dim, a: R.known[i] ? 1 : .5, w: R.known[i] ? 6 : 3.6, dash: 1.3, at }); at += R.pts[i].distanceTo(R.pts[i + 1]); } } }
+    if (this.roadShown) { const R = this.roadShown, k = R.ok ? 1 : 0; if (R.pts.length > 1) { if (k) L.path(R.pts, { c: C.oxide, a: 1, w: 7.5, dash: 1.3, flow: this.still ? 0 : .8 }); else for (let i = 0, at = 0; i < R.pts.length - 1; i++) { L.seg(R.pts[i], R.pts[i + 1], { c: R.known[i] ? C.oxide : C.dim, a: R.known[i] ? 1 : .8, w: R.known[i] ? 6 : 4, dash: 1.3, at }); at += R.pts[i].distanceTo(R.pts[i + 1]); } } }
     L.end();
     if (s.goal) { this.target.visible = this.pulse.visible = true; const k = this.t * 1.1 % 1; this.lay(this.target, s.goal.x, s.goal.z, .8); this.lay(this.pulse, s.goal.x, s.goal.z, .8 + k * 1.7); this.pulse.material.opacity = .7 * (1 - k); } else this.target.visible = this.pulse.visible = false;
     const u = 1 - s.sure; this.doubt.visible = u > .15; if (this.doubt.visible) { this.lay(this.doubt, s.p.x, s.p.z, 1.2 + u * 5); this.doubt.material.opacity = u * .8; }
   }
 
   // ------------------------------------------------------------ camera
-  look(o, snap) { const w = this.want; w.yawOf = o.yawOf || null; if ('at' in o) { this.follow = typeof o.at === 'function' ? o.at : null; if (!this.follow) w.at.copy(o.at); } for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) if (k in o) w[k] = o[k]; this.ease = o.ease ?? 2.4; if (snap) { if (this.follow) w.at.copy(this.follow()); Object.assign(this.view, w, { at: w.at.clone() }); } }
+  look(o, snap) { snap ||= this.still; /* less motion: cut to the next view, don't fly there */ const w = this.want; w.yawOf = o.yawOf || null; if ('at' in o) { this.follow = typeof o.at === 'function' ? o.at : null; if (!this.follow) w.at.copy(o.at); } for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) if (k in o) w[k] = o[k]; this.ease = o.ease ?? 2.4; if (snap) { if (this.follow) w.at.copy(this.follow()); if (w.yawOf) w.yaw = w.yawOf(); for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) this.view[k] = w[k]; this.view.at.copy(w.at); this.lift = null; } }
   moveCam(dt) {
     const v = this.view, w = this.want, k = 1 - Math.exp(-this.ease * dt); if (this.follow) w.at.copy(this.follow()); if (w.yawOf) { const y = w.yawOf() - v.yaw; w.yaw = v.yaw + Math.atan2(Math.sin(y), Math.cos(y)); } v.at.lerp(w.at, k); for (const n of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) v[n] += (w[n] - v[n]) * k;
     const c = this.cam, narrow = clamp((1.15 - c.aspect) / .7), dist = v.dist * (1 + narrow * .72); let need = v.pitch;
     if (!w.fixed) for (; need < 1.35; need += .06) { const H = Math.cos(need) * dist; const X = v.at.x + Math.sin(v.yaw) * H, Z = v.at.z + Math.cos(v.yaw) * H, Y = v.at.y + Math.sin(need) * dist - 1.2, a = Math.cos(v.yaw) * 4.5, b = -Math.sin(v.yaw) * 4.5; if (inSight(v.at.x, v.at.y + .4, v.at.z, X, Y, Z) && inSight(v.at.x + a, v.at.y + 1.5, v.at.z + b, X + a, Y, Z + b) && inSight(v.at.x - a, v.at.y + 1.5, v.at.z - b, X - a, Y, Z - b)) break; }
-    this.lift = dt ? damp(this.lift || 0, need - v.pitch, need - v.pitch > (this.lift || 0) ? 5 : 1.6, dt) : need - v.pitch; const pitch = v.pitch + this.lift, h = Math.cos(pitch) * dist; c.position.set(v.at.x + Math.sin(v.yaw) * h, v.at.y + Math.sin(pitch) * dist, v.at.z + Math.cos(v.yaw) * h); const g = Math.hypot(c.position.x, c.position.z) < 62 ? ground(c.position.x, c.position.z) + 2.2 : 3; if (c.position.y < g) c.position.y = g; c.lookAt(v.at);
+    this.lift = dt && this.lift != null ? damp(this.lift, need - v.pitch, need - v.pitch > this.lift ? 5 : 1.6, dt) : need - v.pitch; const pitch = v.pitch + this.lift, h = Math.cos(pitch) * dist; c.position.set(v.at.x + Math.sin(v.yaw) * h, v.at.y + Math.sin(pitch) * dist, v.at.z + Math.cos(v.yaw) * h); const g = Math.hypot(c.position.x, c.position.z) < 62 ? ground(c.position.x, c.position.z) + 2.2 : 3; if (c.position.y < g) c.position.y = g; c.lookAt(v.at);
     if (c.fov !== v.fov) c.fov = v.fov; if (v.sx || v.sy) c.setViewOffset(this.w, this.h, -v.sx * this.w, -v.sy * this.h, this.w, this.h); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld(); this.sky.position.copy(c.position); this.motes.u.uAt.value.copy(v.at); this.light.follow(v.at, clamp(v.dist * 1.05, 30, 78));
     const px = this.h * this.dpr / (2 * Math.tan(c.fov * Math.PI / 360)); this.dots.material.uniforms.uPx.value = this.puffs.px.value = this.motes.u.uPx.value = this.devil.u.uPx.value = px;
   }
-  size() { const e = this.r.domElement, w = e.clientWidth || innerWidth, h = e.clientHeight || innerHeight; this.w = w; this.h = h; this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.lines.view.value.set(w * this.dpr, h * this.dpr); this.lines.k = this.dpr; }
-  render() { this.r.render(this.scene, this.cam); }
+  /** Never more pixels than anyone would notice. `scale` is what main.js turns down on slow graphics. */
+  size() { const e = this.r.domElement, w = e.clientWidth || innerWidth, h = e.clientHeight || innerHeight, small = this.quality < 1, mem = navigator.deviceMemory, weak = small && mem && (mem < 4 || navigator.hardwareConcurrency <= 4); this.w = w; this.h = h;
+    this.dpr = Math.max(.7, Math.min(devicePixelRatio || 1, weak ? 1.4 : small ? 1.75 : 2, Math.sqrt(7e6 / (w * h))) * this.scale); this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.lines.view.value.set(w * this.dpr, h * this.dpr); this.lines.k = this.dpr; }
+  /** `shade` is how many seconds a shadow map may be reused for. 0 in the game, a little more behind the start screen. */
+  render() { if (this.lost) return; if (this.shaded == null || this.t - this.shaded >= this.shade) { this.shaded = this.t; this.r.shadowMap.needsUpdate = true; } this.r.render(this.scene, this.cam); }
 
   // ------------------------------------------------------------ pointing at things
   ray(px, py) { const r = this._ray ||= new T.Raycaster(); r.setFromCamera({ x: px / this.w * 2 - 1, y: 1 - py / this.h * 2 }, this.cam); return r.ray; }
