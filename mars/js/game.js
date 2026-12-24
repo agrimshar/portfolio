@@ -106,7 +106,7 @@ export class Game {
   /** Back to Scout from anything that stands still, as soon as the player flies, drags or zooms. The camera keeps facing the way it does. */
   chase() { const w = this.w; if (!w.follow && !BUSY.includes(this.step)) { w.want.yaw = w.facing; this.behind(null, .6, 54); } }
   /** The everyday view of Scout. A distance or a tilt the player picked stays, and so does their angle until the story shows them something else. */
-  behind(yaw, pitch, dist) { const w = this.w, m = this.mine; if (w.follow === this.eyes && w.want.hand) { if (!m.dist) w.want.dist = dist; return; } const o = { at: this.eyes, pitch: m.pitch || pitch, dist: m.dist || dist, sx: 0, ...this.mid(), ease: 2.2 }; if (yaw !== null) o.yaw = yaw; w.look(o); }
+  behind(yaw, pitch, dist) { const w = this.w, m = this.mine; if (w.follow === this.eyes && w.want.hand) { if (!m.dist) w.want.dist = dist; return; } const o = { at: this.eyes, pitch: m.pitch || pitch, dist: m.dist || dist, ...this.mid(), ease: 2.2 }; if (yaw !== null) o.yaw = yaw; w.look(o); }
   /** When Scout flies toward the camera on its own, swing round far enough to see where it's going. */
   swing(dt) { const w = this.w, s = w.scout, v = Math.hypot(s.v.x, s.v.z); if (w.still || w.follow !== this.eyes || w.want.hand || this.steering || !s.path || v < 3) return; let d = Math.atan2(-s.v.x, -s.v.z) - w.want.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); const far = Math.abs(d) - 1.3; if (far > 0) w.want.yaw += Math.sign(d) * Math.min(1, far * 1.5) * Math.min(1, v / 9) * .6 * dt; }
   /** beside the rover, turning with the road ahead and not with every wiggle */
@@ -151,7 +151,7 @@ export class Game {
   count() { this.found = this.w.finds.filter(f => f.found).length; const e = $('#tally'); e.hidden = false; e.textContent = `Found ${this.found} of 6`; }
   card(id) { const c = this.el.card; clearTimeout(this.cardT); if (!id) { c.hidden = true; return this.aside(); } const [h, p] = FACTS[id]; c.querySelector('h3').textContent = h; c.querySelector('p').textContent = p; c.hidden = false; if (!this.w.still) c.animate([{ opacity: 0, transform: 'translateY(-10px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); this.cardT = setTimeout(() => this.card(null), 16000); this.aside(); }
   /** where Scout sits: in the middle of what the cards leave free on a phone's screen, and in the middle of any other */
-  mid() { return { sy: this.tall() ? Math.max(0, this.space().sy) : this.flat() }; }
+  mid() { const c = this.el.card, f = this.flat(); return { sx: f && !c.hidden ? c.offsetLeft / 2 / this.w.w - .5 : 0, sy: this.tall() ? Math.max(0, this.space().sy) : f }; }
   aside() { const w = this.w; if (w.follow === this.eyes) for (const v of w.still ? [w.want, w.view] : [w.want]) Object.assign(v, this.mid()); }
 
   /** the graphics went away. Usually they're back in a moment, so say so and hold still. */
