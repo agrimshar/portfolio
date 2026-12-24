@@ -12,7 +12,7 @@ view.querySelectorAll('.tool').forEach(b => b.querySelector('i').innerHTML = GLY
 view.querySelectorAll('#marks svg').forEach(s => s.querySelectorAll('circle').forEach((c, i) => c.style.setProperty('--i', i)));
 view.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; sound.start();
-  if (b.dataset.k) { sound[b.dataset.k](); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 220); }
+  if (b.dataset.k) { sound.sample(b.dataset.k); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 220); }
   else if (b.dataset.h) { sound.tap(); const m = b.lastElementChild; try { await navigator.clipboard.writeText(b.dataset.h); m.textContent = 'Copied'; } catch { m.textContent = 'Couldn\'t copy'; } setTimeout(() => m.textContent = b.dataset.h, 1400); }
   else if (b.hasAttribute('aria-pressed')) { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); sound.map(v); }
   else if (b.closest('#marks')) { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); sound[{ scout: 'arrive', mesh: 'link', vision: 'find' }[b.dataset.g]](); }

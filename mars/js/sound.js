@@ -1,16 +1,20 @@
-// All sound is made here from oscillators and noise. Nothing plays until someone presses a button.
-let ac, out, wet, rotor, wheels, wind, on = true;
+// All sound is made here from oscillators and noise. It's off until someone presses the sound button.
+let ac, out, wet, rotor, wheels, wind, on = false, quiet = 0;
 const now = () => ac.currentTime;
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : on && ac.resume(); });
 export const sound = {
   get on() { return on; },
+  /** wakes the audio up, but only if sound is on */
   start() {
-    if (ac) { ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); out = ac.createGain(); out.gain.value = on ? .55 : 0; const c = ac.createDynamicsCompressor(); out.connect(c).connect(ac.destination);
+    if (!on) return; if (ac) { ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); out = ac.createGain(); out.gain.value = .55; const c = ac.createDynamicsCompressor(); out.connect(c).connect(ac.destination);
     wet = ac.createDelay(1); wet.delayTime.value = .29; const fb = ac.createGain(), lp = ac.createBiquadFilter(), w = ac.createGain(); fb.gain.value = .34; lp.frequency.value = 1900; w.gain.value = .32; wet.connect(lp).connect(fb).connect(wet); lp.connect(w).connect(out);
     const n = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), d = n.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { b = b * .97 + (Math.random() * 2 - 1) * .1; d[i] = b; } this.noise = n;
-    wind = this.loop(420, .5, .10); wheels = this.loop(210, 1.2, 0); rotor = { o: ac.createOscillator(), o2: ac.createOscillator(), g: ac.createGain(), f: ac.createBiquadFilter() }; rotor.o.type = 'triangle'; rotor.o2.type = 'sawtooth'; rotor.o.frequency.value = 92; rotor.o2.frequency.value = 184.6; rotor.f.type = 'lowpass'; rotor.f.frequency.value = 420; rotor.g.gain.value = 0; rotor.o.connect(rotor.f); const q = ac.createGain(); q.gain.value = .16; rotor.o2.connect(q).connect(rotor.f); rotor.f.connect(rotor.g).connect(out); rotor.o.start(); rotor.o2.start();
+    wind = this.loop(420, .5, 0); wheels = this.loop(210, 1.2, 0); rotor = { o: ac.createOscillator(), o2: ac.createOscillator(), g: ac.createGain(), f: ac.createBiquadFilter() }; rotor.o.type = 'triangle'; rotor.o2.type = 'sawtooth'; rotor.o.frequency.value = 92; rotor.o2.frequency.value = 184.6; rotor.f.type = 'lowpass'; rotor.f.frequency.value = 420; rotor.g.gain.value = 0; rotor.o.connect(rotor.f); const q = ac.createGain(); q.gain.value = .16; rotor.o2.connect(q).connect(rotor.f); rotor.f.connect(rotor.g).connect(out); rotor.o.start(); rotor.o2.start();
   },
   loop(f, q, g) { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = this.noise; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; v.gain.value = g; s.connect(b).connect(v).connect(out); s.start(); return { b, g: v }; },
-  set(v) { on = v; if (ac) { ac.resume(); out.gain.setTargetAtTime(v ? .55 : 0, now(), .06); } },
+  set(v) { on = v; clearTimeout(quiet); this.start(); if (!ac) return; out.gain.setTargetAtTime(v ? .55 : 0, now(), .06); if (!v) quiet = setTimeout(() => ac.suspend(), 500); },
+  /** play one sound because someone asked for that one, then go back to being quiet */
+  sample(k) { const was = on; if (!was) this.set(true); this[k](true); if (!was) { on = false; quiet = setTimeout(() => this.set(false), 3000); } },
   hush() { if (ac) { rotor.g.gain.setTargetAtTime(0, now(), .2); wheels.g.gain.setTargetAtTime(0, now(), .2); wind.g.gain.setTargetAtTime(0, now(), .4); } },
   hum(speed, drive, map) { if (!ac || !on) return; const t = now(); rotor.g.gain.setTargetAtTime((map ? .02 : .045) + speed * .0022, t, .12); rotor.o.frequency.setTargetAtTime(88 + speed * 2.6, t, .12); rotor.o2.frequency.setTargetAtTime(177 + speed * 5.1, t, .12); wheels.g.gain.setTargetAtTime(drive * .11, t, .15); wind.g.gain.setTargetAtTime(map ? .02 : .1, t, .4); wind.b.frequency.setTargetAtTime(380 + Math.sin(t * .23) * 120, t, .5); },
   note(f, o = {}) { if (!ac || !on) return; const { at = 0, len = .5, type = 'sine', v = .16, to, echo = true } = o, t = now() + at, s = ac.createOscillator(), g = ac.createGain(); s.type = type; s.frequency.setValueAtTime(f, t); if (to) s.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + len); s.connect(g).connect(out); if (echo) g.connect(wet); s.start(t); s.stop(t + len + .05); },

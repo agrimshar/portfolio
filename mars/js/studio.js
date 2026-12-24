@@ -12,10 +12,17 @@ class View {
   constructor(st, canvas) {
     this.st = st; this.cv = canvas; this.cx = canvas.getContext('2d'); this.s = new T.Scene(); this.cam = new T.PerspectiveCamera(28, 1, .1, 200); this.t = 0; this.yaw = 0; this.vy = 0; this.drag = null; this.on = false;
     this.s.environment = st.env; this.s.environmentIntensity = .55; this.sun = new T.DirectionalLight('#fff4e4', 3.2); this.sun.position.set(-6, 11, 7); this.sun.castShadow = true; this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.radius = 5; this.sun.shadow.bias = -.0008; this.sun.shadow.normalBias = .03; const c = this.sun.shadow.camera; c.left = c.bottom = -10; c.right = c.top = 10; c.far = 50; this.hemi = new T.HemisphereLight('#ffe9da', '#d08a68', 1.5); this.s.add(this.sun, this.hemi);
-    let moved = 0; canvas.addEventListener('pointerdown', e => { this.drag = [e.clientX, e.clientY]; moved = 0; }); addEventListener('pointermove', e => { if (this.on && e.target === canvas) { const r = canvas.getBoundingClientRect(); this.ptr = [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; } if (!this.drag) return; const d = e.clientX - this.drag[0]; moved += Math.abs(d) + Math.abs(e.clientY - this.drag[1]); this.drag = [e.clientX, e.clientY]; this.vy = d * .01; this.yaw += d * .01; }); const up = e => { if (this.drag && moved < 7 && e.type === 'pointerup' && e.target === canvas) this.tap?.(this.ptr || [0, 0]); this.drag = null; }; addEventListener('pointerup', up); addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', () => this.ptr = null);
+    let moved = 0; const aim = e => { const r = canvas.getBoundingClientRect(); this.ptr = [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; };
+    canvas.addEventListener('pointerdown', e => { aim(e); this.drag = [e.clientX, e.clientY]; this.vy = moved = 0; this.at = performance.now(); this.awake = 3; });
+    addEventListener('pointermove', e => { if (this.on && e.target === canvas) aim(e); if (!this.drag) return; const d = e.clientX - this.drag[0], n = performance.now(); moved += Math.abs(d) + Math.abs(e.clientY - this.drag[1]); this.drag = [e.clientX, e.clientY]; this.vy = lerp(this.vy, d * 10 / Math.max(6, n - this.at), .5); this.at = n; this.yaw += d * .01; });
+    const up = e => { if (performance.now() - this.at > 90) this.vy = 0; if (this.drag && moved < 7 && e.type === 'pointerup' && e.target === canvas) this.tap?.(); this.drag = null; }; addEventListener('pointerup', up); addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', () => this.ptr = null);
+    if (this.tap) { // the same things without a mouse: arrows turn it, Enter or Space presses it
+      canvas.tabIndex = 0; canvas.setAttribute('role', 'button');
+      canvas.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) this.vy = k * 1.6; else if (e.key === 'Enter' || e.key === ' ') this.tap(true); else return; e.preventDefault(); this.awake = 3; });
+    }
   }
   floor(y, o = .22, c = '#5a1f0c') { const m = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: o, color: c })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; this.s.add(m); }
-  step(dt) { this.t += dt; if (!this.drag) { this.yaw += this.vy; this.vy *= Math.exp(-dt * 4); } this.update(dt); this.w = this.cv.clientWidth; this.h = this.cv.clientHeight; this.cam.aspect = this.w / this.h; }
+  step(dt) { this.t += dt; if (!this.drag) { this.yaw += this.vy * dt; this.vy *= Math.exp(-dt * 4); } this.update(dt); this.w = this.cv.clientWidth; this.h = this.cv.clientHeight; this.cam.aspect = this.w / this.h; }
   pick(list) { const r = new T.Raycaster(); r.setFromCamera(new T.Vector2(...this.ptr), this.cam); let b = null, bd = 1e9; for (const [o, p, R] of list) { const d = r.ray.distanceToPoint(p); if (d < R && d < bd) { bd = d; b = o; } } return b; }
 }
 
@@ -23,7 +30,7 @@ class ScoutView extends View {
   constructor(...a) { super(...a); const s = this.o = makeScout(); this.s.add(s.g); this.floor(-2.6, .2); this.yaw = .62; this.flip = 0; s.disc.uniforms.uA.value = 1; }
   tap() { if (!this.flip) { this.flip = .001; sound.flip(); } }
   update(dt) {
-    const s = this.o, t = this.t, st = this.st.still; if (!this.drag && !st) this.yaw += dt * .13; s.g.rotation.y = this.yaw; s.g.position.y = st ? 0 : Math.sin(t * 1.5) * .12; spinRotors(s, dt, st ? 0 : 26); let z = Math.sin(t * 1.1) * .03; if (this.flip) { this.flip += dt / .8; const f = clamp(this.flip); z += f * f * (3 - 2 * f) * Math.PI * 2; s.g.position.y += Math.sin(f * Math.PI) * 1.1; if (this.flip >= 1) this.flip = 0; } s.body.rotation.z = z; s.body.rotation.x = -.04 - this.vy * .6; s.eye.rotation.y = this.ptr ? damp(s.eye.rotation.y, clamp(-this.ptr[0] * .6, -.6, .6), 6, dt) : damp(s.eye.rotation.y, Math.sin(t * .5) * .4, 3, dt);
+    const s = this.o, t = this.t, st = this.st.still; if (!this.drag && !st) this.yaw += dt * .13; s.g.rotation.y = this.yaw; s.g.position.y = st ? 0 : Math.sin(t * 1.5) * .12; spinRotors(s, dt, st ? 0 : 26); let z = Math.sin(t * 1.1) * .03; if (this.flip) { this.flip += dt / .8; const f = clamp(this.flip); z += f * f * (3 - 2 * f) * Math.PI * 2; s.g.position.y += Math.sin(f * Math.PI) * 1.1; if (this.flip >= 1) this.flip = 0; } s.body.rotation.z = z; s.body.rotation.x = -.04 - clamp(this.vy * .01, -.4, .4); s.eye.rotation.y = this.ptr ? damp(s.eye.rotation.y, clamp(-this.ptr[0] * .6, -.6, .6), 6, dt) : damp(s.eye.rotation.y, Math.sin(t * .5) * .4, 3, dt);
     const n = Math.max(1, 1.5 / (this.w / this.h || 1.5)); this.cam.position.set(0, 3.1 * n, 10.4 * n); this.cam.lookAt(0, -.2, 0);
   }
 }
@@ -33,9 +40,9 @@ class MeshView extends View {
     super(st, cv); this.floor(0, .2, '#0d3a4e'); this.hemi.groundColor.set('#8cc3da'); this.hemi.color.set('#f0fbff'); this.lines = new Lines(); this.s.add(this.lines.mesh);
     const r = this.r = makeRover(); r.g.position.set(-5.4, 0, 1.3); r.g.rotation.y = -2.2; r.g.scale.setScalar(.82); this.s.add(r.g); const s = this.o = makeScout(); s.g.scale.setScalar(.85); this.s.add(s.g);
     this.n = [[-2.3, -2], [-1.7, 2.6], [.6, .3], [2.5, -2.6], [2.7, 2.5]].map(([x, z], i) => { const o = makeRelay(); o.g.position.set(x, 0, z); o.g.rotation.y = i * 1.3; this.s.add(o.g); return { o, p: v3(x, 2.68, z), up: true, wob: 0 }; });
-    this.a = { p: v3(-5.9, 2.4, .8), up: true }; this.b = { p: v3(5.3, 3.5, -.2), up: true }; this.say = document.getElementById('meshState');
+    this.a = { p: v3(-5.9, 2.4, .8), up: true }; this.b = { p: v3(5.3, 3.5, -.2), up: true }; this.say = document.getElementById('meshState') || {};
   }
-  tap() { const k = this.pick(this.n.map(n => [n, n.p.clone().setY(1.2), .95])); if (!k) return; sound.start(); k.up = !k.up; k.wob = 1; k.o.lamp.emissiveIntensity = k.up ? .9 : 0; k.o.lamp.color.set(k.up ? '#9fdcf5' : '#40464a'); k.up ? sound.fix() : sound.zap(); this.touched = true; }
+  tap(key) { const k = key ? this.n.find(n => !n.up) || this.n[2] : this.pick(this.n.map(n => [n, n.p.clone().setY(1.2), 1.35])); if (!k) return; k.up = !k.up; k.wob = 1; k.o.lamp.emissiveIntensity = k.up ? .9 : 0; k.o.lamp.color.set(k.up ? '#9fdcf5' : '#40464a'); k.up ? sound.fix() : sound.zap(); this.touched = true; }
   update(dt) {
     const N = [this.a, ...this.n, this.b], on = N.filter(n => n.up), R = 5.6, L = [], from = new Map([[this.a, null]]), q = [this.a]; spinRotors(this.o, dt, this.st.still ? 0 : 26); this.b.p.y = 3.4 + Math.sin(this.t * 1.4) * .12; this.o.g.position.copy(this.b.p); this.o.g.rotation.y = 1.2 + Math.sin(this.t * .4) * .2; this.r.head.rotation.y = Math.sin(this.t * .5) * .6 - .3;
     for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) if (on[i].p.distanceTo(on[j].p) < R && !(on[i] === this.a && on[j] === this.b)) L.push([on[i], on[j]]); L.sort((x, y) => x[0].p.distanceTo(x[1].p) - y[0].p.distanceTo(y[1].p));
@@ -53,7 +60,7 @@ class VisionView extends View {
     const A = []; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = (i - N / 2) * s, z = (j - N / 2) * s, y = h(x, z); P.push(x, y, z); A.push(clamp((Math.hypot(h(x + .15, z) - h(x - .15, z), h(x, z + .15) - h(x, z - .15)) / .3 - .75) * 1.6)); }
     const g = this.g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('st', new T.Float32BufferAttribute(A, 1)); g.setAttribute('k', new T.BufferAttribute(K, 1).setUsage(T.DynamicDrawUsage)); this.P = P; this.u = { uPx: { value: 1 } };
     this.pts = new T.Points(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: this.u, vertexShader: 'attribute float st,k;uniform float uPx;varying vec4 c;void main(){vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;float a=min(k,1.),hot=smoothstep(1.,2.,k);float e=smoothstep(11.,8.,length(position.xz));gl_PointSize=(.055+.05*smoothstep(-1.,3.5,position.y)+.06*hot)*(.35+.65*a)*uPx/-v.z;vec3 b=mix(vec3(.55,.38,.28),vec3(1.,.9,.8),smoothstep(-1.2,3.2,position.y));b=mix(b,vec3(.9,.2,.06),st);c=vec4(mix(b,vec3(.75,.93,1.),hot*.85),(.13+.87*a)*e);}', fragmentShader: 'varying vec4 c;void main(){float d=length(gl_PointCoord-.5);float a=1.-smoothstep(.36,.5,d);if(a*c.a<.02)discard;gl_FragColor=vec4(c.rgb,c.a*a);\n#include <colorspace_fragment>\n}' })); this.s.add(this.pts);
-    this.o = makeScout(); this.o.g.scale.setScalar(.62); this.s.add(this.o.g); this.lines = new Lines(); this.s.add(this.lines.mesh); this.look = v3(-6, 0, 3); this.yaw = .5; this.hemi.color.set('#cfd8e6'); this.hemi.groundColor.set('#5a3a2c'); if (st.still) K.fill(1); this.t = 17; for (let t = 0; t < 17; t += .2) { const x = Math.sin(t * .37) * 6.6, z = Math.cos(t * .53) * 5.4; for (let i = 0; i < K.length; i++) if (Math.max(Math.abs(P[i * 3] - x), Math.abs(P[i * 3 + 2] - z)) < 2.1) K[i] = 1; }
+    this.o = makeScout(); this.o.g.scale.setScalar(.62); this.s.add(this.o.g); this.lines = new Lines(); this.s.add(this.lines.mesh); this.look = v3(-6, 0, 3); this.yaw = .5; this.hemi.color.set('#cfd8e6'); this.hemi.groundColor.set('#5a3a2c'); if (st.still) K.fill(1); this.t = st.still ? 11 : 17; for (let t = 0; t < 17; t += .2) { const x = Math.sin(t * .37) * 6.6, z = Math.cos(t * .53) * 5.4; for (let i = 0; i < K.length; i++) if (Math.max(Math.abs(P[i * 3] - x), Math.abs(P[i * 3 + 2] - z)) < 2.1) K[i] = 1; }
   }
   update(dt) {
     const t = this.t, want = v3(Math.sin(t * .37) * 6.6, 0, Math.cos(t * .53) * 5.4); if (this.ptr && !this.drag) { const r = new T.Raycaster(); r.setFromCamera(new T.Vector2(...this.ptr), this.cam); const q = r.ray.intersectPlane(new T.Plane(v3(0, 1, 0), -.6), v3()); if (q) { this.pts.worldToLocal(q); if (q.length() < 10.5) want.copy(q); } }
@@ -83,7 +90,7 @@ class ToyView extends View {
     const dots = new T.Points(dg, new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: this.uu, vertexShader: 'attribute float k,sh;uniform float uPx;varying vec4 c;void main(){vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;gl_Position.z-=.004*gl_Position.w;gl_PointSize=.115*(k+sin(k*3.14159)*.7)*uPx/-v.z;c=vec4(mix(vec3(.12,.45,.65),vec3(1.,.97,.92),sh),k);if(k<.02)gl_Position=vec4(2.);}', fragmentShader: 'varying vec4 c;void main(){float d=length(gl_PointCoord-.5);float a=1.-smoothstep(.36,.5,d);if(a*c.a<.02)discard;gl_FragColor=vec4(c.rgb,c.a*a);\n#include <colorspace_fragment>\n}' })); dots.renderOrder = 2; W.add(dots); this.yaw = .15; this.sp = v3(-5, 3, 2); for (let i = 0; i < this.K.length; i++) if (Math.hypot(D[i * 3] + 5, D[i * 3 + 2] - .5) < 4.2) this.K[i] = this.S[i] = 1;
     this.keep = this.K.slice();
   }
-  toggle(k) { this.has[k] = !this.has[k]; this.wait = Math.min(this.wait, .3); return this.has; }
+  toggle(k) { this.awake = 6; this.has[k] = !this.has[k]; this.wait = Math.min(this.wait, .3); return this.has; }
   update(dt) {
     const H = this.has, t = this.t, D = this.D, K = this.K, S = this.S, h = this.h3, go = H.scout && H.mesh && H.vision; if (!this.has.vision) { for (let i = 0; i < K.length; i++) K[i] = Math.max(0, K[i] - dt * 1.6); } 
     // Scout goes round the road, always a little ahead
@@ -105,7 +112,7 @@ class PartsView extends View {
     super(st, cv); this.floor(0, .2); const a = makeScout(), b = makeRelay(), c = makeRover(); this.scout = a; this.lamp = b; a.disc.uniforms.uA.value = 1;
     this.it = [[a.g, -4.9, 2.1, .9, 'flip'], [b.g, 0, 0, 1.15, 'land'], [c.g, 4.7, 0, .95, 'honk']].map(([g, x, y, s, snd], i) => { g.position.set(x, y, 0); g.scale.setScalar(s); this.s.add(g); return { g, x, y, snd, hop: 0, r: [.6, .3, -2.3][i], p: v3(x, y + .8, 0) }; }); this.sun.shadow.camera.left = -14; this.sun.shadow.camera.right = 14; this.sun.shadow.camera.updateProjectionMatrix();
   }
-  tap() { const k = this.pick(this.it.map(i => [i, i.p, 2.3])); if (k && !k.hop) { k.hop = .001; sound.start(); sound[k.snd](); } }
+  tap(key) { const k = key ? this.it[this.turn = ((this.turn ?? -1) + 1) % 3] : this.pick(this.it.map(i => [i, i.p, 2.3])); if (k && !k.hop) { k.hop = .001; sound[k.snd](); } }
   update(dt) {
     spinRotors(this.scout, dt, this.st.still ? 0 : 26); for (const i of this.it) { let y = i.y, r = i.r + this.yaw; if (i.hop) { i.hop += dt / .75; const f = clamp(i.hop); y += Math.sin(f * Math.PI) * 1.7; r += f * f * (3 - 2 * f) * Math.PI * 2; if (i.hop >= 1) i.hop = 0; } if (i.y) y += this.st.still ? 0 : Math.sin(this.t * 1.5) * .12; i.g.position.y = y; i.g.rotation.y = r; }
     const n = Math.max(1, 2.5 / (this.w / this.h || 2.5)), d = 14.5 * n; this.cam.position.set(0, d * .3, d * .95); this.cam.lookAt(0, 1.55, 0);
@@ -114,16 +121,26 @@ class PartsView extends View {
 
 export class Studio {
   constructor({ still }) {
-    this.still = still; const cv = document.createElement('canvas'), r = this.r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); r.toneMapping = T.NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.setClearColor(0, 0); this.d = Math.min(devicePixelRatio || 1, 2); r.setPixelRatio(1);
-    const p = new T.PMREMGenerator(r), s = new T.Scene(); s.add(makeSky()); const g = new T.Mesh(new T.CircleGeometry(600, 32), new T.MeshBasicMaterial({ color: '#d8a07e' })); g.rotation.x = -Math.PI / 2; g.position.y = -4; s.add(g); this.env = p.fromScene(s, .03, .1, 900).texture; p.dispose();
-    this.views = []; const kinds = { scout: ScoutView, mesh: MeshView, vision: VisionView, toy: ToyView, parts: PartsView }; this.pending = [...document.querySelectorAll('canvas[data-view]')].map(c => ({ c, k: kinds[c.dataset.view], on: false }));
+    this.still = still; const cv = document.createElement('canvas'), r = this.r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); r.toneMapping = T.NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.setClearColor(0, 0); r.setPixelRatio(1); r.setScissorTest(true);
+    this.d = Math.min(devicePixelRatio || 1, 2); this.bw = this.bh = 0; this.reflect();
+    const kinds = { scout: ScoutView, mesh: MeshView, vision: VisionView, toy: ToyView, parts: PartsView }; this.pending = [...document.querySelectorAll('canvas[data-view]')].map(c => ({ c, k: kinds[c.dataset.view], on: false }));
     const io = this.io = new IntersectionObserver(es => es.forEach(e => { const p = this.pending.find(q => q.c === e.target); p.on = e.isIntersecting; if (p.v) p.v.on = p.on; }), { rootMargin: '120px' }); this.pending.forEach(p => io.observe(p.c));
+    cv.addEventListener('webglcontextlost', () => this.lost = true); cv.addEventListener('webglcontextrestored', () => { this.lost = false; this.reflect(); this.pending.forEach(p => { if (p.v) p.v.s.environment = this.env; }); });
   }
-  view(name) { const p = this.pending.find(q => q.c.dataset.view === name); return p.v ||= this.make(p); }
+  reflect() { const p = new T.PMREMGenerator(this.r), s = new T.Scene(); s.add(makeSky()); const g = new T.Mesh(new T.CircleGeometry(600, 32), new T.MeshBasicMaterial({ color: '#d8a07e' })); g.rotation.x = -Math.PI / 2; g.position.y = -4; s.add(g); this.env = p.fromScene(s, .03, .1, 900).texture; p.dispose(); }
+  view(name) { const p = this.pending.find(q => q.c.dataset.view === name); return p && (p.v ||= this.make(p)); }
   make(p) { const v = new p.k(this, p.c); v.on = p.on; return v; }
   frame(dt) {
-    const keep = [U.uHaze.value, U.uMap.value]; let any = false;
-    for (const p of this.pending) { if (!p.on) continue; if (!p.v) { p.v = this.make(p); } any = true; const v = p.v; U.uHaze.value = 0; U.uMap.value = 0; const W = Math.round(p.c.clientWidth * this.d), H = Math.round(p.c.clientHeight * this.d); if (!W || !H) continue; if (this.W !== W || this.H !== H) { this.W = W; this.H = H; this.r.setSize(W, H, false); } if (p.c.width !== W || p.c.height !== H) { p.c.width = W; p.c.height = H; } v.step(dt); v.cam.updateProjectionMatrix(); this.r.render(v.s, v.cam); v.cx.clearRect(0, 0, W, H); v.cx.drawImage(this.r.domElement, 0, 0); }
-    [U.uHaze.value, U.uMap.value] = keep; return any;
+    if (this.lost) return; const keep = [U.uHaze.value, U.uMap.value]; U.uHaze.value = U.uMap.value = 0;
+    for (const p of this.pending) {
+      if (!p.on) continue; const v = p.v ||= this.make(p), W = this.W = Math.round(p.c.clientWidth * this.d), H = this.H = Math.round(p.c.clientHeight * this.d); if (!W || !H) continue;
+      // the shared canvas only ever grows, and each view gets the corner it needs, so two on screen don't resize it back and forth
+      if (W > this.bw || H > this.bh) this.r.setSize(this.bw = Math.max(this.bw, W), this.bh = Math.max(this.bh, H), false);
+      this.r.setViewport(0, 0, W, H); this.r.setScissor(0, 0, W, H); const same = p.c.width === W && p.c.height === H; if (!same) { p.c.width = W; p.c.height = H; }
+      // with reduced motion a view runs ahead out of sight, shows where it got to, and only moves again when someone touches it
+      if (this.still) { if (v.awake === undefined) { for (let i = 0; i < 120; i++) v.step(.05); v.awake = 0; } else if (v.awake > 0) v.awake -= dt; else if (same) continue; }
+      v.step(dt); v.cam.updateProjectionMatrix(); this.r.render(v.s, v.cam); v.cx.clearRect(0, 0, W, H); v.cx.drawImage(this.r.domElement, 0, this.bh - H, W, H, 0, 0, W, H);
+    }
+    [U.uHaze.value, U.uMap.value] = keep;
   }
 }

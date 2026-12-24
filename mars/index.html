@@ -3,54 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mars Autonomy Labs</title>
-<meta name="claude:search" content="Website and playable 3D world for Mars Autonomy Labs, an early engineering program building robots that look after themselves on Mars. You fly a drone called Scout to find ice, drop relays to build a network called Mesh, flip the world into Vision's map of dots, and send a rover home before Earth's answer arrives. Bright clay-like Mars, blue sunset, short product sections with 3D models you can handle.">
-<meta name="description" content="Robots that look after themselves on Mars, because help is 3 to 22 light-minutes away. Land there and try it.">
-<meta property="og:title" content="Mars Autonomy Labs">
-<meta property="og:description" content="Robots that look after themselves on Mars. Land there and try it.">
+<title>Kryares, a Mars game by Agrim Sharma</title>
+<meta name="claude:search" content="Kryares, a project by Agrim Sharma, a computer engineering student in Toronto, started December 2026. It's his plan for robots that look after themselves on Mars, and a 3D game you play in the browser. You fly a drone called Scout to find ice, drop relays to build a network called Mesh, flip the world into Vision's map of dots, and send a rover home before Earth's answer arrives. Scout, Mesh and Vision are still on paper, and the page says which parts of the game are real and which are faked.">
+<meta name="description" content="My plan for robots that look after themselves on Mars, because help is 3 to 22 light-minutes away. You can play it.">
+<meta name="author" content="Agrim Sharma">
+<meta property="og:title" content="Kryares, a Mars game by Agrim Sharma">
+<meta property="og:description" content="My plan for robots that look after themselves on Mars, because help is 3 to 22 light-minutes away. You can play it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agrimshar.com/mars/">
-<meta property="og:image" content="https://agrimshar.com/mars/og.jpg">
+<meta property="og:image" content="https://agrimshar.com/mars/og-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A small base on Mars with a drone, a rover and layered cliffs behind.">
+<meta property="og:image:alt" content="Kryares, a Mars game by Agrim Sharma. A small base on Mars with a drone, a rover and layered cliffs behind.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://agrimshar.com/mars/og.jpg">
+<meta name="twitter:image" content="https://agrimshar.com/mars/og-2.jpg">
 <link rel="canonical" href="https://agrimshar.com/mars/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Kryares","url":"https://agrimshar.com/mars/","image":"https://agrimshar.com/mars/og-2.jpg","description":"A plan for robots that look after themselves on Mars, as a game you can play in the browser.","gamePlatform":"Web browser","inLanguage":"en","author":{"@type":"Person","@id":"https://agrimshar.com/#person","name":"Agrim Sharma","url":"https://agrimshar.com/"}}</script>
 <meta name="theme-color" content="#f3d2b4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e4572e'/%3E%3Cg fill='%23f3efe9'%3E%3Ccircle cx='23' cy='9' r='5'/%3E%3Ccircle cx='15.5' cy='15.500' r='2.200'/%3E%3Ccircle cx='10.500' cy='20.500' r='1.700'/%3E%3Ccircle cx='6.500' cy='24.500' r='1.300'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Martian+Mono:wght@300..600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="modulepreload" href="js/vendor/three.module.min.js">
 <link rel="modulepreload" href="js/vendor/three.core.min.js">
+<!-- without scripts the 3D pictures become still ones, and the buttons that need a script step aside -->
+<noscript><style>canvas,#play,#copy,#again,.switches,.state,.trip,.together .lede,.live,.links [href="#kit"]{display:none!important}.still{display:block!important}</style></noscript>
 </head>
 <body>
 
 <header id="top">
-  <a class="name" href="https://agrimshar.com/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3.500m5.500-5.500L3.500 10 9 15.500"/></svg>Go Back To Agrim Sharma</a>
+  <a class="name" href="/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3.500m5.500-5.500L3.500 10 9 15.500"/></svg>Go Back To Agrim Sharma</a>
   <nav aria-label="Main">
-    <a href="#scout">Scout</a><a href="#mesh">Mesh</a><a href="#vision">Vision</a><a href="#together">Together</a><a href="#progress">Timeline</a>
+    <a href="#why">Why</a><a href="#plan">The plan</a><a href="#together">Together</a><a href="#real">What's real</a><a href="#progress">Timeline</a>
   </nav>
 </header>
 
 <main>
 <section class="hero" id="hero" aria-label="Introduction">
-  <canvas id="world" aria-label="A 3D view of a small base on Mars, with a drone, a rover and layered cliffs behind"></canvas>
+  <!-- the same view as a still, for slow connections and for devices that can't draw it live -->
+  <picture class="sky-still"><source media="(max-aspect-ratio:62/100)" srcset="/img/mars-hero-phone.webp"><source media="(max-aspect-ratio:21/20)" srcset="/img/mars-hero-tablet.webp"><img src="/img/mars-hero.webp" width="1920" height="800" alt="" fetchpriority="high"></picture>
+  <canvas id="world" role="img" aria-label="A 3D view of a small base on Mars, with a drone, a rover and layered cliffs behind"></canvas>
   <div class="intro">
-    <h1>Mars Autonomy Labs</h1>
-    <p>Robots that look after themselves on Mars, because help is 3 to 22 <span class="nb">light-minutes</span> away.</p>
-    <div class="row"><button class="btn" id="play" disabled>Loading Mars</button><a class="plain" href="#why">How it works</a></div>
+    <a class="by" href="/#mars">A project by Agrim Sharma, started December 2026</a>
+    <h1>Kryares</h1>
+    <p>My plan for robots that look after themselves on Mars, because help is <span class="nb">3 to 22 light-minutes</span> away. You can play it.</p>
+    <div class="row"><button class="btn" id="play" disabled>Loading Mars</button><a class="btn bone" href="#why">How it works</a></div>
+    <noscript><p class="need">The game needs JavaScript, and it's turned off here. The rest of the page works without it.</p></noscript>
   </div>
-  <p class="small honest">This is the plan, and you can play it.</p>
 
   <!-- the game's controls -->
   <div class="hud" id="hud" hidden>
     <div class="bar">
       <div class="tags" id="chapters" role="group" aria-label="Chapters"></div>
       <div class="tag dark" id="timer" hidden><span>Earth answers in</span><b class="mono" id="clock"></b></div>
-      <div class="end"><span class="tag" id="tally" hidden></span><button class="icon" id="sound" aria-label="Sound" aria-pressed="true"></button><button class="icon" id="exit" aria-label="Leave the world"></button></div>
+      <div class="end"><span class="tag" id="tally" hidden></span><button class="icon" id="sound" aria-label="Sound" aria-pressed="false"></button><button class="icon" id="exit" aria-label="Leave the world"></button></div>
     </div>
     <article class="find" id="find" hidden><button class="icon bare" aria-label="Close"></button><h3></h3><p></p></article>
     <button class="mark" id="mark" hidden><span></span><i></i></button>
@@ -75,68 +80,98 @@
     <i class="earth"></i><i class="way"></i><i class="photon"></i><i class="mars"></i>
     <span class="l">Earth</span><span class="r">Mars</span>
   </div>
-  <div class="cols">
-    <p id="light">This dot left Earth when you opened the page.</p>
-    <p>If your server goes down up there, nobody's coming to restart it. Whatever you bring has to run on its own, talk to whatever's nearby, and fix itself.</p>
+  <div class="said">
+  <p class="light" id="light">Light takes 3 to 22 minutes to get from Earth to Mars, depending on where the two planets are.</p>
+  <p class="me">I'm Agrim, a computer engineering student in Toronto. I nearly died hiking in Switzerland, and now I'm building <a href="/#hiyp">a shirt that helps you survive with no signal</a>. This is the same problem for robots, in the place where help is furthest away.</p>
+  <p class="named">The name is <i lang="grc-Latn">kryos</i>, Greek for icy cold, plus Ares, the Greek Mars. Finding ice is the point of the game.</p>
   </div>
 </section>
 
-<section class="band sky" id="scout">
+<!-- the plan: three parts, side by side when there's room -->
+<div class="trio" id="plan">
+<section class="band sky" id="scout" aria-labelledby="h-scout">
   <div class="copy">
-    <h2>Scout</h2>
-    <p class="lede">A drone that explores by itself, with no pilot and no connection back home.</p>
-    <dl>
-      <div><dt>Finding its way</dt><dd>There's no GPS on Mars. Scout watches the ground through a camera and works out how far it has moved.</dd></div>
-      <div><dt>The hard part</dt><dd>The air is about 1% as thick as ours, so the rotors have to be big and fast. And smooth sand gives a camera nothing to hold on to.</dd></div>
-      <div><dt>Closer to home</dt><dd>The same skill works anywhere GPS is blocked, jammed or just not there.</dd></div>
-    </dl>
+    <p class="st paper mono">On paper</p>
+    <h2 id="h-scout">Scout</h2>
+    <p class="lede">I want a drone that explores by itself, with no pilot and no connection back home.</p>
   </div>
-  <canvas data-view="scout" aria-label="Scout, a small white drone with one round camera. Drag to turn it."></canvas>
+  <div class="stage"><canvas data-view="scout" tabindex="0" role="button" aria-label="Scout, a small white drone with one round camera. Drag or use the arrow keys to turn it, press to make it flip."></canvas><img class="still" src="/img/mars-scout.webp" width="912" height="778" alt="Scout, a small white drone with one round camera" loading="lazy" decoding="async"></div>
+  <p class="cap">I haven't built this yet. The only Scout that flies is the one in the game.</p>
+  <dl>
+    <div><dt>Finding its way</dt><dd>There's no GPS on Mars. Scout watches the ground through a camera and works out how far it has moved.</dd></div>
+    <div><dt>The hard part</dt><dd>The air is about 1% as thick as ours, so the rotors have to be big and fast. And smooth sand gives a camera nothing to hold on to.</dd></div>
+    <div><dt>Closer to home</dt><dd>The same skill works anywhere GPS is blocked, jammed or just not there.</dd></div>
+  </dl>
 </section>
 
-<section class="band blue" id="mesh">
+<section class="band blue" id="mesh" aria-labelledby="h-mesh">
   <div class="copy">
-    <h2>Mesh</h2>
-    <p class="lede">A network with no middle, so robots can talk to each other without a server.</p>
-    <dl>
-      <div><dt>Passing it on</dt><dd>If two robots can't hear each other, a third one carries the message between them.</dd></div>
-      <div><dt>When one breaks</dt><dd>Messages go around it. If nobody's in range, a robot holds on to what it knows and shares it later.</dd></div>
-      <div><dt>Closer to home</dt><dd>A mountain with no signal. A city where the power just went out.</dd></div>
-    </dl>
+    <p class="st paper mono">On paper</p>
+    <h2 id="h-mesh">Mesh</h2>
+    <p class="lede">I want robots to talk to each other without a central server.</p>
   </div>
-  <div class="stage"><canvas data-view="mesh" aria-label="A rover and a drone passing messages through five relays. Press a relay to break it."></canvas><p class="state" id="meshState" role="status">Getting through</p></div>
+  <div class="stage"><canvas data-view="mesh" tabindex="0" role="button" aria-label="A rover and a drone passing messages through five relays. Press a relay to break it."></canvas><img class="still" src="/img/mars-mesh.webp" width="912" height="778" alt="A rover and a drone passing messages through five relays" loading="lazy" decoding="async"><p class="state" id="meshState" role="status">Getting through</p></div>
+  <p class="cap">I haven't built this yet. <span class="live">The only one that runs is this one, in your browser. Press a relay.</span></p>
+  <dl>
+    <div><dt>Passing it on</dt><dd>If two robots can't hear each other, a third one carries the message between them.</dd></div>
+    <div><dt>When one breaks</dt><dd>Messages go around it. If nobody's in range, a robot holds on to what it knows and shares it later.</dd></div>
+    <div><dt>Closer to home</dt><dd>A mountain with no signal. A city where the power just went out.</dd></div>
+  </dl>
 </section>
 
-<section class="band night" id="vision">
+<section class="band night" id="vision" aria-labelledby="h-vision">
   <div class="copy">
-    <h2>Vision</h2>
-    <p class="lede">Turns what the robots see into a map they can all use.</p>
-    <dl>
-      <div><dt>From photos to ground</dt><dd>Every photo becomes a handful of points in space. Collect enough of them and you have the shape of the land.</dd></div>
-      <div><dt>What it's for</dt><dd>It marks what's safe to drive on, what's too steep, and what nobody has looked at yet.</dd></div>
-      <div><dt>Closer to home</dt><dd>Caves, mines and collapsed buildings. Places with no map to download.</dd></div>
-    </dl>
+    <p class="st paper mono">On paper</p>
+    <h2 id="h-vision">Vision</h2>
+    <p class="lede">I want what the robots see to become a map they can all use.</p>
   </div>
-  <canvas data-view="vision" aria-label="A field of dots in the shape of a landscape, filling in wherever Scout looks"></canvas>
+  <div class="stage"><canvas data-view="vision" role="img" aria-label="A field of dots in the shape of a landscape, filling in wherever Scout looks"></canvas><img class="still" src="/img/mars-vision.webp" width="912" height="778" alt="A field of dots in the shape of a landscape, with Scout above it" loading="lazy" decoding="async"></div>
+  <p class="cap">I haven't built this yet. These dots come from a made-up landscape, not a camera.</p>
+  <dl>
+    <div><dt>From photos to ground</dt><dd>Every photo becomes a handful of points in space. Collect enough of them and you have the shape of the land.</dd></div>
+    <div><dt>What it's for</dt><dd>It marks what's safe to drive on, what's too steep, and what nobody has looked at yet.</dd></div>
+    <div><dt>Closer to home</dt><dd>Caves, mines and collapsed buildings. Places with no map to download.</dd></div>
+  </dl>
 </section>
+</div>
 
 <section class="together" id="together">
   <div class="head"><h2>They only work together</h2><p class="lede">Take one away and see what happens to the rover.</p></div>
-  <canvas data-view="toy" aria-label="A small island of Mars with a rover driving between a base and some ice"></canvas>
+  <div class="stage"><canvas data-view="toy" role="img" aria-label="A small island of Mars with a rover driving between a base and some ice"></canvas><img class="still" src="/img/mars-together.webp" width="1400" height="864" alt="A small island of Mars with a rover driving between a base and some ice" loading="lazy" decoding="async"></div>
   <div class="switches" role="group" aria-label="Turn each part on or off">
     <button aria-pressed="true" data-k="scout"><i></i><span>Scout</span></button><button aria-pressed="true" data-k="mesh"><i></i><span>Mesh</span></button><button aria-pressed="true" data-k="vision"><i></i><span>Vision</span></button>
   </div>
   <p class="verdict" id="verdict" role="status">Scout looks, Vision maps, Mesh shares. The rover drives somewhere it's never been.</p>
 </section>
 
+<section class="honest" id="real">
+  <h2>What's real in this, and what I <span class="dots"><span>faked</span><svg viewBox="0 0 240 74" aria-hidden="true"><path d="M13.9 68h0M13.9 60h0M13.9 52.1h0M13.9 44.1h0M13.9 36.2h0M13.9 28.2h0M13.9 20.3h0M14.4 12.4h0M18.9 6h0M26.5 4.2h0M4.6 26.2h0M26.5 26.2h0M72.8 68h0M72.8 59.7h0M72.8 51.4h0M72.8 43.1h0M71.8 34.9h0M67.3 28.1h0M59.6 25.2h0M51.3 25.4h0M43.7 28.6h0M39.4 35.5h0M64.8 45.4h0M56.8 45h0M48.8 45.7h0M41.7 49.1h0M38.5 56.3h0M40 64.1h0M46.4 68.5h0M54.4 69.3h0M62.2 67.5h0M93.1 68h0M93.1 60h0M93.1 52h0M93.1 44.1h0M93.1 36.1h0M93.1 28.1h0M93.1 20.2h0M93.1 12.2h0M93.1 4.2h0M125.9 25h0M119.3 31h0M112.8 37h0M106.2 43h0M99.7 49h0M111 50.1h0M116.7 56.1h0M122.3 62.2h0M127.9 68.3h0M140.7 46h0M148.8 46h0M156.9 46h0M165.1 46h0M173.2 46h0M179.8 44.6h0M178.3 36.6h0M174.1 29.7h0M167.1 25.8h0M159.1 25h0M151.2 26.6h0M144.7 31.5h0M141.4 38.8h0M141.3 54.9h0M144.4 62.3h0M150.7 67.4h0M158.5 69.2h0M166.6 68.7h0M173.9 65.3h0M178.9 59h0M235.7 68h0M235.7 60h0M235.7 52h0M235.7 44.1h0M235.7 36.1h0M235.7 28.1h0M235.7 20.2h0M235.7 12.2h0M235.7 4.2h0M223.9 66.9h0M216.2 69.2h0M208.2 68.4h0M201.1 64.7h0M195.9 58.7h0M193.1 51.2h0M193.1 43.2h0M195.9 35.7h0M201.1 29.7h0M208.2 26h0M216.2 25.2h0M223.9 27.5h0"/></svg></span></h2>
+  <div class="cols">
+    <div class="is"><h3>Real</h3>
+      <ul>
+        <li>The wait for Earth is worked out from where both planets are right now.</li>
+        <li>Scout finds its route with A*, and changes its mind when it's wrong.</li>
+        <li>The radios need range and a clear line over the ridge.</li>
+      </ul>
+    </div>
+    <div class="isnt"><h3>Faked</h3>
+      <ul>
+        <li><span>Scout always knows where it is.</span> <span>On a real drone, that's most of the work.</span></li>
+        <li><span>Vision already has the shape of the land.</span> <span>It isn't working it out from photos.</span></li>
+        <li>There's no battery to run out, and the wind can't push anything.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="progress" id="progress">
   <h2>Timeline</h2>
-  <p class="lede">I just started this in December 2026. I'm building it publicly, one piece at a time.</p>
+  <p class="lede">I just started this in December 2026. I'm building it one piece at a time.</p>
   <ul>
-    <li><b>Jamlog</b><span>The first build. It's a pipeline for drone flight logs.</span><em class="mono">Building</em></li>
-    <li><b>Scout</b><span>Learn to fly without GPS here on Earth first.</span><em class="mono">On paper</em></li>
-    <li><b>Mesh</b><span>A few small radios that keep talking when one goes quiet.</span><em class="mono">On paper</em></li>
-    <li><b>Vision</b><span>One camera, one room, one map.</span><em class="mono">On paper</em></li>
+    <li><b>Jamlog</b><span>The first build. It's a pipeline for drone flight logs.</span><em class="st mono">Building</em></li>
+    <li><b>Scout</b><span>Learn to fly without GPS here on Earth first.</span><em class="st paper mono">On paper</em></li>
+    <li><b>Mesh</b><span>A few small radios that keep talking when one goes quiet.</span><em class="st paper mono">On paper</em></li>
+    <li><b>Vision</b><span>One camera, one room, one map.</span><em class="st paper mono">On paper</em></li>
   </ul>
 </section>
 </main>
@@ -147,7 +182,7 @@
     <a class="plain" href="#top">Back to the site</a>
     <h2>The kit</h2>
     <p class="lede">Everything here is built from a few parts. Press all of them.</p>
-    <canvas data-view="parts" aria-label="A drone, a relay and a rover standing in a row. Press one to make it jump."></canvas>
+    <canvas data-view="parts" tabindex="0" role="button" aria-label="A drone, a relay and a rover standing in a row. Press one to make it jump."></canvas>
   </section>
   <section class="marks" id="marks" aria-label="Marks"></section>
   <section class="type"><p class="big">Host Grotesk</p><p class="lede">Big and light for names. Small and plain for everything else. Never all caps, and never a coloured word in a headline.</p><p class="mono big2">Martian Mono 16:34</p><p>Only for things a machine would say, like the time until Earth answers.</p></section>
@@ -156,15 +191,24 @@
     <h3>Controls</h3><div class="row"><button class="btn" data-s="tap">Send the rover</button><button class="plain" data-s="tap">Skip this</button><span class="tag">Found 3 of 6</span><span class="tag dark"><span>Earth answers in</span><b class="mono">08:17</b></span><button class="tool" aria-pressed="false" data-g="vision"><i></i><span>What they know</span></button><button class="tool" data-g="mesh" data-s="land"><i></i><span>Drop relay</span></button></div>
     <h3>Sounds</h3><div class="keys" id="keys"></div>
     <h3>Rules</h3>
-    <ul><li>Labels are solid bone with dark ink, so you can read them on any ground.</li><li>Orange is for the one thing you should do next.</li><li>Text on orange is dark, never white.</li><li>Dots mean a machine is thinking. Solid things are real.</li><li>If something moves on its own, it's because a robot is doing it.</li></ul>
+    <ul><li>Labels are solid bone with dark ink, so you can read them on any ground.</li><li>Orange is for the one thing you should do next.</li><li>Text on orange is dark, never white.</li><li>In the game, dots mean a machine is thinking. Solid things are real.</li><li>If something moves on its own, it's because a robot is doing it.</li></ul>
   </section>
 </div>
 
 <footer id="contact">
-  <h2>I'm Agrim. I'm building for Mars.</h2>
+  <h2>I'm Agrim. <span class="nb">I made this.</span></h2>
   <p>If you fly drones, build radios, or just want to argue about any of this, write to me.</p>
-  <div class="row"><button class="btn" id="copy">Copy my email</button><span class="mono" id="mail">agrimshars@gmail.com</span></div>
-  <div class="links"><a href="https://agrimshar.com/">agrimshar.com</a><a href="https://github.com/agrimshar">GitHub</a><a href="https://www.linkedin.com/in/agrimshar">LinkedIn</a><a href="#kit">Design kit</a><button class="plain" id="again">Go back to Mars</button></div>
+  <div class="row"><button class="btn" id="copy">Copy my email</button><a class="mono" id="mail" href="mailto:agrimshars@gmail.com">agrimshars@gmail.com</a></div>
+  <nav class="other" aria-labelledby="h-other">
+    <h3 id="h-other">My other projects</h3>
+    <ul>
+      <li><a href="/#go-out"><span class="st done mono">on the App Store</span><b>Go Out</b><span>See how busy a place is before you go</span></a></li>
+      <li><a href="/#ai"><span class="st done mono">used at Flipp</span><b>The coding agent</b><span>Turn a ticket into a pull request</span></a></li>
+      <li><a href="/#wartime"><span class="st done mono">live</span><b>The Wartime Report</b><span>A news site that AI agents write</span></a></li>
+      <li><a href="/#hiyp"><span class="st mono">building</span><b>HIYP</b><span>A shirt that helps you survive with no signal</span></a></li>
+    </ul>
+  </nav>
+  <div class="links"><a href="/#projects">All my projects</a><a href="/#contact">Contact</a><a href="https://github.com/agrimshar">GitHub</a><a href="https://www.linkedin.com/in/agrimshar">LinkedIn</a><a href="#kit">Design kit</a><button class="plain" id="again">Go back to Mars</button></div>
 </footer>
 
 <script type="module" src="js/main.js"></script>

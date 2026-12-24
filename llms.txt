@@ -1,42 +1,54 @@
 # Agrim Sharma
 
-> Personal site of Agrim Sharma, a computer engineering student at the University of Toronto who is building offline and decentralized tools for Mars. He graduates in April 2027.
+> The portfolio of Agrim Sharma, a computer engineering student at the University of Toronto. He has a ton of ideas and likes it when they come to life. So far that's an app on the App Store, a coding agent his whole team at Flipp ended up using, and a game on Mars. He graduates in April 2027 and is looking for a job after that.
 
-The site is one page at https://agrimshar.com/, plus a game at https://agrimshar.com/mars/. Each link below is a section of that page. Agrim has a ton of ideas and likes it when they come to life. He builds most of them with AI agents. His work experience is in data engineering, but that isn't his main focus.
+The site is one page at https://agrimshar.com/, plus the game at https://agrimshar.com/mars/ and his notes at https://agrimshar.com/notes/. He makes most of his projects with AI agents: he comes up with the idea and the workflow, they write the code, and he reviews all of it. On the site, a solid picture means the thing is real, and a picture made of dots means he is still building it.
 
-## Sections
+## Projects
 
-- [Mars](https://agrimshar.com/#mars): Why he builds for Mars, where the nearest data center is 3 to 22 light-minutes away. Also Mars Autonomy Labs, his own engineering program drafted in December 2026, with Mars Scout (an autonomous drone), Mars Mesh (decentralized robot networking), Mars Vision (mapping and perception) and a first build called Jamlog (a pipeline for drone flight logs).
-- [Game](https://agrimshar.com/#game): A game that shows how Mars Scout, Mars Mesh and Mars Vision work together. Play it at https://agrimshar.com/mars/
-- [HIYP](https://agrimshar.com/#hiyp): His capstone, pronounced "hip". A shirt with AI built into it that helps you survive with no signal. An ESP32-S3 reads body and air sensors, a Radxa Rock 5B+ runs the model on the device, and it answers by voice from a survival knowledge base. In progress, 2026 to 2027.
-- [Building with AI](https://agrimshar.com/#ai): A coding agent of eight Claude Code skills that all 12 engineers on his team at Flipp started using, The Wartime Report, agentpkg, an offline local agent, and a seminar talk at the University of Toronto.
-- [Projects](https://agrimshar.com/#projects): Go Out, Trust Mesh, Little Eyes, Sentinel-2 Satellite Warehouse, PolicyCraft, Real-Time Card Fraud Detection, GIS Mapper and a merged pull request to terax-ai.
-- [Experience](https://agrimshar.com/#experience): Data Engineer at Flipp (May 2025 to Sep 2026), Data Engineering Intern at Westlake Pipe and Fittings (Jan to Aug 2024), and a BASc in Computer Engineering at the University of Toronto (2022 to April 2027).
-- [Background](https://agrimshar.com/#record): Roles, education and awards, including President of the U of T ECE Club.
-- [Skills](https://agrimshar.com/#skills): AI agent tooling, local LLMs, Python, TypeScript, React Native, embedded hardware, and data tools such as Spark, Databricks, Kafka and Airflow.
-- [Older projects](https://agrimshar.com/#archive): Fourteen earlier builds from school and for fun, mostly operating systems, networking and embedded work.
-- [Notes](https://agrimshar.com/#notes): Dated personal notes, unedited, on local AI models, building with AI, and his capstone.
-- [Contact](https://agrimshar.com/#contact): Email, LinkedIn, GitHub and Discord.
+- [Go Out](https://agrimshar.com/#go-out): On the App Store. An iOS app for finding places to go out. You can see how busy places are on a live heatmap, see what your friends are up to, and RSVP. It was his idea and he built the whole thing. 1,000+ venues in 3 cities, and he got the ranking query down from 1.8 s to 250 ms (p95). Links: [App Store](https://apps.apple.com/ca/app/go-out-app/id6778612359), [website](https://www.gooutapp.site/).
+- [A coding agent for his team at Flipp](https://agrimshar.com/#ai): Used at Flipp. Eight Claude Code skills that take a Jira ticket and turn it into a pull request that's ready for review. It uses MCP to look up context, subagents to split up the work, and hooks to check itself. All 12 engineers on his team started using it, and their sprint velocity went up 20% in the first month.
+- [The Wartime Report](https://agrimshar.com/#wartime): Live at https://thewartimereport.com. A daily report on the 2026 Iran war, researched and drafted by AI agents. A report can't go out unless it links its sources, the links work, and it isn't a repeat of the day before. It peaked at 3,500 visitors, and he got the context usage and API costs down by 50%.
 
-## Project links
+## Experience
 
-- [Mars Autonomy Labs, the game](https://agrimshar.com/mars/): A 3D world in the browser. You fly a drone to find ice, drop radio relays to build a network, map a road and send a rover home before Earth can answer. The same page explains each part.
-- [Go Out](https://www.gooutapp.site/): An iOS app for finding places to go out, with a live crowd heatmap, friend activity and RSVPs. 1,000+ venues in 3 cities.
-- [The Wartime Report](https://thewartimereport.com): A daily briefing on the 2026 Iran war, researched and written by a pipeline of Claude agents.
-- [agentpkg](https://github.com/agrimshar/agentpkg): Write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.
-- [Sentinel-2 Satellite Warehouse](https://github.com/agrimshar/s2-warehouse): Turns 200 satellite images of the Toronto area into a table of vegetation per H3 cell.
-- [Real-Time Card Fraud Detection](https://github.com/agrimshar/fraud_detection_pipeline_realtime): A streaming pipeline that catches card fraud within 8 seconds of a transaction (p95), at 4,000 events a second.
+- [Data Engineer, Flipp](https://agrimshar.com/#experience): Toronto, May 2025 to September 2026. Led the Databricks runtime migration and moved streams to nightly batch, which saved $16k a month in compute and cut runtimes by 33%. Built batch and Kafka streaming pipelines that process 2 PB+ a month, and designed a Delta Lake model with 100+ tables, used by 8+ teams and 20+ dashboards.
+- [Data Engineering Intern, Westlake Pipe and Fittings](https://agrimshar.com/#experience): Toronto, January to August 2024. Built an SOP training system for 300+ employees, which cut onboarding time by 85%.
+- [BASc, Computer Engineering, University of Toronto](https://agrimshar.com/#experience): 2022 to April 2027. He is the President of the ECE Club.
+
+## Still building
+
+- [HIYP](https://agrimshar.com/#hiyp): His capstone project, 2026 to 2027, pronounced "hip". A shirt with AI built into it that helps you survive when you have no signal. He had the idea after he nearly died hiking in Switzerland, pitched it, and found three teammates. The model runs on the device, so it needs no internet.
+- [Kryares](https://agrimshar.com/#mars): His newest project, started in December 2026. Robots that look after themselves on Mars, where the closest data center is 3 to 22 light-minutes away. Most of it is still on paper: Scout (a drone that explores by itself), Mesh (a network with no central server) and Vision (maps made from what the robots see). He is building Jamlog, a pipeline for drone flight logs.
+- [The Kryares game](https://agrimshar.com/mars/): Playable in the browser. You land on Mars with a drone, a few radios and a rover, ask Earth for help, then try to find ice and bring it home before the answer gets back.
+
+## More projects
+
+- [Is Toronto losing its green?](https://github.com/agrimshar/s2-warehouse): 200 satellite images of the Toronto area turned into a table of vegetation per H3 cell per date. He wanted to find where the area lost green between 2022 and 2026, but summer 2026 was actually greener overall.
+- Offline local agent: An AI agent that runs completely on his laptop, with llama.cpp and local models.
+- [agentpkg](https://github.com/agrimshar/agentpkg): Write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM. Open source.
+- Trust Mesh: Helps you meet people through people you already know. Still building. HackAI Toronto, December 2026.
+- Little Eyes: A map of surveillance cameras that anyone can add to. Still building.
 - [PolicyCraft](https://policycraft.cloud): Generates legal documents. It's live and takes payments.
-- [GIS Mapper](https://github.com/agrimshar/ArcGIS-Mapper): A C++ map app that finds routes with A* and solves the travelling salesman problem.
+- [Real-Time Card Fraud Detection](https://github.com/agrimshar/fraud_detection_pipeline_realtime): A streaming pipeline with Kafka, Spark and Delta tables. Alerts go out within 8 s of a transaction (p95), at 4,000 events a second.
+- [GIS Mapper](https://github.com/agrimshar/ArcGIS-Mapper): A C++ course project. A map app that finds routes with A* and solves the travelling salesman problem.
+- [terax-ai](https://github.com/crynta/terax-ai/pulls?q=is%3Apr+author%3Aagrimshar+is%3Amerged): An open-source AI terminal. He got a Rust pull request merged into it.
+
+## Everything else on the page
+
+- [Clubs, talks and awards](https://agrimshar.com/#record): Four straight years of club roles at U of T, a seminar talk on how he uses AI and built his Claude Code skills, and three awards.
+- [Skills](https://agrimshar.com/#skills): The tools he uses and the projects he used them in. AI agents, local models, Python, TypeScript, React Native, embedded hardware, and data tools such as Spark, Databricks, Kafka and Airflow.
+- [Older projects](https://agrimshar.com/#archive): 13 earlier builds, some for school and others just for fun. Mostly operating systems, networking and embedded work.
 
 ## Notes
 
-- [September 27, 2026](https://agrimshar.com/notes/2026-09-27/): It's been a while since I updated this.
-- [March 30, 2026](https://agrimshar.com/notes/2026-03-30/): I just released my first public project.
-- [January 4, 2026](https://agrimshar.com/notes/2026-01-04/): This is my first note.
+- [September 27, 2026](https://agrimshar.com/notes/2026-09-27/): We're building a shirt that has AI embedded inside of it.
+- [March 30, 2026](https://agrimshar.com/notes/2026-03-30/): I feel rewarded when an idea I have comes to life.
+- [January 4, 2026](https://agrimshar.com/notes/2026-01-04/): I could use it offline, have it more private and secure, and tune it just for me.
 
 ## Contact
 
 - Email: agrimshars@gmail.com
 - [LinkedIn](https://www.linkedin.com/in/agrimshar)
 - [GitHub](https://github.com/agrimshar)
+- Discord: heyreaper
