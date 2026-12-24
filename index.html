@@ -429,7 +429,8 @@ html:not(.js) .run .again,.rm .run .again{display:none}
 .trip svg{position:absolute;overflow:visible;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .trip .lanes{left:0;top:0;width:100%;height:100%;stroke:var(--border);stroke-dasharray:0 7.5}
 .trip .lanes path{vector-effect:non-scaling-stroke}
-.trip .ln{position:absolute;left:50%;top:0;height:calc(20% - 21px);width:2.6px;margin-left:-1.3px;background:var(--oxide-bright);box-shadow:0 0 0 1px var(--void);transform-origin:50% 0}
+.trip .lanes path:nth-last-child(-n+2){stroke-dashoffset:6.6}   /* so the rings never cut a dot in half */
+.trip .ln{position:absolute;left:50%;top:0;height:calc(20% - 26px);width:2.6px;margin-left:-1.3px;background:var(--oxide-bright);box-shadow:0 0 0 1px var(--void);transform-origin:50% 0}
 .trip .at{left:var(--x,50%);top:var(--y);width:var(--d,28px);height:var(--d,28px);margin:calc(var(--d,28px)/-2);border-radius:50%;background:var(--void);stroke:var(--dust);transition:transform .5s cubic-bezier(.2,1.7,.4,1),opacity .3s}
 .trip .at circle{stroke-dasharray:0 5.6549}
 .trip .at.ok{background:var(--earth);stroke:var(--void);stroke-width:2}
