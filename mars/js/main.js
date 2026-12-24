@@ -2,6 +2,7 @@ import { lightDelay, position, spell } from './delay.js';
 import { GLYPH } from './glyphs.js';
 import { sound } from './sound.js';
 import './kit.js';
+import './steps.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, B = document.body;
 
