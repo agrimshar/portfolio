@@ -121,8 +121,14 @@ export class Game {
     else { this.room(); w.drop(edge); }
     if (this.noteT > 0) this.noteT = .01;
   }
-  /** Scout carries 8. After that it picks one back up: a spare one first, and never the one at the ice. */
-  room() { const w = this.w, used = new Set(Object.values(w.hop)), pick = f => w.relays.find(f); if (w.relays.length >= 8) w.clear(pick(r => r.down && !r.up) || pick(r => !nearIce(r) && !used.has(r)) || pick(r => !nearIce(r)) || w.relays[0]); }
+  /** Scout carries 8. After that it picks one back up: one the line can do without, a broken or spare one first, and the one at the ice last. */
+  room() {
+    const w = this.w, R = [...w.relays.slice(1), w.relays[0]], used = new Set(Object.values(w.hop)), dead = r => r.down && !r.up; if (R.length < 8) return;
+    // does the line still get from the ice to p without n? A relay you're about to replace counts too.
+    const holds = (p, n) => { const L = R.filter(r => r !== n && (this.cut || !dead(r))), q = L.filter(nearIce); for (const a of q) { if (hears(a.at, p)) return true; for (const b of L) if (!q.includes(b) && hears(a.at, b.at)) q.push(b); } return false; };
+    const p = [w.nodes[0].at, this.good && at(this.good.x, this.good.z, 2.68)].find(p => p && holds(p)), ok = p ? r => holds(p, r) : r => dead(r) || !nearIce(r);
+    w.clear(R.find(r => ok(r) && dead(r)) || R.find(r => ok(r) && !used.has(r)) || R.find(ok) || R.find(r => !nearIce(r)) || R[0]);
+  }
 
   // get the world into the state a chapter expects, for people who skip ahead
   ready(n) {
