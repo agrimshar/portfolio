@@ -434,7 +434,8 @@ html:not(.js) .run .again,.rm .run .again{display:none}
 .trip svg{position:absolute;overflow:visible;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .trip .lanes{left:0;top:0;width:100%;height:100%;stroke:var(--border);stroke-dasharray:0 7.5}
 .trip .lanes path{vector-effect:non-scaling-stroke}
-.trip .ln{position:absolute;left:50%;top:0;height:calc(20% - 21px);width:2.6px;margin-left:-1.3px;background:var(--oxide-bright);box-shadow:0 0 0 1px var(--void);transform-origin:50% 0}
+.trip .lanes path:nth-last-child(-n+2){stroke-dashoffset:1.06}   /* so the rings never cut a dot in half */
+.trip .ln{position:absolute;left:50%;top:0;height:calc(20% - 26px);width:2.6px;margin-left:-1.3px;background:var(--oxide-bright);box-shadow:0 0 0 1px var(--void);transform-origin:50% 0}
 .trip .at{left:var(--x,50%);top:var(--y);width:var(--d,28px);height:var(--d,28px);margin:calc(var(--d,28px)/-2);border-radius:50%;background:var(--void);stroke:var(--dust);transition:transform .5s cubic-bezier(.2,1.7,.4,1),opacity .3s}
 .trip .at circle{stroke-dasharray:0 5.6549}
 .trip .at.ok{background:var(--earth);stroke:var(--void);stroke-width:2}
@@ -475,7 +476,7 @@ html:not(.js) .run .again,.rm .run .again{display:none}
     <div class="go"><a class="btn btn-primary" href="/mars/">Play the game</a><a class="btn btn-quiet" href="/mars/#plan">Read the plan</a></div>
     <div class="trip" id="trip">
       <div class="pic" aria-hidden="true">
-        <svg class="lanes" viewBox="0 0 100 500" preserveAspectRatio="none"><path d="M50 0V100"/><path d="M50 495V100"/><path d="M50 495C36 472 13 462 13 405V200C13 145 50 155 50 100"/><path d="M50 495C64 472 87 462 87 405V200C87 145 50 155 50 100"/></svg>
+        <svg class="lanes" viewBox="0 0 100 500" preserveAspectRatio="none"><path d="M50 0V100"/><path d="M50 495V100"/><path d="M48.6 492.7C36 472 13 462 13 405V200C13 145 50 155 50 100"/><path d="M51.4 492.7C64 472 87 462 87 405V200C87 145 50 155 50 100"/></svg>
         <svg class="at pad" style="--y:20%" viewBox="-26 -26 52 52"><circle r="21"/></svg>
         <i class="ln"></i>
         <svg class="at ok" style="--y:0%" viewBox="-14 -14 28 28"><path d="M-5.2.4l3.5 3.5L5-3.6"/></svg>
@@ -671,9 +672,7 @@ html:not(.js) #shirt{display:none}
 .ofl-bar{position:fixed;z-index:49;top:var(--nav);left:0;right:0;background:var(--void);border-bottom:1px solid var(--rule);transform:translateY(-101%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 .ofl-bar.in{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .ofl-bar>div{max-width:var(--frame);min-height:48px;margin:0 auto;padding:0 var(--gutter);border-inline:1px solid var(--rule);display:flex;align-items:center;gap:var(--space-5);font-size:15px;line-height:1.4}
-.ofl-bar p{position:relative;padding-left:18px;text-wrap:pretty}
-.ofl-bar p::before{content:"";position:absolute;left:0;top:calc(.7em - 4px);width:8px;height:8px;border-radius:50%;background:var(--oxide-bright)}
-.ofl-bar.on p::before{background:var(--earth)}
+.ofl-bar p{text-wrap:pretty}
 .ofl-bar button{margin-left:auto;flex:none;height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;cursor:pointer}
 .ofl-bar button:hover{text-decoration-color:var(--oxide)}
 .ofl-bar button[hidden]{display:none}
@@ -696,7 +695,7 @@ html:not(.js) #shirt{display:none}
   .ofl-kept{min-height:3em}   /* the list of what's saved grows to two lines */
   .ofl canvas{width:100%;height:212px}
   .ofl-bar>div{padding-block:10px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
-  .ofl-bar button{margin:0 0 0 18px}
+  .ofl-bar button{margin:0}
 }
 </style>
 <div id="offline">
@@ -2427,7 +2426,7 @@ function offline(){
   const paint=()=>{R.classList.toggle('off',off||demo);wifi.on=!(off||demo);show.hidden=off;
     if(off)say.innerHTML="You're offline right now, <span>and it still works.</span>";else say.innerHTML=online};
   const note=(text,secs,label,act)=>{clearTimeout(tm);barSay.textContent=text;barDo.hidden=!label;barDo.textContent=label||'';barDo.onclick=act||null;
-    bar.classList.toggle('on',!off&&!demo);bar.classList.add('in');if(secs)tm=setTimeout(hush,secs*1000)};
+    bar.classList.add('in');if(secs)tm=setTimeout(hush,secs*1000)};
   const hush=()=>{clearTimeout(tm);bar.classList.remove('in','play')};
 
   /* The band takes its place while it's out of sight and the page is still, so nothing jumps under the reader and a link still lands where it should. */
