@@ -155,6 +155,7 @@ header .name:hover svg{transform:translateX(-4px)}
 /* every view is a whole number of pixels wide, so the drawing stays sharp */
 .stage{position:relative}
 .trio .stage{aspect-ratio:1.28;max-height:clamp(280px,92vh,420px);width:calc(100% + var(--g)*2);width:round(down,calc(100% + var(--g)*2),1px);margin-inline:calc(var(--g)*-1)}
+.sky .still,.blue .still{object-fit:cover} /* so the shadow runs to the edge of its band, as it does in the live view */
 .stage canvas{width:100%;height:100%;cursor:grab}
 .stage canvas:active{cursor:grabbing}
 .night .stage{--m:linear-gradient(#000 86%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 90%,transparent);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect} /* the dots and the drone fade out instead of being cut */
