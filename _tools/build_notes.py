@@ -287,7 +287,10 @@ def describe(n):
     """For search results and link previews: the note itself, from the picked sentence on."""
     text = " ".join(n["paras"])
     text = text[text.index(n["tease"]):]
-    return text if len(text) <= 155 else text[:155].rsplit(" ", 1)[0].rstrip(",.;") + "..."
+    if len(text) <= 155:
+        return text
+    whole = [m.end() for m in re.finditer(r"[.!?](?= )", text[:156]) if m.end() >= 70]  # stop at the end of a sentence if one ends in time
+    return text[:whole[-1]] if whole else text[:155].rsplit(" ", 1)[0].rstrip(",.;") + "..."
 
 def home_menu(home):
     """The links in the home page's menu, pointed back at the home page."""
