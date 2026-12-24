@@ -206,7 +206,7 @@ export class World {
     this.was = null; this.run.set(0, 0, 0); Object.assign(this.plan, { a: 0, p: 0, wait: 0, held: 0 }); if (snap || this.still) this.cut(); // less motion: cut to the next view, don't fly there
   }
   /** be there now */
-  cut() { const v = this.view, w = this.want, u = this.vel, f = this.off; if (this.follow) w.at.copy(this.follow()); if (w.yawOf) w.yaw = w.yawOf(); this.clear(0); if (!w.yawOf) { w.yaw += this.plan.a; this.plan.a = 0; } v.at.copy(w.at); for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) v[k] = w[k]; v.slim = this.slim(); v.free = this.follow ? 1 : 0; u.at.set(0, 0, 0); for (const k of ['yaw', 'pitch', 'zoom', 'sx', 'sy', 'fov', 'slim']) u[k] = 0; for (const k in f) { f[k] = this.offTo[k]; this.offV[k] = 0; } }
+  cut() { const v = this.view, w = this.want, u = this.vel, f = this.off; if (this.follow) w.at.copy(this.follow()); if (w.yawOf) w.yaw = w.yawOf(); this.dodge(0); if (!w.yawOf) { w.yaw += this.plan.a; this.plan.a = 0; } v.at.copy(w.at); for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) v[k] = w[k]; v.slim = this.slim(); v.free = this.follow ? 1 : 0; u.at.set(0, 0, 0); for (const k of ['yaw', 'pitch', 'zoom', 'sx', 'sy', 'fov', 'slim']) u[k] = 0; for (const k in f) { f[k] = this.offTo[k]; this.offV[k] = 0; } }
   /** The player turns the camera. It starts from exactly what's on the screen, and from then on the angle is theirs. */
   turn(dx, dy) { const v = this.view, w = this.want, f = this.off, u = this.vel; if (!w.hand) { w.hand = true; w.yawOf = null; w.yaw = v.yaw += f.yaw; w.pitch = v.pitch = this.tilt(); f.yaw = f.pitch = u.yaw = u.pitch = this.offV.yaw = this.offV.pitch = this.plan.a = 0; } w.yaw -= dx * .0052; w.pitch = clamp(w.pitch + dy * .004, Math.min(.1, w.pitch), Math.max(1, w.pitch)); this.plan.p = this.plan.wait = 0; }
   zoom(k) { const w = this.want; if (!w.zoomed) { w.zoomed = true; w.dist = this.view.dist; } w.dist = clamp(w.dist * k, 16, 110); }
@@ -214,7 +214,7 @@ export class World {
   slim() { return clamp((1.15 - this.cam.aspect) / .7); }
   tilt() { const p = this.view.pitch; return Math.min(p + this.off.pitch, Math.max(p, STEEP)); }
   /** Rock between the camera and what it follows? Find the smallest change that sees past it, now and for the next second of the trip. */
-  clear(dt) {
+  dodge(dt) {
     const w = this.want, g = this.plan, to = this.offTo; if (w.fixed || !this.follow && !w.hand) { to.yaw = to.pitch = to.zoom = g.a = 0; g.z = 1; return; }
     g.held += dt; if ((g.wait -= dt) <= 0) {
       g.wait = .1; const at = w.at, up = clamp(at.y - rock(at.x, at.z), 1.2, 5), far = w.dist * (1 + this.slim() * .72) * Math.cos(w.pitch), cap = Math.max(STEEP, w.pitch), spots = [0, .5, 1].map(t => { const x = at.x + this.run.x * t, z = at.z + this.run.z * t; return v3(x, t ? rock(x, z) + up : at.y, z); }); let best = null, now = null;
@@ -240,7 +240,7 @@ export class World {
     spring(v.at, u.at, 'x', w.at.x + this.run.x * lead, k, dt); spring(v.at, u.at, 'z', w.at.z + this.run.z * lead, k, dt); spring(v.at, u.at, 'y', w.at.y, lerp(P, 2.4, on), dt);
     spring(v, u, 'yaw', w.hand ? w.yaw : v.yaw + wrap(w.yaw - v.yaw), w.hand ? 18 : lerp(P, 2.2, on), dt); spring(v, u, 'pitch', w.pitch, w.hand ? 18 : P, dt); v.zoom = Math.log(v.dist); spring(v, u, 'zoom', Math.log(w.dist), w.zoomed ? 9 : P, dt); v.dist = Math.exp(v.zoom);
     for (const n of ['sx', 'sy', 'fov']) spring(v, u, n, w[n], P, dt); v.slim ??= this.slim(); spring(v, u, 'slim', this.slim(), 6, dt); v.free = damp(v.free || 0, this.follow || w.hand ? 1 : 0, 2, dt);
-    this.clear(dt); for (const n in f) spring(f, this.offV, n, this.offTo[n], n === 'yaw' ? 2.2 : 3, dt);
+    this.dodge(dt); for (const n in f) spring(f, this.offV, n, this.offTo[n], n === 'yaw' ? 2.2 : 3, dt);
     const yaw = this.facing = v.yaw + f.yaw, pitch = this.tilt(), dist = v.dist * Math.exp(f.zoom) * (1 + v.slim * .72), h = Math.cos(pitch) * dist; c.position.set(v.at.x + Math.sin(yaw) * h, v.at.y + Math.sin(pitch) * dist, v.at.z + Math.cos(yaw) * h);
     // never under the ground. The still views were set up by hand, and may stand in the crater's rim, which can't be seen from behind.
     const { x, z } = c.position, r = rock(x, z) + 2.2, g = lerp(Math.hypot(x, z) < 62 ? r : 3, r, v.free), d = c.position.y - g; if (d < 1.5) c.position.y = g + (d > -1.5 ? (d + 1.5) ** 2 / 6 : 0); c.lookAt(v.at);
