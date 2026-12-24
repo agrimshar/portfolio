@@ -174,7 +174,8 @@ export class World {
   }
 
   // ------------------------------------------------------------ the map view
-  map(on) { if (!!this.mapOn === on) return; this.mapOn = on; const p = this.scout.p; if (on) { U.uMapAt.value.copy(p); U.uMapR.value = 0; U.uMap.value = 1; } this.say('map', on); }
+  /** `now` takes it away at once, for the start screen, whose dark words can't be read on it */
+  map(on, now) { if (now) U.uMap.value = U.uMapR.value = this.mapK = 0; if (!!this.mapOn === on) return; this.mapOn = on; const p = this.scout.p; if (on) { U.uMapAt.value.copy(p); U.uMapR.value = 0; U.uMap.value = 1; } this.say('map', on); }
   stepMap(dt) { const r = U.uMapR.value; if (this.mapOn) U.uMapR.value = this.still ? 2400 : Math.min(2400, r + dt * (26 + r * 1.5)); else if (U.uMap.value) { if (r > 190) U.uMapR.value = 130; U.uMapAt.value.copy(this.scout.p); U.uMapR.value = this.still ? 0 : Math.max(0, U.uMapR.value - dt * (30 + U.uMapR.value * 1.9)); if (U.uMapR.value <= 0) U.uMap.value = 0; } this.mapK = damp(this.mapK || 0, this.mapOn ? 1 : 0, 5, dt); }
 
   // ------------------------------------------------------------ one tick
@@ -203,7 +204,7 @@ export class World {
   look(o, snap) {
     const w = this.want; w.yawOf = o.yawOf || null; w.hand = w.zoomed = false; if ('at' in o) { this.follow = typeof o.at === 'function' ? o.at : null; if (!this.follow) w.at.copy(o.at); } for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) if (k in o) w[k] = o[k]; w.far = this.follow ? 110 : w.dist * 1.25; if (w.yawOf) w.yaw = w.yawOf(); // a view that stands still keeps what it shows in the picture
     const v = this.view, to = this.follow ? this.follow() : w.at, far = Math.hypot(to.x - v.at.x, to.z - v.at.z) + Math.abs(w.dist - v.dist); this.pace = Math.min(1.5 * (o.ease ?? 2.4), 5 / Math.abs(wrap(w.yaw - v.yaw)), 230 / far); this.since = 0; // a long way round takes longer
-    this.was = null; this.run.set(0, 0, 0); Object.assign(this.plan, { a: 0, p: 0, wait: 0, held: 0 }); if (snap || this.still) this.cut(); // less motion: cut to the next view, don't fly there
+    this.was = null; this.run.set(0, 0, 0); Object.assign(this.plan, { a: 0, p: 0, wait: 0, held: 0 }); if (snap || this.still) { this.last = null; this.cut(); } // less motion: cut to the next view, don't fly there
   }
   /** be there now */
   cut() { const v = this.view, w = this.want, u = this.vel, f = this.off; if (this.follow) w.at.copy(this.follow()); if (w.yawOf) w.yaw = w.yawOf(); this.dodge(0); if (!w.yawOf) { w.yaw += this.plan.a; this.plan.a = 0; } v.at.copy(w.at); for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) v[k] = w[k]; v.slim = this.slim(); v.free = this.follow ? 1 : 0; u.at.set(0, 0, 0); for (const k of ['yaw', 'pitch', 'zoom', 'sx', 'sy', 'fov', 'slim']) u[k] = 0; for (const k in f) { f[k] = this.offTo[k]; this.offV[k] = 0; } }
@@ -242,8 +243,11 @@ export class World {
     for (const n of ['sx', 'sy', 'fov']) spring(v, u, n, w[n], P, dt); v.slim ??= this.slim(); spring(v, u, 'slim', this.slim(), 6, dt); v.free = damp(v.free || 0, this.follow || w.hand ? 1 : 0, 2, dt);
     this.dodge(dt); for (const n in f) spring(f, this.offV, n, this.offTo[n], n === 'yaw' ? 2.2 : 3, dt);
     const yaw = this.facing = v.yaw + f.yaw, pitch = this.tilt(), dist = v.dist * Math.exp(f.zoom) * (1 + v.slim * .72), h = Math.cos(pitch) * dist; c.position.set(v.at.x + Math.sin(yaw) * h, v.at.y + Math.sin(pitch) * dist, v.at.z + Math.cos(yaw) * h);
-    // never under the ground. The still views were set up by hand, and may stand in the crater's rim, which can't be seen from behind.
-    const { x, z } = c.position, r = rock(x, z) + 2.2, g = lerp(Math.hypot(x, z) < 62 ? r : 3, r, v.free), d = c.position.y - g; if (d < 1.5) c.position.y = g + (d > -1.5 ? (d + 1.5) ** 2 / 6 : 0); c.lookAt(v.at);
+    // never under the ground. It looks half a second ahead and starts to rise early, or a ledge would throw it up in one frame.
+    // The still views were set up by hand, and may stand in the crater's rim, which can't be seen from behind.
+    const { x, y, z } = c.position, l = this.last, vx = l && dt ? (x - l.x) / dt : 0, vz = l && dt ? (z - l.z) / dt : 0, floor = (X, Z) => { const r = rock(X, Z) + 2.2; return lerp(Math.hypot(X, Z) < 62 ? r : 3, r, v.free); }; this.last = { x, z };
+    let up = 0; for (const t of [0, .15, .3, .45]) { const d = y - floor(x + vx * t, z + vz * t); if (d < 1.5) up = Math.max(up, (d > -1.5 ? (d + 1.5) ** 2 / 6 : 0) - d); }
+    if (l) spring(v, u, 'lift', up, 12, dt); else { v.lift = up; u.lift = 0; } c.position.y = Math.max(y + v.lift, floor(x, z) - 1.4); c.lookAt(v.at);
     if (c.fov !== v.fov) c.fov = v.fov; if (v.sx || v.sy) c.setViewOffset(this.w, this.h, -v.sx * this.w, -v.sy * this.h, this.w, this.h); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld(); this.sky.position.copy(c.position); this.motes.u.uAt.value.copy(v.at); this.light.follow(v.at, clamp(v.dist * 1.05, 30, 78));
     const px = this.h * this.dpr / (2 * Math.tan(c.fov * Math.PI / 360)); this.dots.material.uniforms.uPx.value = this.puffs.px.value = this.motes.u.uPx.value = this.devil.u.uPx.value = px;
   }
