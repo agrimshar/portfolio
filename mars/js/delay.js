@@ -1,5 +1,5 @@
 // How long light takes to get from Earth to Mars right now. The home page imports this file too,
-// so it only holds three pure functions: nothing here runs, stores or draws anything on import.
+// so it only holds a few pure functions: nothing here runs, stores or draws anything on import.
 // JPL approximate orbital elements, good from 1800 to 2050. Off by well under a second.
 const EL = {
   earth: [1.00000261, .00000562, .01671123, -.00004392, -.00001531, -.01294668, 100.46457166, 35999.37244981, 102.93768193, .32327364, 0, 0],
@@ -7,7 +7,8 @@ const EL = {
 };
 const DEG = Math.PI / 180;
 
-function position(planet, T) {
+/** Where a planet is around the Sun, in astronomical units. T is centuries since 2000. */
+export function position(planet, T) {
   const q = EL[planet], at = i => q[i] + q[i + 1] * T;
   const a = at(0), e = at(2), I = at(4) * DEG, L = at(6), w = at(8), O = at(10) * DEG;
   const M = ((L - w) % 360) * DEG;
