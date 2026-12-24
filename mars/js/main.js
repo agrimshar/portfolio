@@ -2,9 +2,9 @@ import { lightDelay, position, spell } from './delay.js';
 import { GLYPH } from './glyphs.js';
 import { sound } from './sound.js';
 import './kit.js';
-import './steps.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, B = document.body;
+import('./steps.js').catch(() => {}); // the timeline is finished without it, so a copy saved before this file existed still opens the game
 
 // ---- marks and small controls
 $$('.switches button').forEach(b => b.firstElementChild.innerHTML = GLYPH[b.dataset.k]);
