@@ -174,7 +174,8 @@ export class World {
   }
 
   // ------------------------------------------------------------ the map view
-  map(on) { if (!!this.mapOn === on) return; this.mapOn = on; const p = this.scout.p; if (on) { U.uMapAt.value.copy(p); U.uMapR.value = 0; U.uMap.value = 1; } this.say('map', on); }
+  /** `now` takes it away at once, for the start screen, whose dark words can't be read on it */
+  map(on, now) { if (now) U.uMap.value = U.uMapR.value = this.mapK = 0; if (!!this.mapOn === on) return; this.mapOn = on; const p = this.scout.p; if (on) { U.uMapAt.value.copy(p); U.uMapR.value = 0; U.uMap.value = 1; } this.say('map', on); }
   stepMap(dt) { const r = U.uMapR.value; if (this.mapOn) U.uMapR.value = this.still ? 2400 : Math.min(2400, r + dt * (26 + r * 1.5)); else if (U.uMap.value) { if (r > 190) U.uMapR.value = 130; U.uMapAt.value.copy(this.scout.p); U.uMapR.value = this.still ? 0 : Math.max(0, U.uMapR.value - dt * (30 + U.uMapR.value * 1.9)); if (U.uMapR.value <= 0) U.uMap.value = 0; } this.mapK = damp(this.mapK || 0, this.mapOn ? 1 : 0, 5, dt); }
 
   // ------------------------------------------------------------ one tick

@@ -217,6 +217,6 @@ export class Game {
   play() { this.playing = true; this.delay ||= lightDelay(); sound.start(); if (!this.step) this.go('ask'); else this.go(this.step === 'home' ? 'free' : this.step); this.here(); }
   /** stop the rover where it is. The step it was in sends it off again. */
   halt() { const r = this.w.rover; r.path = r.done = null; }
-  exit(hash = '') { this.playing = false; this.halt(); this.w.map(false); sound.hush(); this.hover = null; this.w.cursor.visible = false; this.onexit?.(hash); }
+  exit(hash = '') { this.playing = false; this.halt(); this.w.map(false, true); sound.hush(); this.hover = null; this.w.cursor.visible = false; this.onexit?.(hash); }
 }
 export const CHAIN = [[22, -8], [2, -6], [-12, 6]]; // checked: each hop is under 21 m with a clear line of sight
