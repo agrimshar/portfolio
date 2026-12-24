@@ -1,26 +1,23 @@
 # Agrim Sharma
 
-> The portfolio of Agrim Sharma, a computer engineering student at the University of Toronto. He has a ton of ideas and likes it when they come to life. So far that's an app on the App Store, a coding agent his whole team at Flipp ended up using, and a game on Mars. He graduates in April 2027 and is looking for a job after that.
+> The portfolio of Agrim Sharma, a computer engineering student at the University of Toronto. He has a ton of ideas and likes it when they come to life. So far that's an app on the App Store, a coding agent his whole team at Flipp used, and a game on Mars. He graduates in April 2027 and is looking for a job after that.
 
-The site is one page at https://agrimshar.com/, plus the game at https://agrimshar.com/mars/ and his notes at https://agrimshar.com/notes/. He makes most of his projects with AI agents: he comes up with the idea and the workflow, they write the code, and he reviews all of it. On the site, a solid picture means the thing is real, and a picture made of dots means he is still building it.
+The site is one page at https://agrimshar.com/, plus the game at https://agrimshar.com/mars/ and his notes at https://agrimshar.com/notes/. He makes most of his projects with AI agents: he comes up with the idea and the workflow, they write the code, and he reviews. On the site, a solid picture means the thing is real, and a picture made of dots means he is still building it.
 
 ## Projects
 
-- [Go Out](https://agrimshar.com/#go-out): On the App Store. An iOS app for finding places to go out. You can see how busy places are on a live heatmap, see what your friends are up to, and RSVP. It was his idea and he built the whole thing. 1,000+ venues in 3 cities, and he got the ranking query down from 1.8 s to 250 ms (p95). Links: [App Store](https://apps.apple.com/ca/app/go-out-app/id6778612359), [website](https://www.gooutapp.site/).
-- [A coding agent for his team at Flipp](https://agrimshar.com/#ai): Used at Flipp. Eight Claude Code skills that take a Jira ticket and turn it into a pull request that's ready for review. It uses MCP to look up context, subagents to split up the work, and hooks to check itself. All 12 engineers on his team started using it, and their sprint velocity went up 20% in the first month.
+- [Enyo](https://agrimshar.com/#mars): His newest project, started in December 2026. Robots that look after themselves on Mars, which is 3 to 22 light-minutes from the closest data center. The plan has three parts: Scout (a drone that explores by itself), Mesh (a network with no central server) and Vision (maps made from what the robots see). He is building the first piece now, Jamlog, a pipeline for drone flight logs.
+- [The Enyo game](https://agrimshar.com/mars/): Playable in the browser. You land on Mars with a drone, a few radios and a rover, then find ice and bring it home before Earth even answers.
+- [HIYP](https://agrimshar.com/#hiyp): His capstone project, pronounced "hip", and he's building it now. A shirt with AI built in that helps you survive with no signal. He had the idea after he nearly died hiking in Switzerland, pitched it, and found three teammates. The model runs on the device, so it needs no internet.
 - [The Wartime Report](https://agrimshar.com/#wartime): Live at https://thewartimereport.com. A daily report on the 2026 Iran war, researched and drafted by AI agents. A report can't go out unless it links its sources, the links work, and it isn't a repeat of the day before. It peaked at 3,500 visitors, and he got the context usage and API costs down by 50%.
+- [A coding agent for his team at Flipp](https://agrimshar.com/#ai): Used at Flipp. Eight Claude Code skills that take a Jira ticket and turn it into a pull request that's ready for review. It uses MCP to look up context, subagents to split up the work, and hooks to check itself. All 12 engineers on his team started using it, and their sprint velocity went up 20% in the first month.
+- [Go Out](https://agrimshar.com/#go-out): On the App Store. An iOS app for finding places to go out. You can see how busy places are on a live heatmap, see what your friends are up to, and RSVP. It was his idea and he built the whole thing. 1,000+ venues in 3 cities, and he got the ranking query down from 1.8 s to 250 ms (p95). Links: [App Store](https://apps.apple.com/ca/app/go-out-app/id6778612359), [website](https://www.gooutapp.site/).
 
 ## Experience
 
 - [Data Engineer, Flipp](https://agrimshar.com/#experience): Toronto, May 2025 to September 2026. Led the Databricks runtime migration and moved streams to nightly batch, which saved $16k a month in compute and cut runtimes by 33%. Built batch and Kafka streaming pipelines that process 2 PB+ a month, and designed a Delta Lake model with 100+ tables, used by 8+ teams and 20+ dashboards.
 - [Data Engineering Intern, Westlake Pipe and Fittings](https://agrimshar.com/#experience): Toronto, January to August 2024. Built an SOP training system for 300+ employees, which cut onboarding time by 85%.
 - [BASc, Computer Engineering, University of Toronto](https://agrimshar.com/#experience): 2022 to April 2027. He is the President of the ECE Club.
-
-## Still building
-
-- [HIYP](https://agrimshar.com/#hiyp): His capstone project, 2026 to 2027, pronounced "hip". A shirt with AI built into it that helps you survive when you have no signal. He had the idea after he nearly died hiking in Switzerland, pitched it, and found three teammates. The model runs on the device, so it needs no internet.
-- [Enyo](https://agrimshar.com/#mars): His newest project, started in December 2026. Robots that look after themselves on Mars, where the closest data center is 3 to 22 light-minutes away. Most of it is still on paper: Scout (a drone that explores by itself), Mesh (a network with no central server) and Vision (maps made from what the robots see). He is building Jamlog, a pipeline for drone flight logs.
-- [The Enyo game](https://agrimshar.com/mars/): Playable in the browser. You land on Mars with a drone, a few radios and a rover, ask Earth for help, then try to find ice and bring it home before the answer gets back.
 
 ## More projects
 
