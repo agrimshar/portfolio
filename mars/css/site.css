@@ -39,10 +39,6 @@ canvas{display:block;touch-action:pan-y}
 .btn:disabled{background:rgba(42,18,10,.14);color:rgba(42,18,10,.72);box-shadow:none;cursor:default}
 .plain{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;font-weight:500}
 .plain:hover{text-decoration-thickness:2px}
-/* status: a dot and a word. filled = building or done, a ring = on paper */
-.st{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
-.st::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor}
-.st.paper::before{background:none;border:1.5px solid currentColor}
 /* a still of each 3D view, shown only when the live one can't be drawn */
 .still{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 canvas[hidden]+.still{display:block}
@@ -205,15 +201,43 @@ header .name:hover svg{transform:translateX(-4px)}
 .isnt li{border-top:0;background:radial-gradient(circle,#b5a596 1px,transparent 1.400px) 0 0/7px 3px repeat-x}
 
 /* ---- progress, footer */
-.progress{background:var(--oxide);color:var(--void);padding:clamp(72px,11vh,132px) var(--pad)}
+.progress{background:var(--oxide);color:var(--void);padding:clamp(72px,11vh,132px) var(--pad);overflow-x:clip}
 .progress .lede{margin-top:24px}
-.progress ul{margin-top:clamp(36px,6vh,64px)}
-.progress ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;column-gap:32px}
-.progress li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;row-gap:8px;padding:20px 0;border-top:1.500px solid rgba(12,11,10,.34);align-items:baseline}
-.progress b{font-weight:400;font-size:clamp(26px,2.700vw,38px);letter-spacing:-.035em;line-height:1.05}
-.progress li span{max-width:34em}
-.progress em{font-style:normal}
-.progress li span,.together .lede,.progress .lede{text-wrap:balance}
+.together .lede,.progress .lede{text-wrap:balance}
+.way{position:relative;margin-top:clamp(-150px,48px - 11.3vw,-20px)}
+.land,.strip{display:block;width:100%;overflow:visible}
+.strip{display:none}
+.solid{fill:var(--void)}
+.was,.dots,.melt,.art{fill:none;stroke:var(--void);stroke-width:3.4;stroke-dasharray:0 10;stroke-linecap:round}
+.road{stroke-width:6;stroke-dasharray:0 13;transform:translateY(3px)}
+.art{stroke-dasharray:0 4.6}.art .l{stroke-width:4.1}.art .m{stroke-width:2.7}.art .s{stroke-width:1.6}.art .call{stroke-width:4;stroke-dasharray:0 10}
+.rover{stroke:none;stroke-dasharray:none;stroke-linecap:butt}
+.arm{fill:none;stroke:#a79c92;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.pole{fill:none;stroke:var(--void);stroke-width:4;stroke-linecap:round}
+.flag{position:absolute;left:0;top:calc((100vw - var(--pad)*2)*.118);padding:7px 14px 8px 13px;border-radius:0 9px 9px 0;background:var(--bone);font-size:15px;line-height:1.25;font-weight:500;letter-spacing:-.01em;transform-origin:0 50%}
+.way ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.way h3{font-weight:400;font-size:clamp(25px,2.6vw,38px);letter-spacing:-.035em;line-height:1.1}
+.way li p{margin-top:8px;padding-right:clamp(14px,2vw,32px);line-height:1.45;text-wrap:balance}
+.way li b{font-weight:600}
+.way li a{text-decoration-color:rgba(12,11,10,.5)}.way li a:hover{text-decoration-color:currentColor}
+@media (max-width:1000px){.flag{font-size:14px;padding:6px 12px 7px 11px}}
+/* before the rover has been there, and what pops up on the way */
+.was{display:none}.play .was{display:inline}
+.pop{transition:transform .6s var(--spring)}.flag.pop{transition-delay:.25s}.art path{transition:stroke-width .5s var(--spring)}
+.wait,.wait path{transition:none!important}
+.dome.wait{transform:scale(0)}.pole.wait{transform:scaleY(0)}.flag.wait{transform:scaleX(0)}.art.wait path{stroke-width:0}
+/* the rover looks up at what's next, then waits there and has a look around */
+.head{transition:rotate .5s var(--spring)}.look .head{rotate:-16deg}
+.near.idle .head{animation:look 9s 2s infinite}.near .sig{animation:sig 2.6s infinite}
+@keyframes look{0%,30%,100%{rotate:0deg}34%,46%{rotate:-15deg}50%,62%{rotate:7deg}66%{rotate:0deg}}
+@keyframes sig{0%,70%,100%{opacity:1}80%{opacity:.25}}
+@media (max-width:760px){
+  .way{margin-top:36px}.land{display:none}.strip{display:block}.flag{top:0}
+  .way ol{margin-top:0;grid-template-columns:minmax(0,1fr);gap:44px}
+  .way h3{margin-top:18px;font-size:30px}.way li p{max-width:24em;padding-right:0}
+  .way li a{display:inline-block;padding:11px 0;margin:-11px 0}
+}
+@media (forced-colors:active){.way svg{--void:CanvasText}}
 footer{background:var(--void);color:var(--bone);padding:clamp(80px,13vh,150px) var(--pad) max(48px,env(safe-area-inset-bottom))}
 footer .row a.mono{color:var(--bone);min-height:44px;display:inline-flex;align-items:center;text-decoration-color:#6e655c}
 .other{margin-top:clamp(56px,9vh,104px)}
@@ -224,7 +248,6 @@ footer .row a.mono{color:var(--bone);min-height:44px;display:inline-flex;align-i
 .other b{margin-top:16px;font-size:clamp(21px,1.8vw,26px);font-weight:400;letter-spacing:-.03em;line-height:1.1}
 .other a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .other b+span{margin-top:8px;font-size:16px;line-height:1.4;color:var(--ash);text-wrap:balance}
-.other .st{color:var(--oxide-bright)}.other .done{color:var(--earth)}
 footer>p{margin:24px 0 30px;font-size:clamp(18px,1.700vw,22px);max-width:27em;color:var(--ash)}
 footer .links{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:clamp(36px,6vh,64px)}
 footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weight:400}
@@ -299,7 +322,6 @@ footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weig
   #tally{display:none}
   .dock{padding:14px 16px 14px 54px;border-radius:16px}.dock>i{left:14px;top:13px;width:29px}
   .find{left:var(--edge);right:auto;width:auto;max-width:calc(100% - var(--edge)*2)}
-  .progress ul{grid-template-columns:minmax(0,1fr) auto}.progress li span{grid-column:1/-1;grid-row:2}
   .switches{gap:8px}.switches button{flex:1;height:58px;padding:0 10px;gap:6px;justify-content:center;font-size:17px}.switches i{width:26px}
   .trip .earth{width:44px;height:44px;margin-top:-22px}.trip .l{left:2px}
 }
