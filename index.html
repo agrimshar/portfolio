@@ -1491,7 +1491,7 @@ void main(){
   /* the dye shows the other planet. Once Mars has flooded in, that's Earth */
   float d=smoothstep(.12,.5,texture(T,c).x)*D,m=abs(fl-d),soft=abs(fl*.55-smoothstep(.04,.75,texture(T,f/res).x)*D);
   vec4 e=texelFetch(E,ivec2(cell),0),ms=texelFetch(M,ivec2(cell),0);
-  float k=(1.-gone.x*room(0,p))*(1.-gone.y*room(1,p)),re=mix(e.a,e.a*.35,m)*k,rm=ms.a*mix(.35,1.,m)*k;
+  float k=(1.-gone.x*room(0,p))*(1.-gone.y*room(1,p)),re=mix(e.a,e.a*.35,m)*k,rm=ms.a*mix(.35,1.,m)*(ms.a>.41?1.:k);   // the sun is the brightest and stays whole
   vec3 col=mix(vec3(.047,.043,.039),vec3(.105,.045,.03),soft);
   col+=e.rgb*(1.-smoothstep(re-.1,re,l))*.85*(1.-m)*step(.01,re)+ms.rgb*(1.-smoothstep(rm-.1,rm,l))*m*step(.01,rm);
   o=vec4(col,1.);
