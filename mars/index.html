@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Enyo, a Mars game by Agrim Sharma</title>
-<meta name="claude:search" content="Enyo, a project by Agrim Sharma, a computer engineering student in Toronto, started December 2026. It's his plan for robots that look after themselves on Mars, and a 3D game you play in the browser. You fly a drone called Scout to find ice, drop relays to build a network called Mesh, flip the world into Vision's map of dots, and send a rover home before Earth's answer arrives. Scout, Mesh and Vision are still on paper, and the page says which parts of the game are real and which are faked.">
+<meta name="claude:search" content="Enyo, a project by Agrim Sharma, a computer engineering student in Toronto, started December 2026. It's a plan for robots that look after themselves on Mars, and a 3D game you can play in the browser. You fly a drone called Scout to find ice, drop relays to build a network called Mesh, flip the world into Vision's map of dots, and send a rover home before Earth's answer arrives. It's being built one piece at a time, starting with Jamlog, a pipeline for drone flight logs.">
 <meta name="description" content="My plan for robots that look after themselves on Mars, because help is 3 to 22 light-minutes away. You can play it.">
 <meta name="author" content="Agrim Sharma">
 <meta property="og:title" content="Enyo, a Mars game by Agrim Sharma">
@@ -26,7 +26,7 @@
 <link rel="modulepreload" href="js/vendor/three.module.min.js">
 <link rel="modulepreload" href="js/vendor/three.core.min.js">
 <!-- without scripts the 3D pictures become still ones, and the buttons that need a script step aside -->
-<noscript><style>canvas,#play,#copy,#again,.switches,.state,.trip,.together .lede,.live,.links [href="#kit"]{display:none!important}.still{display:block!important}</style></noscript>
+<noscript><style>canvas,#play,#copy,#again,.switches,.trip,.together .lede,.links [href="#kit"]{display:none!important}.still{display:block!important}</style></noscript>
 </head>
 <body>
 
@@ -43,7 +43,6 @@
   <picture class="sky-still"><source media="(max-aspect-ratio:62/100)" srcset="/img/mars-hero-phone.webp"><source media="(max-aspect-ratio:21/20)" srcset="/img/mars-hero-tablet.webp"><img src="/img/mars-hero.webp" width="1920" height="800" alt="" fetchpriority="high"></picture>
   <canvas id="world" role="img" aria-label="A 3D view of a small base on Mars, with a drone, a rover and layered cliffs behind"></canvas>
   <div class="intro">
-    <a class="by" href="/#mars">A project by Agrim Sharma, started December 2026</a>
     <h1>Enyo</h1>
     <p>My plan for robots that look after themselves on Mars, because help is <span class="nb">3 to 22 light-minutes</span> away. You can play it.</p>
     <div class="row"><button class="btn" id="play" disabled>Loading Mars</button><a class="btn bone" href="#why">How it works</a></div>
@@ -82,8 +81,8 @@
   </div>
   <div class="said">
   <p class="light" id="light">Light takes 3 to 22 minutes to get from Earth to Mars, depending on where the two planets are.</p>
-  <p class="me">I'm Agrim, a computer engineering student in Toronto. I nearly died hiking in Switzerland, and now I'm building <a href="/#hiyp">a shirt that helps you survive with no signal</a>. This is the same problem for robots, in the place where help is furthest away.</p>
-  <p class="named">In Greek myth, Enyo is a goddess of war who goes into battle beside Ares, the Greek Mars.</p>
+  <p class="me">I'm Agrim, a computer engineering student in Toronto. I nearly died hiking in Switzerland, and now I'm building <a href="/#hiyp">a shirt that helps you survive with no signal</a>. Enyo is the same idea for robots on Mars, where help is a planet away.</p>
+  <p class="named">Enyo is a Greek goddess of war. She goes into battle with Ares, the Greek Mars.</p>
   </div>
 </section>
 
@@ -91,88 +90,92 @@
 <div class="trio" id="plan">
 <section class="band sky" id="scout" aria-labelledby="h-scout">
   <div class="copy">
-    <p class="st paper mono">On paper</p>
     <h2 id="h-scout">Scout</h2>
     <p class="lede">I want a drone that explores by itself, with no pilot and no connection back home.</p>
   </div>
   <div class="stage"><canvas data-view="scout" tabindex="0" role="button" aria-label="Scout, a small white drone with one round camera. Drag or use the arrow keys to turn it, press to make it flip."></canvas><img class="still" src="/img/mars-scout.webp" width="912" height="778" alt="Scout, a small white drone with one round camera" loading="lazy" decoding="async"></div>
-  <p class="cap">I haven't built this yet. The only Scout that flies is the one in the game.</p>
   <dl>
-    <div><dt>Finding its way</dt><dd>There's no GPS on Mars. Scout watches the ground through a camera and works out how far it has moved.</dd></div>
-    <div><dt>The hard part</dt><dd>The air is about 1% as thick as ours, so the rotors have to be big and fast. And smooth sand gives a camera nothing to hold on to.</dd></div>
+    <div><dt>Finding its way</dt><dd>There's no GPS on Mars. Scout will watch the ground through a camera and work out how far it has moved.</dd></div>
+    <div><dt>The hard part</dt><dd>The air is about 1% as thick as ours, so the rotors have to be big and fast. Smooth sand also gives the camera nothing to look at.</dd></div>
     <div><dt>Closer to home</dt><dd>The same skill works anywhere GPS is blocked, jammed or just not there.</dd></div>
   </dl>
 </section>
 
 <section class="band blue" id="mesh" aria-labelledby="h-mesh">
   <div class="copy">
-    <p class="st paper mono">On paper</p>
     <h2 id="h-mesh">Mesh</h2>
     <p class="lede">I want robots to talk to each other without a central server.</p>
   </div>
-  <div class="stage"><canvas data-view="mesh" tabindex="0" role="button" aria-label="A rover and a drone passing messages through five relays. Press a relay to break it."></canvas><img class="still" src="/img/mars-mesh.webp" width="912" height="778" alt="A rover and a drone passing messages through five relays" loading="lazy" decoding="async"><p class="state" id="meshState" role="status">Getting through</p></div>
-  <p class="cap">I haven't built this yet. <span class="live">The only one that runs is this one, in your browser. Press a relay.</span></p>
+  <div class="stage"><canvas data-view="mesh" tabindex="0" role="button" aria-label="A rover and a drone passing messages through five relays. Press a relay to break it."></canvas><img class="still" src="/img/mars-mesh.webp" width="912" height="778" alt="A rover and a drone passing messages through five relays" loading="lazy" decoding="async"><p class="state" id="meshState" role="status"><span>Press a relay to break it</span></p></div>
   <dl>
-    <div><dt>Passing it on</dt><dd>If two robots can't hear each other, a third one carries the message between them.</dd></div>
-    <div><dt>When one breaks</dt><dd>Messages go around it. If nobody's in range, a robot holds on to what it knows and shares it later.</dd></div>
+    <div><dt>Passing it on</dt><dd>If two robots can't hear each other, a third one will carry the message between them.</dd></div>
+    <div><dt>When one breaks</dt><dd>Messages will go around it. If nobody's in range, a robot will keep what it knows and share it later.</dd></div>
     <div><dt>Closer to home</dt><dd>A mountain with no signal. A city where the power just went out.</dd></div>
   </dl>
 </section>
 
 <section class="band night" id="vision" aria-labelledby="h-vision">
   <div class="copy">
-    <p class="st paper mono">On paper</p>
     <h2 id="h-vision">Vision</h2>
-    <p class="lede">I want what the robots see to become a map they can all use.</p>
+    <p class="lede">I want to turn what the robots see into a map they can all use.</p>
   </div>
   <div class="stage"><canvas data-view="vision" role="img" aria-label="A field of dots in the shape of a landscape, filling in wherever Scout looks"></canvas><img class="still" src="/img/mars-vision.webp" width="912" height="778" alt="A field of dots in the shape of a landscape, with Scout above it" loading="lazy" decoding="async"></div>
-  <p class="cap">I haven't built this yet. These dots come from a made-up landscape, not a camera.</p>
   <dl>
-    <div><dt>From photos to ground</dt><dd>Every photo becomes a handful of points in space. Collect enough of them and you have the shape of the land.</dd></div>
-    <div><dt>What it's for</dt><dd>It marks what's safe to drive on, what's too steep, and what nobody has looked at yet.</dd></div>
+    <div><dt>From photos to a map</dt><dd>Every photo becomes a handful of points in space. Collect enough and you have the shape of the land.</dd></div>
+    <div><dt>What it's for</dt><dd>It'll mark what's safe to drive on, what's too steep, and what nobody has looked at yet.</dd></div>
     <div><dt>Closer to home</dt><dd>Caves, mines and collapsed buildings. Places with no map to download.</dd></div>
   </dl>
 </section>
 </div>
 
 <section class="together" id="together">
-  <div class="head"><h2>They only work together</h2><p class="lede">Take one away and see what happens to the rover.</p></div>
+  <div class="head"><h2>They work together</h2><p class="lede">Take one away and see what happens to the rover.</p></div>
   <div class="stage"><canvas data-view="toy" role="img" aria-label="A small island of Mars with a rover driving between a base and some ice"></canvas><img class="still" src="/img/mars-together.webp" width="1400" height="864" alt="A small island of Mars with a rover driving between a base and some ice" loading="lazy" decoding="async"></div>
   <div class="switches" role="group" aria-label="Turn each part on or off">
     <button aria-pressed="true" data-k="scout"><i></i><span>Scout</span></button><button aria-pressed="true" data-k="mesh"><i></i><span>Mesh</span></button><button aria-pressed="true" data-k="vision"><i></i><span>Vision</span></button>
   </div>
-  <p class="verdict" id="verdict" role="status">Scout looks, Vision maps, Mesh shares. The rover drives somewhere it's never been.</p>
+  <p class="verdict" id="verdict" role="status">Scout looks around, Vision makes the map, and Mesh shares it. Now the rover can drive somewhere it's never been.</p>
 </section>
 
 <section class="honest" id="real">
-  <h2>What's real in this, and what I <span class="dots"><span>faked</span><svg viewBox="0 0 240 74" aria-hidden="true"><path d="M13.9 68h0M13.9 60h0M13.9 52.1h0M13.9 44.1h0M13.9 36.2h0M13.9 28.2h0M13.9 20.3h0M14.4 12.4h0M18.9 6h0M26.5 4.2h0M4.6 26.2h0M26.5 26.2h0M72.8 68h0M72.8 59.7h0M72.8 51.4h0M72.8 43.1h0M71.8 34.9h0M67.3 28.1h0M59.6 25.2h0M51.3 25.4h0M43.7 28.6h0M39.4 35.5h0M64.8 45.4h0M56.8 45h0M48.8 45.7h0M41.7 49.1h0M38.5 56.3h0M40 64.1h0M46.4 68.5h0M54.4 69.3h0M62.2 67.5h0M93.1 68h0M93.1 60h0M93.1 52h0M93.1 44.1h0M93.1 36.1h0M93.1 28.1h0M93.1 20.2h0M93.1 12.2h0M93.1 4.2h0M125.9 25h0M119.3 31h0M112.8 37h0M106.2 43h0M99.7 49h0M111 50.1h0M116.7 56.1h0M122.3 62.2h0M127.9 68.3h0M140.7 46h0M148.8 46h0M156.9 46h0M165.1 46h0M173.2 46h0M179.8 44.6h0M178.3 36.6h0M174.1 29.7h0M167.1 25.8h0M159.1 25h0M151.2 26.6h0M144.7 31.5h0M141.4 38.8h0M141.3 54.9h0M144.4 62.3h0M150.7 67.4h0M158.5 69.2h0M166.6 68.7h0M173.9 65.3h0M178.9 59h0M235.7 68h0M235.7 60h0M235.7 52h0M235.7 44.1h0M235.7 36.1h0M235.7 28.1h0M235.7 20.2h0M235.7 12.2h0M235.7 4.2h0M223.9 66.9h0M216.2 69.2h0M208.2 68.4h0M201.1 64.7h0M195.9 58.7h0M193.1 51.2h0M193.1 43.2h0M195.9 35.7h0M201.1 29.7h0M208.2 26h0M216.2 25.2h0M223.9 27.5h0"/></svg></span></h2>
-  <div class="cols">
-    <div class="is"><h3>Real</h3>
-      <ul>
-        <li>The wait for Earth is worked out from where both planets are right now.</li>
-        <li>Scout finds its route with A*, and changes its mind when it's wrong.</li>
-        <li>The radios need range and a clear line over the ridge.</li>
-      </ul>
-    </div>
-    <div class="isnt"><h3>Faked</h3>
-      <ul>
-        <li><span>Scout always knows where it is.</span> <span>On a real drone, that's most of the work.</span></li>
-        <li><span>Vision already has the shape of the land.</span> <span>It isn't working it out from photos.</span></li>
-        <li>There's no battery to run out, and the wind can't push anything.</li>
-      </ul>
-    </div>
-  </div>
+  <h2>What's real in the game</h2>
+  <!-- the drawings are real too: where the planets are today, a route the game found on its own map, and a cut through its ridge -->
+  <ul>
+    <li><svg class="orbits" viewBox="0 0 360 216" aria-hidden="true"><g transform="matrix(98 0 0 49 180 108)"><ellipse transform="rotate(23)" cx="-0.017" rx="1.000" ry="1.000"/><ellipse transform="rotate(-104)" cx="-0.142" rx="1.524" ry="1.517"/></g><circle class="sun" cx="180" cy="108" r="13"/><path class="way" id="ray" d="M274 119 293 165"/><circle class="e" id="now-earth" cx="274" cy="119" r="11"/><circle class="m" id="now-mars" cx="293" cy="165" r="8"/></svg>
+      <p>The wait for Earth is worked out from where both planets are right now. <span id="wait"></span></p></li>
+    <li><svg class="route" aria-hidden="true" viewBox="0 0 360 216"><path class="guess" d="M55 168 296 130"/><path class="rock" d="M170 -20Q168 -20 162 -10Q156 0 158 17Q160 34 164 45Q168 56 174 58Q181 61 189 61Q198 61 198 58Q198 56 193 45Q187 34 184 14Q181 -6 176 -13Q172 -20 170 -20zM-11 32Q-13 32 -18 36Q-23 39 -23 49Q-24 60 -18 64Q-12 69 -4 70Q4 71 9 65Q13 59 12 51Q12 43 8 38Q4 33 -2 32Q-9 31 -11 32zM191 86Q189 86 188 90Q186 95 192 118Q198 142 197 148Q197 155 200 168Q203 181 201 198Q199 215 200 217Q202 218 211 219Q219 219 224 217Q228 216 231 211Q233 206 230 191Q227 176 228 163Q229 151 228 135Q226 120 223 111Q219 101 213 94Q206 88 200 87Q194 86 191 86zM383 103Q383 103 382 107Q381 112 382 115Q383 117 384 115Q385 112 384 108Q383 103 383 103zM243 149Q241 150 239 154Q238 159 239 162Q241 166 245 168Q249 170 254 169Q258 169 260 166Q261 163 261 159Q262 155 260 152Q258 150 252 149Q245 148 243 149z"/><path class="way" d="M55 168Q131 114 143 106Q156 98 166 93Q176 88 184 85Q192 82 197 82Q203 82 209 84Q215 85 223 88Q231 91 239 96Q248 100 296 130"/><circle cx="55" cy="168" r="8"/><circle cx="296" cy="130" r="8"/></svg>
+      <p>Scout finds its own route with A*, and changes its mind when it's wrong.</p></li>
+    <li><svg class="radio" viewBox="0 0 360 216" aria-hidden="true"><path class="guess" d="M55 146H300"/><path class="rock" d="M-5 172Q60 172 64 171Q68 171 74 169Q79 167 85 172Q90 178 94 178Q98 179 101 178Q104 178 106 176Q109 174 113 170Q117 165 123 167Q128 168 138 169Q147 169 149 169Q150 168 153 160Q155 151 157 150Q158 148 161 137Q164 125 165 116Q166 106 168 105Q169 103 170 94Q172 86 173 85Q175 84 177 74Q180 65 192 65Q205 64 206 65Q207 66 213 107Q218 149 220 151Q221 153 224 162Q226 171 228 172Q229 173 250 171Q270 169 289 172Q308 174 312 174Q316 174 319 172Q322 171 323 172Q325 172 329 176Q333 180 335 181Q338 182 342 181Q346 180 349 177Q352 174 353 174Q355 174 357 175Q360 177 365 177L365 220H-5z"/><path class="way" d="M55 146 180 39 300 148"/><path class="post" d="M55 172V146M180 65V39M300 174V148"/><circle cx="55" cy="146" r="8"/><circle cx="180" cy="39" r="8"/><circle cx="300" cy="148" r="8"/></svg>
+      <p>The radios only reach so far, and they can't talk through rock.</p></li>
+  </ul>
 </section>
 
+<!-- the timeline. The land is solid as far as it's built and dots after that. One wide picture, or a strip of it above each step on phones. -->
 <section class="progress" id="progress">
   <h2>Timeline</h2>
-  <p class="lede">I just started this in December 2026. I'm building it one piece at a time.</p>
-  <ul>
-    <li><b>Jamlog</b><span>The first build. It's a pipeline for drone flight logs.</span><em class="st mono">Building</em></li>
-    <li><b>Scout</b><span>Learn to fly without GPS here on Earth first.</span><em class="st paper mono">On paper</em></li>
-    <li><b>Mesh</b><span>A few small radios that keep talking when one goes quiet.</span><em class="st paper mono">On paper</em></li>
-    <li><b>Vision</b><span>One camera, one room, one map.</span><em class="st paper mono">On paper</em></li>
-  </ul>
+  <p class="lede">I'm building it one piece at a time.</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="e-wheel"><circle r="19.5" fill="#1f1815"/><circle r="20" fill="none" stroke="#1f1815" stroke-width="4" stroke-dasharray="4.5 4.476"/><circle r="8.8" fill="#e4572e"/><circle r="2.6" fill="#1f1815"/><path d="M0-5.8h.01M5.5-1.8h.01M3.4 4.7h.01M-3.4 4.7h.01M-5.5-1.8h.01" stroke="#7d2a12" stroke-width="2" stroke-linecap="round"/></g>
+<g id="e-body"><rect x="-52" y="-63" width="104" height="14" rx="5" fill="#2b2421"/><rect x="-59" y="-102" width="44" height="18" rx="2.5" fill="#d5cabd"/><path d="M-59-99.5a2.5 2.5 0 0 1 2.5-2.5h39a2.5 2.5 0 0 1 2.5 2.5v1.5h-44z" fill="#f3efe9"/><path d="M-10-89.5h45v4h-45z" fill="#1d2a3c"/><path d="M-8-88v-36" stroke="#2b2421" stroke-width="2.2"/><circle class="sig" cx="-8" cy="-128" r="4.5" fill="#a9dcf0"/><rect x="-61" y="-87" width="122" height="29" rx="9" fill="#f3efe9"/><path d="M-61-69.5V-67a9 9 0 0 0 9 9H52a9 9 0 0 0 9-9v-2.5z" fill="#dccfc1"/><rect x="-51" y="-71" width="102" height="5" rx="2.5" fill="#e4572e"/></g>
+<g id="e-head"><path d="M-4.5 2-3-40h6L4.5 2z" fill="#2b2421"/><rect x="-12" y="-60" width="25" height="22" rx="7" fill="#f3efe9"/><path d="M-12-46.5v1.5a7 7 0 0 0 7 7H6a7 7 0 0 0 7-7v-1.5z" fill="#dccfc1"/><rect x="11.5" y="-57" width="4.5" height="16" rx="2" fill="#2b2421"/><path d="M16-55.5a6.5 6.5 0 0 1 0 13z" fill="#15110f"/><circle cx="18.8" cy="-51.2" r="1.3" fill="#fff"/></g>
+<g id="e-dome"><path d="M-60-14a60 58 0 0 1 120 0z" fill="#f3efe9"/><path d="M24-67a60 58 0 0 1 36 53H38C40-36 36-54 24-67z" fill="#dccfc1"/><path d="M-60.5-14h121v-5h-121z" fill="#e4572e"/><path d="M-64-14H64l3 14H-67z" fill="#d5cabd"/><path d="M-13-72h26l3 7h-32z" fill="#2b2421"/><g fill="#ffd9a0" stroke="#2b2421" stroke-width="3.5"><circle cx="-31" cy="-36" r="7.5"/><circle cx="-3" cy="-41" r="8.5"/><circle cx="26" cy="-36" r="7.5"/></g></g>
+</defs></svg>
+  <div class="way">
+  <p class="flag pop">Started<br>December 2026</p>
+  <svg class="land" viewBox="0 0 1296 400" aria-hidden="true">
+<clipPath id="e-land1"><path d="M-1500 340H150C206 340 214 300 262 300H540V400H-2000z"/></clipPath><g class="was"><path d="M-1495 395H535.1M-1495 385H535.1M-1495 375H535.1M-1495 365H535.1M-1495 355H535.1M195 345H535.1M215 335H535.1M225 325H535.1M245 315H535.1"/><path class="road" d="M-1500 340H150C206 340 214 300 262 300H540"/></g><g class="dots"><path d="M415 395H2795.1M415 385H2795.1M415 375H2795.1M415 365H2795.1M415 355H2795.1M415 345H2795.1M415 335H2795.1M415 325H2795.1M415 315H2795.1M565 305H2795.1M575 295H2795.1M585 285H2795.1M595 275H2795.1M605 265H2795.1M615 255H2795.1M655 245H2795.1M745 235H2795.1M755 225H2795.1M765 215H2795.1M775 205H2795.1M785 195H2795.1M795 185H2795.1M805 175H2795.1M985 165H2795.1M1005 155H2795.1M1015 145H2795.1M1025 135H2795.1M1025 125H2795.1M1035 115H2795.1M1055 105H2795.1M1195 95H2795.1M1295 85H2795.1M1325 75H2795.1M1355 65H2795.1M1395 55H2795.1M1795 45H2795.1M1895 35H2795.1"/><path class="road" d="M540 300C578 300 588 236 632 233L722 228C764 225 770 162 814 159L970 153C1012 150 1020 90 1068 87L1232 80C1312 76 1350 40 1440 35C1540 28 1700 50 1900 20L2800 20"/></g><g clip-path="url(#e-land1)"><rect class="solid" x="-2000" width="2410" height="400"/><g transform="translate(0 400)"><g class="melt" transform="translate(410)"><path stroke-width="14.8" d="M5-5v-340"/><path stroke-width="13.8" d="M15-5v-340"/><path stroke-width="12.7" d="M25-5v-340"/><path stroke-width="11.6" d="M35-5v-340"/><path stroke-width="10.4" d="M45-5v-340"/><path stroke-width="9.2" d="M55-5v-340"/><path stroke-width="8.1" d="M65-5v-340"/><path stroke-width="7" d="M75-5v-340"/><path stroke-width="6.1" d="M85-5v-340"/><path stroke-width="5.3" d="M95-5v-340"/><path stroke-width="4.6" d="M105-5v-340"/><path stroke-width="4" d="M115-5v-340"/></g></g></g>
+<g transform="translate(3 340)"><path class="pole pop" data-at="-60" d="M0 0V-190"/></g><g transform="translate(82 340)"><use class="dome pop" data-at="72" href="#e-dome"/></g>
+<g class="art pop"><g transform="translate(530 190)"><path class="l" d="M0 -69h46.1M128.8 -69h46.1M23 -64.4h0.1M73.6 -64.4h27.7M151.8 -64.4h0.1M18.4 -59.8h9.3M87.4 -59.8h0.1M147.2 -59.8h9.3M18.4 -55.2h9.3M59.8 -55.2h55.3M147.2 -55.2h9.3M23 -50.6h13.9M50.6 -50.6h73.7M138 -50.6h13.9M32.2 -46h32.3M110.4 -46h32.3M46 -41.4h18.5M82.8 -41.4h9.3M110.4 -41.4h18.5M50.6 -36.8h9.3M78.2 -36.8h18.5M115 -36.8h9.3M50.6 -32.2h9.3M78.2 -32.2h18.5M115 -32.2h9.3M50.6 -27.6h13.9M82.8 -27.6h9.3M110.4 -27.6h13.9M55.2 -23h13.9M105.8 -23h13.9M59.8 -18.4h55.3M55.2 -13.8h0.1M73.6 -13.8h0.1M101.2 -13.8h0.1M119.6 -13.8h0.1M50.6 -9.2h0.1M73.6 -9.2h0.1M101.2 -9.2h0.1M124.2 -9.2h0.1M46 -4.6h0.1M69 -4.6h0.1M105.8 -4.6h0.1M128.8 -4.6h0.1M36.8 0h9.3M64.4 0h4.7M105.8 0h4.7M128.8 0h9.3"/></g></g><g class="art pop"><g transform="translate(788 152)"><path class="l" d="M23 -87.4h0.1M18.4 -82.8h9.3M23 -78.2h0.1M23 -73.6h0.1M23 -69h0.1M23 -64.4h0.1M23 -59.8h0.1M13.8 -55.2h18.5M9.2 -50.6h27.7M4.6 -46h36.9M4.6 -41.4h36.9M4.6 -36.8h36.9M4.6 -27.6h36.9M4.6 -23h36.9M9.2 -18.4h27.7M13.8 -13.8h18.5M9.2 -9.2h0.1M23 -9.2h0.1M36.8 -9.2h0.1M4.6 -4.6h0.1M23 -4.6h0.1M41.4 -4.6h0.1M0 0h4.7M18.4 0h9.3M41.4 0h4.7"/><path class="m" d="M18.4 -87.4h0.1M27.6 -87.4h0.1M18.4 -78.2h0.1M27.6 -78.2h0.1"/><path class="s" d="M4.6 -32.2h36.9"/></g><g transform="translate(852 152)"><path class="m" d="M23 -87.4h0.1M18.4 -82.8h9.3M23 -78.2h0.1M23 -73.6h0.1M23 -69h0.1M23 -64.4h0.1M23 -59.8h0.1M13.8 -55.2h18.5M9.2 -50.6h27.7M4.6 -46h36.9M4.6 -41.4h36.9M4.6 -36.8h36.9M4.6 -27.6h36.9M4.6 -23h36.9M9.2 -18.4h27.7M13.8 -13.8h18.5M9.2 -9.2h0.1M23 -9.2h0.1M36.8 -9.2h0.1M4.6 -4.6h0.1M23 -4.6h0.1M41.4 -4.6h0.1M0 0h4.7M18.4 0h9.3M41.4 0h4.7"/><path class="s" d="M18.4 -87.4h0.1M27.6 -87.4h0.1M18.4 -78.2h0.1M27.6 -78.2h0.1M4.6 -32.2h36.9"/></g><g transform="translate(916 152)"><path class="l" d="M23 -87.4h0.1M18.4 -82.8h9.3M23 -78.2h0.1M23 -73.6h0.1M23 -69h0.1M23 -64.4h0.1M23 -59.8h0.1M13.8 -55.2h18.5M9.2 -50.6h27.7M4.6 -46h36.9M4.6 -41.4h36.9M4.6 -36.8h36.9M4.6 -27.6h36.9M4.6 -23h36.9M9.2 -18.4h27.7M13.8 -13.8h18.5M9.2 -9.2h0.1M23 -9.2h0.1M36.8 -9.2h0.1M4.6 -4.6h0.1M23 -4.6h0.1M41.4 -4.6h0.1M0 0h4.7M18.4 0h9.3M41.4 0h4.7"/><path class="m" d="M18.4 -87.4h0.1M27.6 -87.4h0.1M18.4 -78.2h0.1M27.6 -78.2h0.1"/><path class="s" d="M4.6 -32.2h36.9"/></g><path class="call" d="M823 56.599999999999994Q875 18.599999999999994 927 56.599999999999994"/></g><g class="art pop"><g transform="translate(1062 80)"><path class="l" d="M23 -64.4h18.5M4.6 -59.8h55.3M78.2 -59.8h4.7M4.6 -55.2h55.3M69 -55.2h13.9M4.6 -50.6h4.7M27.6 -50.6h32.3M69 -50.6h13.9M4.6 -46h4.7M27.6 -46h32.3M69 -46h13.9M4.6 -41.4h55.3M69 -41.4h13.9M4.6 -36.8h55.3M78.2 -36.8h4.7M32.2 -32.2h9.3M32.2 -27.6h9.3M27.6 -23h0.1M36.8 -23h0.1M46 -23h0.1M23 -18.4h0.1M36.8 -18.4h0.1M50.6 -18.4h0.1M18.4 -13.8h0.1M36.8 -13.8h0.1M55.2 -13.8h0.1M13.8 -9.2h0.1M36.8 -9.2h0.1M59.8 -9.2h0.1M9.2 -4.6h0.1M36.8 -4.6h0.1M64.4 -4.6h0.1M4.6 0h4.7M32.2 0h9.3M64.4 0h4.7"/><path class="s" d="M13.8 -50.6h9.3M13.8 -46h9.3"/></g></g>
+<g class="rover" data-x="337" data-k="1" data-f="410" transform="translate(337 300)"><path class="arm" d="M-54-21.5-28-52 0-21.5M-28-52-4-72 54-21.5"/><g class="top"><g transform="translate(45 -86)"><use class="head" href="#e-head"/></g><use href="#e-body"/></g><use class="wheel" href="#e-wheel" transform="translate(-54 -21.5)"/><use class="wheel" href="#e-wheel" transform="translate(0 -21.5)"/><use class="wheel" href="#e-wheel" transform="translate(54 -21.5)"/></g>
+</svg>
+  <ol role="list">
+    <li><svg class="strip" height="170" aria-hidden="true"><clipPath id="e-land2"><path d="M-100 130H150C215 130 235 116 310 115L800 110V170H-2000z"/></clipPath><g class="was"><path d="M-95 165H795.1M-95 155H795.1M-95 145H795.1M235 135H795.1M605 125H795.1"/><path class="road" d="M-100 130H150C215 130 235 116 310 115L800 110"/></g><g clip-path="url(#e-land2)"><rect class="solid" x="-2000" width="3000" height="170"/><g class="was" transform="translate(0 170)"><g class="melt" transform="translate(0)"><path stroke-width="14.8" d="M5-5v-100"/><path stroke-width="13.8" d="M15-5v-100"/><path stroke-width="12.7" d="M25-5v-100"/><path stroke-width="11.6" d="M35-5v-100"/><path stroke-width="10.4" d="M45-5v-100"/><path stroke-width="9.2" d="M55-5v-100"/><path stroke-width="8.1" d="M65-5v-100"/><path stroke-width="7" d="M75-5v-100"/><path stroke-width="6.1" d="M85-5v-100"/><path stroke-width="5.3" d="M95-5v-100"/><path stroke-width="4.6" d="M105-5v-100"/><path stroke-width="4" d="M115-5v-100"/></g></g></g><g transform="translate(3 130)"><path class="pole pop" data-at="-60" d="M0 0V-126"/></g><g transform="translate(72 130) scale(0.88)"><use class="dome pop" data-at="62" href="#e-dome"/></g><g class="rover was" data-x="" data-k="0.8" data-f="0" transform="translate(0 130) scale(0.8)"><path class="arm" d="M-54-21.5-28-52 0-21.5M-28-52-4-72 54-21.5"/><g class="top"><g transform="translate(45 -86)"><use class="head" href="#e-head"/></g><use href="#e-body"/></g><use class="wheel" href="#e-wheel" transform="translate(-54 -21.5)"/><use class="wheel" href="#e-wheel" transform="translate(0 -21.5)"/><use class="wheel" href="#e-wheel" transform="translate(54 -21.5)"/></g></svg><h3>The game</h3><p><b>Done.</b> <a href="#top">You can play it now.</a></p></li>
+    <li><svg class="strip" height="160" aria-hidden="true"><clipPath id="e-land3"><path d="M-100 120H250V160H-2000z"/></clipPath><g class="was"><path d="M-95 155H245.1M-95 145H245.1M-95 135H245.1"/><path class="road" d="M-100 120H250"/></g><g class="dots"><path d="M135 155H795.1M135 145H795.1M135 135H795.1M315 125H795.1M355 115H795.1"/><path class="road" d="M255 120C310 120 330 100 390 98L800 92"/></g><g clip-path="url(#e-land3)"><rect class="solid" x="-2000" width="2130" height="160"/><g transform="translate(0 160)"><g class="melt" transform="translate(130)"><path stroke-width="14.8" d="M5-5v-100"/><path stroke-width="13.8" d="M15-5v-100"/><path stroke-width="12.7" d="M25-5v-100"/><path stroke-width="11.6" d="M35-5v-100"/><path stroke-width="10.4" d="M45-5v-100"/><path stroke-width="9.2" d="M55-5v-100"/><path stroke-width="8.1" d="M65-5v-100"/><path stroke-width="7" d="M75-5v-100"/><path stroke-width="6.1" d="M85-5v-100"/><path stroke-width="5.3" d="M95-5v-100"/><path stroke-width="4.6" d="M105-5v-100"/><path stroke-width="4" d="M115-5v-100"/></g></g></g><g class="rover" data-x="62" data-k="0.8" data-f="130" transform="translate(62 120) scale(0.8)"><path class="arm" d="M-54-21.5-28-52 0-21.5M-28-52-4-72 54-21.5"/><g class="top"><g transform="translate(45 -86)"><use class="head" href="#e-head"/></g><use href="#e-body"/></g><use class="wheel" href="#e-wheel" transform="translate(-54 -21.5)"/><use class="wheel" href="#e-wheel" transform="translate(0 -21.5)"/><use class="wheel" href="#e-wheel" transform="translate(54 -21.5)"/></g></svg><h3>Jamlog</h3><p><b>Building now.</b> It's a pipeline for drone flight logs.</p></li>
+    <li><svg class="strip" height="140" aria-hidden="true"><g class="dots"><path d="M-95 135H795.1M5 125H795.1M135 115H795.1M215 105H795.1M285 95H795.1M685 85H795.1"/><path class="road" d="M-100 116C-20 116 40 108 110 104S260 80 340 78L800 70"/></g><g class="art pop"><g transform="translate(2 70)"><path class="l" d="M0 -69h46.1M128.8 -69h46.1M23 -64.4h0.1M73.6 -64.4h27.7M151.8 -64.4h0.1M18.4 -59.8h9.3M87.4 -59.8h0.1M147.2 -59.8h9.3M18.4 -55.2h9.3M59.8 -55.2h55.3M147.2 -55.2h9.3M23 -50.6h13.9M50.6 -50.6h73.7M138 -50.6h13.9M32.2 -46h32.3M110.4 -46h32.3M46 -41.4h18.5M82.8 -41.4h9.3M110.4 -41.4h18.5M50.6 -36.8h9.3M78.2 -36.8h18.5M115 -36.8h9.3M50.6 -32.2h9.3M78.2 -32.2h18.5M115 -32.2h9.3M50.6 -27.6h13.9M82.8 -27.6h9.3M110.4 -27.6h13.9M55.2 -23h13.9M105.8 -23h13.9M59.8 -18.4h55.3M55.2 -13.8h0.1M73.6 -13.8h0.1M101.2 -13.8h0.1M119.6 -13.8h0.1M50.6 -9.2h0.1M73.6 -9.2h0.1M101.2 -9.2h0.1M124.2 -9.2h0.1M46 -4.6h0.1M69 -4.6h0.1M105.8 -4.6h0.1M128.8 -4.6h0.1M36.8 0h9.3M64.4 0h4.7M105.8 0h4.7M128.8 0h9.3"/></g></g></svg><h3>Scout</h3><p><b>Next.</b> Learn to fly without GPS here on Earth first.</p></li>
+    <li><svg class="strip" height="150" aria-hidden="true"><g class="dots"><path d="M-95 145H795.1M-95 135H795.1M-95 125H795.1M255 115H795.1M325 105H795.1"/><path class="road" d="M-100 112L190 108C250 106 280 92 350 90L800 84"/></g><g class="art pop"><g transform="translate(0 106)"><path class="l" d="M23 -87.4h0.1M18.4 -82.8h9.3M23 -78.2h0.1M23 -73.6h0.1M23 -69h0.1M23 -64.4h0.1M23 -59.8h0.1M13.8 -55.2h18.5M9.2 -50.6h27.7M4.6 -46h36.9M4.6 -41.4h36.9M4.6 -36.8h36.9M4.6 -27.6h36.9M4.6 -23h36.9M9.2 -18.4h27.7M13.8 -13.8h18.5M9.2 -9.2h0.1M23 -9.2h0.1M36.8 -9.2h0.1M4.6 -4.6h0.1M23 -4.6h0.1M41.4 -4.6h0.1M0 0h4.7M18.4 0h9.3M41.4 0h4.7"/><path class="m" d="M18.4 -87.4h0.1M27.6 -87.4h0.1M18.4 -78.2h0.1M27.6 -78.2h0.1"/><path class="s" d="M4.6 -32.2h36.9"/></g><g transform="translate(64 106)"><path class="m" d="M23 -87.4h0.1M18.4 -82.8h9.3M23 -78.2h0.1M23 -73.6h0.1M23 -69h0.1M23 -64.4h0.1M23 -59.8h0.1M13.8 -55.2h18.5M9.2 -50.6h27.7M4.6 -46h36.9M4.6 -41.4h36.9M4.6 -36.8h36.9M4.6 -27.6h36.9M4.6 -23h36.9M9.2 -18.4h27.7M13.8 -13.8h18.5M9.2 -9.2h0.1M23 -9.2h0.1M36.8 -9.2h0.1M4.6 -4.6h0.1M23 -4.6h0.1M41.4 -4.6h0.1M0 0h4.7M18.4 0h9.3M41.4 0h4.7"/><path class="s" d="M18.4 -87.4h0.1M27.6 -87.4h0.1M18.4 -78.2h0.1M27.6 -78.2h0.1M4.6 -32.2h36.9"/></g><g transform="translate(128 106)"><path class="l" d="M23 -87.4h0.1M18.4 -82.8h9.3M23 -78.2h0.1M23 -73.6h0.1M23 -69h0.1M23 -64.4h0.1M23 -59.8h0.1M13.8 -55.2h18.5M9.2 -50.6h27.7M4.6 -46h36.9M4.6 -41.4h36.9M4.6 -36.8h36.9M4.6 -27.6h36.9M4.6 -23h36.9M9.2 -18.4h27.7M13.8 -13.8h18.5M9.2 -9.2h0.1M23 -9.2h0.1M36.8 -9.2h0.1M4.6 -4.6h0.1M23 -4.6h0.1M41.4 -4.6h0.1M0 0h4.7M18.4 0h9.3M41.4 0h4.7"/><path class="m" d="M18.4 -87.4h0.1M27.6 -87.4h0.1M18.4 -78.2h0.1M27.6 -78.2h0.1"/><path class="s" d="M4.6 -32.2h36.9"/></g><path class="call" d="M35 10.600000000000001Q87 -27.4 139 10.600000000000001"/></g></svg><h3>Mesh</h3><p><b>After Scout.</b> A few small radios that keep talking when one goes quiet.</p></li>
+    <li><svg class="strip" height="120" aria-hidden="true"><g class="dots"><path d="M-95 115H795.1M-95 105H795.1M-95 95H795.1M115 85H795.1M175 75H795.1M215 65H795.1M305 55H795.1M465 45H795.1M735 35H795.1"/><path class="road" d="M-100 78L90 74C160 70 200 48 270 44S420 30 800 20"/></g><g class="art pop"><g transform="translate(0 70)"><path class="l" d="M23 -64.4h18.5M4.6 -59.8h55.3M78.2 -59.8h4.7M4.6 -55.2h55.3M69 -55.2h13.9M4.6 -50.6h4.7M27.6 -50.6h32.3M69 -50.6h13.9M4.6 -46h4.7M27.6 -46h32.3M69 -46h13.9M4.6 -41.4h55.3M69 -41.4h13.9M4.6 -36.8h55.3M78.2 -36.8h4.7M32.2 -32.2h9.3M32.2 -27.6h9.3M27.6 -23h0.1M36.8 -23h0.1M46 -23h0.1M23 -18.4h0.1M36.8 -18.4h0.1M50.6 -18.4h0.1M18.4 -13.8h0.1M36.8 -13.8h0.1M55.2 -13.8h0.1M13.8 -9.2h0.1M36.8 -9.2h0.1M59.8 -9.2h0.1M9.2 -4.6h0.1M36.8 -4.6h0.1M64.4 -4.6h0.1M4.6 0h4.7M32.2 0h9.3M64.4 0h4.7"/><path class="s" d="M13.8 -50.6h9.3M13.8 -46h9.3"/></g></g></svg><h3>Vision</h3><p><b>After Mesh.</b> One&nbsp;camera, one&nbsp;room, one&nbsp;map.</p></li>
+  </ol>
+  </div>
 </section>
 </main>
 
@@ -196,16 +199,16 @@
 </div>
 
 <footer id="contact">
-  <h2>I'm Agrim. <span class="nb">I made this.</span></h2>
-  <p>If you fly drones, build radios, or just want to argue about any of this, write to me.</p>
+  <h2>Reach out to me</h2>
+  <p>If you fly drones, build radios, or just want to talk about Mars, I'd love to hear from you.</p>
   <div class="row"><button class="btn" id="copy">Copy my email</button><a class="mono" id="mail" href="mailto:agrimshars@gmail.com">agrimshars@gmail.com</a></div>
   <nav class="other" aria-labelledby="h-other">
     <h3 id="h-other">My other projects</h3>
     <ul>
-      <li><a href="/#go-out"><span class="st done mono">on the App Store</span><b>Go Out</b><span>See how busy a place is before you go</span></a></li>
-      <li><a href="/#ai"><span class="st done mono">used at Flipp</span><b>The coding agent</b><span>Turn a ticket into a pull request</span></a></li>
-      <li><a href="/#wartime"><span class="st done mono">live</span><b>The Wartime Report</b><span>A news site that AI agents write</span></a></li>
-      <li><a href="/#hiyp"><span class="st mono">building</span><b>HIYP</b><span>A shirt that helps you survive with no signal</span></a></li>
+      <li><a href="/#hiyp"><b>HIYP</b><span>A shirt that helps you survive with no signal</span></a></li>
+      <li><a href="/#wartime"><b>The Wartime Report</b><span>A news site that AI agents write</span></a></li>
+      <li><a href="/#ai"><b>Coding agent</b><span>Turn a ticket into a pull request</span></a></li>
+      <li><a href="/#go-out"><b>Go Out</b><span>See how busy a place is before you go</span></a></li>
     </ul>
   </nav>
   <div class="links"><a href="/#projects">All my projects</a><a href="/#contact">Contact</a><a href="https://github.com/agrimshar">GitHub</a><a href="https://www.linkedin.com/in/agrimshar">LinkedIn</a><a href="#kit">Design kit</a><button class="plain" id="again">Go back to Mars</button></div>

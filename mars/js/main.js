@@ -1,15 +1,16 @@
-import { lightDelay, spell } from './delay.js';
+import { lightDelay, position, spell } from './delay.js';
 import { GLYPH } from './glyphs.js';
 import { sound } from './sound.js';
 import './kit.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, B = document.body;
+import('./steps.js').catch(() => {}); // the timeline is finished without it, so a copy saved before this file existed still opens the game
 
 // ---- marks and small controls
 $$('.switches button').forEach(b => b.firstElementChild.innerHTML = GLYPH[b.dataset.k]);
 $('#map i').innerHTML = GLYPH.vision; $('#drop i').innerHTML = GLYPH.mesh; $('#sound').innerHTML = GLYPH.sound; $('#exit').innerHTML = $('#find button').innerHTML = GLYPH.close;
 $('#sound').setAttribute('aria-pressed', sound.on); $('#sound').onclick = e => { const v = !sound.on; sound.set(v); e.currentTarget.setAttribute('aria-pressed', v); if (v) sound.tap(); };
-$('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#mail').textContent); b.textContent = 'Email copied'; } catch { getSelection().selectAllChildren($('#mail')); b.textContent = 'Email selected'; } setTimeout(() => b.textContent = 'Copy my email', 2200); };
+$('#copy').onclick = async e => { const b = e.currentTarget; b.style.minWidth = b.offsetWidth + 'px'; try { await navigator.clipboard.writeText($('#mail').textContent); b.textContent = 'Email copied'; } catch { getSelection().selectAllChildren($('#mail')); b.textContent = 'Email selected'; } setTimeout(() => b.textContent = 'Copy my email', 2200); };
 
 // ---- the dot that is really travelling at the speed of light
 { const d = lightDelay(), t0 = Date.now(), trip = $('#trip'), p = $('#light'), one = spell(d); let last = '';
@@ -17,9 +18,13 @@ $('#copy').onclick = async e => { const b = e.currentTarget; try { await navigat
     const say = !back ? `This dot left Earth when you opened the page. It's moving at the speed of light, and it still needs ${spell(d - s)} to get to Mars.` : k < 1 ? `Your dot reached Mars after ${one}. Now you're waiting for the answer to come back.` : `There and back in ${spell(d * 2)}. That's one question.`; if (say !== last) p.textContent = last = say; };
   if (trip && p) { run(); setInterval(run, 1000); } }
 
+// ---- the little solar system, with both planets where they are today
+if ($('#wait')) { const T = (Date.now() / 864e5 - 10957.5) / 36525, a = -80 * Math.PI / 180, put = n => { const [x, y] = position(n, T), p = [180 + 98 * (x * Math.cos(a) - y * Math.sin(a)), 108 + 49 * (x * Math.sin(a) + y * Math.cos(a))].map(v => v.toFixed(1)), c = $('#now-' + n); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); return p.join(' '); };
+  $('#ray').setAttribute('d', `M${put('earth')} ${put('mars')}`); $('#wait').textContent = `Today it's ${spell(lightDelay()).replace(' ', '\u00a0')} each way.`; }
+
 // ---- take a part away and see what the rover does. The words work even when the picture can't.
 let world, game, studio;
-const LINES = { '111': 'Scout looks, Vision maps, Mesh shares. The rover drives somewhere it\'s never been.', '011': 'Without Scout, nobody has seen the other side. The rover stops where its map ends.', '101': 'Without Mesh, Scout has the whole map and nobody else does. The rover sits and waits.', '110': 'Without Vision it\'s all just photos. Scout flew right over the road, but there\'s no map to drive on.' };
+const LINES = { '111': 'Scout looks around, Vision makes the map, and Mesh shares it. Now the rover can drive somewhere it\'s never been.', '011': 'Without Scout, nobody has seen the other side. The rover stops where its map ends.', '101': 'Without Mesh, Scout has the whole map and nobody else does. The rover sits and waits.', '110': 'Without Vision it\'s all just photos. Scout flew right over the road, but there\'s no map to drive on.' };
 $$('.switches button').forEach(b => b.onclick = () => {
   const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); on ? sound.fix() : sound.cut(); studio?.view('toy')?.toggle(b.dataset.k);
   const k = $$('.switches button').map(x => +(x.getAttribute('aria-pressed') === 'true')).join('');
@@ -30,7 +35,7 @@ $$('.switches button').forEach(b => b.onclick = () => {
 const can3D = () => { try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch { return false; } };
 /** No 3D. The stills behind the canvases show up instead, and one line says why. */
 function flat(why, again) {
-  const b = $('#play'), p = document.createElement('p'); for (const e of [...$$('canvas'), $('#meshState'), $('#again')]) if (e) e.hidden = true;
+  const b = $('#play'), p = document.createElement('p'); for (const e of [...$$('canvas'), $('#again')]) if (e) e.hidden = true;
   p.className = 'need'; p.setAttribute('role', 'status'); p.textContent = why; b.closest('.row').after(p); if (again) { b.disabled = false; b.textContent = 'Try again'; b.onclick = () => location.reload(); } else b.hidden = true;
 }
 
@@ -52,11 +57,15 @@ function pacer() {
 
 async function boot() {
   if (!can3D()) return flat('This browser can\'t draw the 3D world, so here\'s a picture of it. The game needs WebGL to run.');
+  // scroll down before the 3D is here and a still fills in. It's only fetched if you do. The first live frame gives the canvas a width, and that hides the still.
+  const early = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('early'))); $$('.stage').forEach(s => early.observe(s));
   let mods; try { mods = await Promise.all([import('./world.js'), import('./game.js'), import('./vendor/three.module.min.js'), import('./land.js'), import('./studio.js')]); } catch (e) { console.error(e); return flat('The 3D part of this page didn\'t load. It might just be the connection.', true); }
   const [{ World }, { Game }, T, { BASE }, { Studio }] = mods;
   world = new World($('#world'), { still }); game = new Game(world); heroAt = new T.Vector3(BASE.x + 3, 5, BASE.z - 1); hero();
   // the models further down the page are extra. If they fail, the game still works.
-  try { studio = new Studio({ still }); } catch (e) { console.error(e); $$('canvas[data-view]').forEach(c => c.hidden = true); }
+  try { studio = new Studio({ still }); $$('.switches [aria-pressed=false]').forEach(b => studio.view('toy').toggle(b.dataset.k)); } catch (e) { console.error(e); $$('canvas[data-view]').forEach(c => c.hidden = true); }
+
+  early.disconnect();
 
   // behind the start screen hardly anything moves, so shadows are redrawn a few times a second. With reduced motion it's one still frame.
   const idle = world.quality < 1 ? .14 : .07; let seen = true, stale = true; world.shade = idle;

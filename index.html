@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agrim Sharma, computer engineering student at U of T</title>
-<meta name="claude:search" content="Portfolio of Agrim Sharma, a computer engineering student at the University of Toronto. Go Out (an iOS app on the App Store), a coding agent used by his whole team at Flipp, The Wartime Report, data engineering work, the HIYP survival shirt, and Enyo, a plan for robots on Mars with a playable game. Then more projects, clubs, skills and notes. He graduates in April 2027 and is looking for a job after that.">
-<meta name="description" content="I have a ton of ideas, and I like it when they come to life. So far that's an app on the App Store, a coding agent my whole team at Flipp ended up using, and a game on Mars. I graduate in April 2027.">
+<meta name="claude:search" content="Portfolio of Agrim Sharma, a computer engineering student at the University of Toronto who graduates in April 2027 and is looking for a job after that. Projects: Enyo, robots that look after themselves on Mars, with a game you can play. HIYP, a shirt that helps you survive with no signal. The Wartime Report, a news site that AI agents write. A coding agent used by a whole team at Flipp. Go Out, an iOS app on the App Store. Also data engineering work, clubs, skills and notes.">
+<meta name="description" content="I have a ton of ideas, and I like it when they come to life. So far that's an app on the App Store, a coding agent my whole team at Flipp used, and a game on Mars. I graduate in April 2027.">
 <meta property="og:title" content="Agrim Sharma, computer engineering student at U of T">
-<meta property="og:description" content="I have a ton of ideas, and I like it when they come to life. So far that's an app on the App Store, a coding agent my whole team at Flipp ended up using, and a game on Mars.">
+<meta property="og:description" content="I have a ton of ideas, and I like it when they come to life. So far that's an app on the App Store, a coding agent my whole team at Flipp used, and a game on Mars.">
 <meta property="og:url" content="https://agrimshar.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://agrimshar.com/og-2.png">
@@ -128,6 +128,7 @@ section[id],article[id]{scroll-margin-top:var(--nav)}
 a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab never leaves the focus under the menu */
 .sec{position:relative;border-top:1px solid var(--rule);padding:var(--space-9) var(--gutter)}
 @media (max-width:820px){.sec{padding-block:64px}.sec .lede{margin-top:var(--space-4);font-size:17px}.xp,.notes,.pit,.cyl-wrap{margin-top:var(--space-6)!important}}
+@media (max-height:560px){.sec{padding-block:64px}}
 .tick::before,.tick::after{content:"";position:absolute;top:-6px;width:11px;height:11px;z-index:3;pointer-events:none;
   background:linear-gradient(var(--border),var(--border)) center/100% 1px no-repeat,linear-gradient(var(--border),var(--border)) center/1px 100% no-repeat}
 .tick::before{left:-6px}.tick::after{right:-6px}
@@ -139,14 +140,10 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .btn-primary:hover{background:var(--oxide-bright)}
 .btn-quiet{border-color:var(--border);color:var(--ink);background:transparent}
 .btn-quiet:hover{border-color:var(--ink)}
-@media (pointer:coarse){.btn,#projects .btn{height:44px}}
-/* status: a dot and a plain word. blue = done, orange = building, hollow ring = on paper */
-.chip{display:inline-flex;align-items:center;gap:8px;font:400 12px/1.3 var(--font-mono);letter-spacing:-.01em;color:var(--earth)}
-.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
-.chip.building{color:var(--oxide-bright)}
-.chip.paper{color:var(--ash)}.chip.paper::before{background:none;border:1.5px solid currentColor}
-/* the big projects share one template: status, name with the idea under it, one paragraph, one result, links, stack */
-.name{font:400 clamp(38px,4.4vw,60px)/1 var(--font-sans);letter-spacing:-.04em;margin-top:18px;text-wrap:balance}
+@media (pointer:coarse){.btn,#finished .btn{height:44px}}
+@media (pointer:coarse) and (min-width:821px){.flip-note a,.note-link a,.notes-all a,.foot a{padding-block:13px;margin-block:-13px}}   /* room for a thumb, without moving anything */
+/* the big projects share one template: name with the idea under it, one paragraph, one result, links, stack */
+.name{font:400 clamp(38px,4.4vw,60px)/1 var(--font-sans);letter-spacing:-.04em;text-wrap:balance}
 .name a{text-decoration:none}
 .name span{display:block;margin-top:14px;font-size:clamp(21px,1.8vw,25px);line-height:1.2;letter-spacing:-.02em;color:var(--ash);max-width:17em;text-wrap:balance}
 .say{margin-top:var(--space-5);font-size:17px;line-height:1.55;color:var(--ash);max-width:32em}
@@ -209,10 +206,12 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 /* on paper: dark ink, no menu, no scenes. The script steps aside before printing, so this is the plain page */
 @media print{
   :root{--void:#fff;--surface:#fff;--raised:#fff;--ink:#111;--ash:#444;--dust:#555;--rule:#ccc;--border:#999;--oxide:#b8401c;--oxide-bright:#b8401c;--earth:#3d687b;color-scheme:light}
-  .nav,.skip,.fab,#offline,#liquid,#art,.rig,.mars-sky,#warp,#picks,#pit,#pitSay,.write .cp,.signoff{display:none!important}
-  .hero{min-height:0!important}#used{display:grid!important}
+  .nav,.skip,.fab,#boot,#offline,#liquid,#art,.rig,.mars-sky,#warp,#picks,#pit,#pitSay,.write .cp,.signoff{display:none!important}
+  .hero{min-height:0!important}#used{display:grid!important}.boot *{animation:none!important}
   .note-in{content-visibility:visible!important}.note-in,.step,.rec .did,.goout p,.goout .name span{color:#333!important}
   .btn-primary{color:var(--ink);border-color:var(--border)}.plate{transform:none!important;opacity:1!important}
+  .trip .ln,.trip .at,.trip .drone{transform:none!important;opacity:1!important}.trip .lit{display:none}
+  .goout,.lens-tag{background:none!important}
   .job-row li,.rec,.more-list li,.plate,.lens,.map,.screens{break-inside:avoid}h2,h3{break-after:avoid}
 }
 </style>
@@ -231,6 +230,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--oxide);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .nav ul a[aria-current]::after{transform:none}
+@media (pointer:coarse){.nav ul a::before{content:"";position:absolute;inset:0 -8px}}   /* a short name is as easy to tap as a long one */
 .nav{transition:border-color .6s}
 .off .nav{border-color:var(--oxide)}
 .nav .btn{height:34px;padding:0 12px;font-size:13px}
@@ -242,9 +242,9 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
     <a class="mark" href="#top">Agrim Sharma</a>
     <nav aria-label="Sections"><ul>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#hiyp">HIYP</a></li>
       <li><a href="#mars">Enyo</a></li>
+      <li><a href="#hiyp">HIYP</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#notes">Notes</a></li>
     </ul></nav>
     <a class="btn btn-primary cp" href="#contact" data-copy="agrimshars@gmail.com" data-goto="#contact"><span class="cp-stack"><span class="cp-a">Contact me</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Email copied</span></span></a>
@@ -261,7 +261,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .hero-say{align-self:center;padding:var(--space-6) 0 clamp(32px,7svh,72px)}
 .hero h1{font:400 clamp(52px,7.6vw,108px)/.94 var(--font-sans);letter-spacing:-.05em;margin-left:-.05em;white-space:nowrap}
 .hero .line{margin-top:.6em;font-size:clamp(26px,3vw,42px);line-height:1.14;letter-spacing:-.03em;color:var(--ash);max-width:14em;text-wrap:balance}
-.hero .lede{max-width:min(31em,44vw);text-wrap:pretty}
+.hero .lede{max-width:min(34em,45vw);text-wrap:balance}
 .hero-cta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
 .boot .hero .line{animation:bootU 1s cubic-bezier(.16,1,.3,1) .68s both}
 #art{position:relative;margin:28px calc(24px - var(--gutter)) 28px 0;min-width:0}
@@ -269,38 +269,34 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 #art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .js .hero:not(.nogl) #art{cursor:pointer}.js .hero:not(.nogl) #art img{display:none}
 .hero.nogl #liquid{display:none}
-/* the strip: idea first, status second. The line on top fills while the hero runs through them by itself */
+/* the strip: the name, then the idea. The line on top is the clock: it fills while that picture is up */
 .ideas{position:relative;display:grid;grid-template-columns:calc((100% - 28px)/5 + 28px) repeat(4,1fr)}
 .ideas::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--void);border-top:1px solid var(--rule)}
-.ideas a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;padding:18px 16px 20px 20px;border-left:1px solid var(--rule);text-decoration:none}
+.ideas a{position:relative;min-width:0;padding:20px 16px 22px 20px;border-left:1px solid var(--rule);font-size:14px;line-height:1.45;color:var(--ash);text-decoration:none;text-wrap:balance;transition:color .3s}
 .ideas a:first-of-type{padding-left:var(--gutter);border-left:0}
-.ideas b{font:400 16px/1.3 var(--font-sans);letter-spacing:-.01em;color:var(--ash);text-wrap:balance;transition:color .3s}
-.ideas .chip{align-items:baseline}
-.ideas a::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--earth);transform:scaleX(0);transform-origin:0 50%}
-.ideas a:nth-of-type(n+4)::before{background:var(--oxide)}
-.ideas .on::before{transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.ideas.tour .on::before{transition:transform 2.4s linear}
-.ideas .on b,.ideas a:hover b{color:var(--ink)}
+.ideas b{display:block;margin-bottom:5px;font:400 clamp(15px,1.75vw,20px)/1.25 var(--font-sans);letter-spacing:-.02em;color:var(--ink)}
+.ideas a::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--earth);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:0;transition:opacity .4s}
+.ideas a:nth-of-type(-n+2)::before{background:var(--oxide)}
+.hero:not(.nogl) .ideas .on::before{opacity:1;transition:none}
+.hero:not(.nogl) .ideas .on,.ideas a:hover{color:var(--ink)}
 .ideas a:focus-visible{outline-offset:-4px;z-index:1}
-@media (max-width:1100px) and (min-width:821px){.ideas b{font-size:15px}.ideas a{padding-inline:14px 10px}}
+@media (max-width:1100px) and (min-width:821px){.ideas a{padding-inline:12px 8px}}
 @media (max-width:820px){
   .hero-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr)}
   .hero-say{padding:clamp(20px,4svh,56px) 0 0}
   .hero h1{font-size:min(14.5vw,116px)}
   .hero .line{margin-top:.45em;font-size:clamp(23px,6.4vw,42px)}
-  .hero .lede{max-width:31em;margin-top:var(--space-3);font-size:16px;line-height:1.5}
+  .hero .lede{max-width:34em;margin-top:var(--space-3);font-size:16px;line-height:1.5}
   .hero-cta{margin-top:18px}.hero-cta .btn{height:44px}
   #art{margin:18px 0 14px}
   .ideas{grid-template-columns:minmax(0,1fr)}
   /* room on the right for the menu button, so it never sits on a line of text */
-  .ideas a,.ideas a:first-of-type{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;padding:4px 84px 4px 20px;border-left:0}
+  .ideas a,.ideas a:first-of-type{display:grid;grid-template-columns:190px 1fr;align-items:center;min-height:46px;padding:4px 84px 4px 20px;border-left:0}
   .ideas a+a{border-top:1px solid var(--rule)}
-  .ideas b{font-size:15px;line-height:1.2;order:1}
-  .ideas .chip{align-self:center;font-size:0;gap:0}
-  .ideas .chip br{display:none}
+  .ideas b{margin:0;font-size:17px}
 }
-/* tablets have room for the status at the end of the row */
-@media (min-width:560px) and (max-width:820px){.ideas b{order:0}.ideas .chip{margin-left:auto;font-size:12px;gap:8px}}
+/* a phone only has room for the names, so the one that's up is the bright one */
+@media (max-width:599px){.ideas a span{display:none}.js .hero:not(.nogl) .ideas a:not(.on) b{color:var(--ash)}.ideas b{transition:color .3s}}
 </style>
 <section class="hero" aria-label="Introduction">
   <div class="hero-in">
@@ -308,38 +304,40 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
     <div class="hero-say">
       <h1>Agrim Sharma</h1>
       <p class="line">I have a ton of ideas, and I like it when they come to life.</p>
-      <p class="lede">So far that's an app on the App Store, a coding agent my whole team at Flipp ended up using, and a game on Mars. I finish computer engineering at U of T in April 2027, and I'm looking for a job after that.</p>
+      <p class="lede">So far that's an app on the App Store, a coding agent my whole team at Flipp used, and a game on Mars. I finish computer engineering at U of T in April 2027, and I'm looking for a job after that.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#projects">See my projects</a>
         <a class="btn btn-quiet" href="#contact">Get in touch</a>
       </div>
     </div>
-    <div id="art" aria-hidden="true"><img src="/img/hero-still.webp" alt="" width="490" height="1010" loading="lazy"></div>
+    <div id="art" aria-hidden="true"><img src="/img/hero-drone.webp" alt="" width="1032" height="564" loading="lazy"></div>
   </div>
   <nav class="ideas" id="ideas" aria-label="Five of my ideas">
-    <a href="#go-out"><b>See how busy a place is before you go</b><span class="chip"><span>Go Out, <br>on the App Store</span></span></a>
-    <a href="#ai"><b>Turn a ticket into a pull request</b><span class="chip"><span>Coding agent, <br>used at Flipp</span></span></a>
-    <a href="#wartime"><b>A news site that AI agents write</b><span class="chip"><span>The Wartime Report, <br>live</span></span></a>
-    <a href="#hiyp"><b>A shirt that helps you survive with no signal</b><span class="chip building"><span>HIYP, <br>building</span></span></a>
-    <a href="#mars"><b>Robots that look after themselves on Mars</b><span class="chip building"><span>Enyo, <br>mostly on paper</span></span></a>
+    <a href="#mars"><b>Enyo</b><span>Robots that look after themselves on Mars</span></a>
+    <a href="#hiyp"><b>HIYP</b><span>A shirt that helps you survive with no signal</span></a>
+    <a href="#wartime"><b>The Wartime Report</b><span>A news site that AI agents write</span></a>
+    <a href="#ai"><b>Coding agent</b><span>Turn a ticket into a pull request</span></a>
+    <a href="#go-out"><b>Go Out</b><span>See how busy a place is before you go</span></a>
   </nav>
 </section>
 
 <style>
-/* Projects: three full-frame bands on one grid. Go Out runs across three columns, the other two hinge at 5/12 and 7/12. */
-#projects{padding-bottom:0}
+/* Projects: the finished ones are three full-frame bands on one grid. Go Out runs across three columns, the other two hinge at 5/12 and 7/12. */
+#projects{padding-bottom:var(--space-7)}
+#finished{padding-block:0}
 .key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:var(--space-5);font-size:18px;line-height:1.5}
-.key span{position:relative;padding-left:26px}
-.key span::before{content:"";position:absolute;left:0;top:.36em;width:14px;height:14px;border-radius:3px;background:var(--earth)}
-.key span+span::before{border-radius:0;background:radial-gradient(circle closest-side,var(--oxide-bright) 78%,transparent) 0 0/5px 5px}
-.band{position:relative;margin-inline:calc(var(--gutter)*-1);border-top:1px solid var(--rule)}
+.key span{position:relative;padding-left:32px}
+.key span::before{content:"";position:absolute;left:0;top:calc(.75em - 10px);width:20px;height:20px;border-radius:4px;background:var(--earth)}
+.key span+span::before{border-radius:0;background:radial-gradient(circle closest-side,var(--oxide-bright) 70%,transparent 82%) 0 0/5px 5px}
+.band{position:relative;margin-inline:calc(var(--gutter)*-1)}
+.band+.band{border-top:1px solid var(--rule)}
 .band .go{margin-top:28px}
 .band .say,.band .res{text-wrap:pretty}
-/* Go Out: his app's own dark red behind three real screens. They sit on steps, run off the bottom edge and drift a little as you scroll. */
-.goout{margin-top:var(--space-8);background:#1e070e;overflow:clip}
-.goout .top{display:grid;grid-template-columns:5fr 7fr;padding-top:var(--space-8)}
+/* Go Out: the app's own dark red behind three real screens. They sit on steps, run off the bottom edge and drift a little as you scroll. */
+.goout{background:#1e070e;overflow:clip}
+.goout .top{display:grid;grid-template-columns:5fr 7fr;align-items:baseline;padding-top:var(--space-8)}
 .goout .top>*{padding-inline:var(--gutter)}
-.goout .say{margin-top:34px}
+.goout .say{margin-top:0}
 .goout .res{text-wrap:balance}
 .goout .say,.goout .stack,.goout .name span{color:#aa9f99}
 .screens{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4%;aspect-ratio:1240/560;min-height:0;margin-top:var(--space-7);padding-inline:var(--gutter)}
@@ -361,7 +359,8 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .half .map{order:-1;padding:0;border:0;position:relative;overflow:hidden;background:#c9bd99}
 .half .map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;filter:brightness(.84) saturate(.82)}
 /* the run: one track through five steps. The picture stretches to fit, the strokes don't. */
-.run{--w:300px;--r:107px;--lead:56px;overflow:hidden;display:grid;align-content:center}
+.run{--w:300px;--r:98px;--lead:56px;overflow:hidden;display:grid;align-content:center}
+.half>.run{padding-block:var(--space-7)}
 .run .plot{position:relative}
 .run ol{padding-left:calc(var(--w) + var(--lead))}
 .run li{height:var(--r);display:flex;flex-direction:column;justify-content:center}
@@ -385,10 +384,9 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .run .again{justify-self:start;margin:var(--space-4) 0 0 calc(var(--w) + var(--lead));visibility:hidden}
 .run .again.on{visibility:visible}
 html:not(.js) .run .again,.rm .run .again{display:none}
-@media (max-width:1100px){.screens{aspect-ratio:1240/540}.screens figure:nth-child(1){margin-top:-32%}.run{--w:200px;--lead:32px;--r:104px}.run .cur span{left:4px;top:19px;transform:translateX(-50%)}.half .res,.half .say{font-size:16px}}
-@media (max-width:1000px){.half,.half.flip-lr{grid-template-columns:1fr 1fr}.half>*{padding:var(--space-7) var(--space-5)}.half>:first-child,.goout .top>*{padding-inline:var(--gutter)}.screens img{border-radius:26px}.screens figure:nth-child(1){margin-top:-42%}.half .map img{object-position:66% 50%}.run{--w:130px;--lead:24px}.run .cur.mute span{display:none}}
+@media (max-width:1100px){.screens{aspect-ratio:1240/540}.screens figure:nth-child(1){margin-top:-32%}.run{--w:200px;--lead:32px;--r:96px}.run .cur span{left:4px;top:19px;transform:translateX(-50%)}.half .res,.half .say{font-size:16px}}
+@media (max-width:1000px){.half,.half.flip-lr{grid-template-columns:1fr 1fr}.half>*{padding:var(--space-7) var(--space-5)}.half>:first-child,.goout .top>*{padding-inline:var(--gutter)}.screens img{border-radius:26px}.screens figure:nth-child(1){margin-top:-42%}.half .map img{object-position:66% 50%}.run{--w:130px;--lead:24px;--r:88px}.run .cur.mute span{display:none}}
 @media (max-width:719px){
-  .goout{margin-top:var(--space-7)}
   .goout .top,.half,.half.flip-lr{grid-template-columns:1fr}
   .goout .top{padding-top:var(--space-7)}.goout .say{margin-top:var(--space-5)}
   /* the screens become a strip you swipe, like on the App Store */
@@ -398,45 +396,342 @@ html:not(.js) .run .again,.rm .run .again{display:none}
   .half>*{padding:var(--space-7) var(--gutter)}
   .half>*+*{border-left:0;border-top:1px solid var(--rule)}
   .half .map{order:0;aspect-ratio:1.12;padding:0}
-  .run{--w:128px;--r:92px;--lead:20px;padding-block:var(--space-6) var(--space-7)}
+  .run{--w:128px;--r:92px;--lead:20px}.half>.run{padding-block:var(--space-6) var(--space-7)}
   .run li b{font-size:24px}.run li span{font-size:15px}
   .run .again{margin-left:0}
   .half .res,.half .say{font-size:17px}
-  #projects .btn{height:44px}
+  #finished .btn{height:44px}
 }
 </style>
 <section class="sec tick" id="projects">
   <h2 class="h2">Projects</h2>
-  <p class="lede">I make most of my stuff with AI agents now. I come up with the idea and the workflow, they write the code, and I review all of it. A few years ago, this would've taken me months.</p>
+  <p class="lede">I make most of my stuff with AI agents now. I come up with the idea and the workflow, they write the code, and I review. A few years ago, this would've taken me months.</p>
   <p class="key" id="build"><span>If the picture is solid, it's real.</span> <span>If it's made of dots, I'm still building it.</span></p>
+</section>
 
-  <article class="band goout" id="go-out">
-    <div class="top">
-      <div>
-        <span class="chip">on the App Store</span>
-        <h3 class="name">Go Out <span>See how busy a place is before you go</span></h3>
+<style>
+/* Enyo. The text scrolls normally and Mars holds still behind its right edge, so nothing is ever cut off in a small window. */
+.mars{--len:1.35;--tall:min(100svh,1080px);border-top:1px solid var(--rule);position:relative}
+.mars-sky{position:relative;height:92vw;height:min(92vw,66svh);overflow:clip}
+#planet{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* without WebGL or script: the same planet as a flat disc of dots */
+.mars-sky::before{content:"";position:absolute;left:50%;top:50%;height:min(100% - 20px,88vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle at 64% 32%,transparent 12%,rgba(12,11,10,.93) 74%),radial-gradient(var(--oxide-bright) 1.7px,transparent 2.3px) 50% 50%/7px 7px}
+.js .mars:not(.flat) .mars-sky::before{display:none}
+.flat #planet{visibility:hidden}
+.mars-text{position:relative;z-index:1;padding:var(--space-5) var(--gutter) 64px;max-width:660px}
+.mars-text .say{color:var(--ink);text-wrap:pretty}
+.mars-text .say+.say{margin-top:var(--space-4);color:var(--ash)}
+/* the progress: a solid disc is finished, the pad with the drone is where I am now, and the rings and lanes made of dots come next */
+.trip{--w:92px;position:relative;margin-top:var(--space-7)}
+.trip ol{display:grid;grid-auto-rows:1fr;padding-left:calc(var(--w) + var(--space-5))}
+.trip li{padding-block:8px;font-size:15.5px;line-height:1.4;color:var(--ash);text-wrap:pretty}
+.trip b{font:400 21px/1.25 var(--font-sans);letter-spacing:-.025em;color:var(--ink)}
+.trip p:first-child{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:11px}
+.trip em{font:500 14px/1 var(--font-sans);letter-spacing:-.005em;transition:color .5s}
+.trip .done em{color:var(--earth)}.trip .now em{color:var(--oxide-bright)}
+.trip .pic{position:absolute;inset:32px auto -32px 0;width:var(--w);pointer-events:none}
+.trip svg{position:absolute;overflow:visible;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.trip .lanes{left:0;top:0;width:100%;height:100%;stroke:var(--border);stroke-dasharray:0 7.5}
+.trip .lanes path{vector-effect:non-scaling-stroke}
+.trip .lanes path:nth-last-child(-n+2){stroke-dashoffset:1.06}   /* so the rings never cut a dot in half */
+.trip .ln{position:absolute;left:50%;top:0;height:calc(20% - 26px);width:2.6px;margin-left:-1.3px;background:var(--oxide-bright);box-shadow:0 0 0 1px var(--void);transform-origin:50% 0}
+.trip .at{left:var(--x,50%);top:var(--y);width:var(--d,28px);height:var(--d,28px);margin:calc(var(--d,28px)/-2);border-radius:50%;background:var(--void);stroke:var(--dust);transition:transform .5s cubic-bezier(.2,1.7,.4,1),opacity .3s}
+.trip .at circle{stroke-dasharray:0 5.6549}
+.trip .at.ok{background:var(--earth);stroke:var(--void);stroke-width:2}
+.trip .at.pad{--d:52px;stroke:var(--oxide-bright)}.trip .pad circle{stroke-dasharray:0 6.597}
+.trip .drone{left:50%;top:20%;width:40px;height:40px;margin:-20px;stroke:var(--oxide-bright)}
+.trip .drone path{stroke-width:1.5}.trip .drone circle{stroke-width:1.5;stroke-dasharray:11.7 4;transform-box:fill-box;transform-origin:center;rotate:var(--a,20deg)}.trip .drone rect{fill:var(--oxide-bright);stroke:none}
+/* only while it plays */
+.js .trip .ln{transform:scaleY(var(--ln,1))}
+.js .trip .drone{transform:translate(var(--dx,0),var(--dy,0)) scale(var(--up,1));opacity:var(--o,1)}
+.js .trip .at.wait{opacity:0;transform:scale(.3)}
+.js .trip em.wait{color:var(--ash)}
+.trip .lit{stroke:var(--oxide-bright);-webkit-mask:linear-gradient(transparent,#000 70%,transparent) 0 var(--s,-200px)/100% 150px no-repeat;mask:linear-gradient(transparent,#000 70%,transparent) 0 var(--s,-200px)/100% 150px no-repeat}
+@media (max-width:820px){.mars-text .btn{height:44px}.trip{margin-bottom:var(--space-6)}}
+@media (max-width:480px){.trip{--w:76px}.trip ol{padding-left:calc(var(--w) + var(--space-4))}}
+@media (max-width:350px){.trip{--w:62px}}
+@media (min-width:1000px){
+  #mars{scroll-margin-top:0}   /* a link lands with Mars whole, just under the menu bar */
+  .mars{display:grid;min-height:calc(var(--len)*var(--tall))}
+  .mars>*{grid-area:1/1;min-width:0}
+  .mars-sky{position:sticky;top:calc((100svh - var(--tall))/2);height:var(--tall)}
+  .mars-sky::before{left:66.25%;top:calc(50% + 28px);height:min(100% - 88px,min(65vw,806px))}
+  .mars-sky::after{content:"";position:absolute;inset:0 auto 0 0;width:58%;background:linear-gradient(90deg,var(--void) 72%,transparent)}
+  .js .mars:not(.flat) .mars-sky::after{display:none}
+  .mars-text{align-self:center;padding-block:var(--space-9);max-width:min(570px,46%)}
+}
+/* a short window, or less motion: Mars scrolls with the text */
+.rm .mars{min-height:0}.rm .mars-sky{position:relative}
+@media (max-height:560px){.mars{min-height:0}.mars-sky{position:relative}}
+@media (max-width:999px) and (max-height:560px){.mars-sky{height:50svh}}   /* so the name shows under it when a link brings you here */
+</style>
+<section class="mars tick" id="mars" aria-labelledby="marsName">
+  <div class="mars-sky" id="marsStage"><canvas id="planet" aria-hidden="true"></canvas></div>
+  <div class="mars-text" id="program">
+    <h2 class="name" id="marsName">Enyo <span>Robots that look after themselves on Mars</span></h2>
+    <p class="say">Mars is 3 to 22 light-minutes from the closest data center. If something breaks up there, nobody's coming to fix it. So the robots have to run on their own, talk to each other, and fix themselves.</p>
+    <p class="say">It's the same problem when you're hiking with no signal, or when the power goes out in your whole city. I want to build things that work in all three.</p>
+    <p class="say">I started this in December 2026, and I turned the plan into a game you can play.</p>
+    <div class="go"><a class="btn btn-primary" href="/mars/">Play the game</a><a class="btn btn-quiet" href="/mars/#plan">Read the plan</a></div>
+    <div class="trip" id="trip">
+      <div class="pic" aria-hidden="true">
+        <svg class="lanes" viewBox="0 0 100 500" preserveAspectRatio="none"><path d="M50 0V100"/><path d="M50 495V100"/><path d="M48.6 492.7C36 472 13 462 13 405V200C13 145 50 155 50 100"/><path d="M51.4 492.7C64 472 87 462 87 405V200C87 145 50 155 50 100"/></svg>
+        <svg class="at pad" style="--y:20%" viewBox="-26 -26 52 52"><circle r="21"/></svg>
+        <i class="ln"></i>
+        <svg class="at ok" style="--y:0%" viewBox="-14 -14 28 28"><path d="M-5.2.4l3.5 3.5L5-3.6"/></svg>
+        <svg class="at" style="--x:13%;--y:40%" viewBox="-14 -14 28 28"><circle r="9"/></svg>
+        <svg class="at" style="--y:60%" viewBox="-14 -14 28 28"><circle r="9"/></svg>
+        <svg class="at" style="--x:87%;--y:80%" viewBox="-14 -14 28 28"><circle r="9"/></svg>
+        <svg class="drone" viewBox="-20 -20 40 40"><path d="M-8-8L8 8M8-8L-8 8"/><circle cx="-8" cy="-8" r="5"/><circle cx="8" cy="-8" r="5"/><circle cx="-8" cy="8" r="5"/><circle cx="8" cy="8" r="5"/><rect x="-3.4" y="-6.5" width="6.8" height="13" rx="3.2"/></svg>
       </div>
-      <div>
-        <p class="say">An iOS app for finding places to go out. You can see how busy places are on a live heatmap, see what your friends are up to, and RSVP. It was my idea, and I built the whole thing.</p>
-        <p class="res">1,000+ venues in 3 cities. I got the ranking query down from 1.8&nbsp;s to 250&nbsp;ms (p95).</p>
-        <p class="go"><a class="btn btn-primary" href="https://apps.apple.com/ca/app/go-out-app/id6778612359" target="_blank" rel="noopener">Get it on the App Store</a> <a class="btn btn-quiet" href="https://www.gooutapp.site/" target="_blank" rel="noopener">See the site</a></p>
-        <p class="stack">TypeScript, React Native, Supabase, Mapbox, Puppeteer</p>
+      <ol role="list" aria-label="Progress on Enyo">
+        <li class="done"><p><b>The game</b> <em>Playable now</em></p><p>Find ice with a drone, a few radios and a rover.</p></li>
+        <li class="now"><p><b>Jamlog</b> <em>Building now</em></p><p>A pipeline for drone flight logs.</p></li>
+        <li><p><b>Scout</b> <em>Next</em></p><p>A drone that explores by itself.</p></li>
+        <li><p><b>Mesh</b> <em>After Scout</em></p><p>Robots that talk to each other with no server.</p></li>
+        <li><p><b>Vision</b> <em>After Mesh</em></p><p>A map made from what the robots see.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+/* The game: a bright window into Mars in an otherwise dark page. The lens shows the same view as the robots' map. */
+.game{position:relative;border-top:1px solid var(--rule)}
+.lens{--x:55%;--y:47%;--r:120px;position:relative;display:block;height:560px;height:clamp(360px,calc(100svh - var(--nav) - 160px),600px);overflow:clip;background:#d98f68;touch-action:pan-y;-webkit-touch-callout:none}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none}
+.lens .lens-map{position:absolute;inset:0;clip-path:circle(var(--r) at var(--x) var(--y))}
+.lens i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;border:2px solid var(--ink);pointer-events:none}
+.lens-tag,.lens-far{position:absolute;pointer-events:none;border-radius:var(--radius-lg)}
+.lens-tag{right:var(--gutter);bottom:var(--space-5);padding:11px 14px;background:var(--ink);color:#2a120a;font:500 14px/1.2 var(--font-sans);letter-spacing:-.01em}
+.lens-far{left:var(--gutter);max-width:calc(100% - 2*var(--gutter));top:var(--space-5);padding:9px 12px;background:var(--void);color:var(--ink)}
+.lens-go{position:absolute;left:var(--x);top:min(var(--y) + var(--r)*.6,100% - 92px);translate:-50% -50%;padding:9px 12px;border-radius:var(--radius-md);background:var(--oxide);color:var(--void);font:500 13px/1 var(--font-sans);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.lens:focus-visible .lens-go{opacity:1}
+@media (hover:hover){.lens:hover .lens-go{opacity:1}}
+.lens:focus-visible{outline:0}
+.lens:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--void),inset 0 0 0 6px var(--ink);pointer-events:none}
+.game-cap{display:grid;grid-template-columns:5fr 7fr;gap:var(--space-3) 0;padding:var(--space-6) 0 var(--space-7)}
+.game-cap>*{padding-inline:var(--gutter)}
+.game-cap h3{font:400 20px/1.4 var(--font-sans);letter-spacing:-.02em}
+.game-cap p{font-size:16px;line-height:1.55;color:var(--ash);text-wrap:pretty}
+@media (max-width:820px){.lens{--r:88px}.game-cap{grid-template-columns:minmax(0,1fr);padding-block:var(--space-5) var(--space-7)}}
+@media (max-width:560px){.lens{height:auto;aspect-ratio:13/15}.lens-tag{right:auto;left:var(--gutter);bottom:var(--space-4)}.lens-far{top:var(--space-4)}}
+</style>
+<section class="game tick" id="game" aria-label="The game">
+  <a class="lens" id="lens" href="/mars/" draggable="false" aria-label="Play the game. A small base on Mars with a drone, a rover and three radio relays in front of layered cliffs.">
+    <picture><source media="(max-width:560px)" srcset="/mars/world-phone.webp"><img src="/mars/world.webp" width="2160" height="990" alt="" draggable="false" loading="lazy" decoding="async"></picture>
+    <picture class="lens-map"><source media="(max-width:560px)" srcset="/mars/map-phone.webp"><img src="/mars/map.webp" width="2160" height="990" alt="" draggable="false" loading="lazy" decoding="async"></picture>
+    <i></i><b class="lens-go">Play the game</b>
+    <span class="lens-far mono" id="far">Earth is 3 to 22 light-minutes away</span>
+    <span class="lens-tag">Inside the circle is what the robots see</span>
+  </a>
+  <div class="game-cap">
+    <h3>Here's a preview of the idea</h3>
+    <p>You land on Mars with a drone, a few radios and a rover. Ask Earth for help, then find ice and bring it home before the answer gets back.</p>
+  </div>
+</section>
+
+<style>
+/* HIYP. A shirt drawn in dots that turns with the scroll: one full turn, three steps. */
+.flip{position:relative;border-top:1px solid var(--rule)}
+.flip .pin{--len:2.3}
+.js:not(.rm) #hiyp{scroll-margin-top:0}   /* the scene already leaves room for the menu bar */
+.flip .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);column-gap:var(--space-7);padding:var(--nav) var(--gutter) 0}
+/* on a very tall screen the scene stops at 1080px, like the hero and Mars, and stays in the middle */
+@media (min-width:821px) and (min-height:1081px){.js:not(.rm) .flip .pin>.stage{top:calc(50svh - 540px);height:1080px}}
+.flip-copy{align-self:center;padding-block:var(--space-5)}
+.flip .name span{font-size:clamp(23px,min(2.2vw,3.7vh),31px);line-height:1.16;letter-spacing:-.025em;color:var(--ink);max-width:none}
+.flip .lede{font-size:17px;margin-top:20px;max-width:33em;text-wrap:pretty}
+.steps{margin-top:28px;border-bottom:1px solid var(--rule)}
+/* the line over the open step fills as you scroll through it */
+.steps li{background:linear-gradient(var(--oxide-bright),var(--oxide-bright)) 0 0/calc(var(--k,0)*100%) 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 0/100% 1px no-repeat}
+.step{display:grid;grid-template-columns:88px 1fr;gap:var(--space-4);width:100%;padding:14px 0;border:0;background:none;color:var(--ash);font:inherit;text-align:left;transition:color .3s}
+button.step{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.step b{font:500 17px/1.4 var(--font-sans);letter-spacing:-.01em;transition:color .3s}
+.step span{font-size:15px;line-height:1.5}
+button.step:hover b,.step[aria-current] b{color:var(--ink)}
+.step[aria-current] span{color:#cfc9c1}
+.fig{display:flex;flex-direction:column;justify-content:center;min-height:0;padding-block:var(--space-4)}
+.rig{position:relative;flex:0 1 auto;min-height:0;aspect-ratio:1/1.02}
+/* the drawing may spill past its box, up to the frame line, so nothing is cut off hard */
+#shirt{position:absolute;left:-44px;top:-72px;width:calc(100% + 44px + var(--gutter));height:calc(100% + 100px);touch-action:pan-y;cursor:grab}
+#shirt:active{cursor:grabbing}
+.rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fig-t{position:relative;text-align:center;margin-top:24px}
+.parts{display:grid}
+.parts span{grid-area:1/1;text-wrap:balance;align-self:end;color:var(--ink);opacity:0;transition:opacity .3s}
+.parts .on{opacity:1}
+/* no motion or no script: a still shirt, every step open, every part listed */
+.rm .parts span,html:not(.js) .parts span{grid-area:auto;opacity:1}
+.rm .parts,html:not(.js) .parts{gap:5px}
+.rm .step,html:not(.js) .step{color:#cfc9c1}.rm .step b,html:not(.js) .step b{color:var(--ink)}
+.rm .flip .stage,html:not(.js) .flip .stage{padding-block:var(--space-8)}
+.rm .rig,html:not(.js) .rig{min-height:440px}
+html:not(.js) #shirt{display:none}
+.flip-note{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:var(--space-4) var(--space-7);padding:36px var(--gutter) 40px;border-top:1px solid var(--rule)}
+.flip-note q{quotes:"\201c" "\201d";font-size:22px;line-height:1.4;letter-spacing:-.015em;max-width:32em;text-wrap:pretty}
+.flip-note a{font-size:15px;white-space:nowrap}
+@media (min-width:821px) and (max-height:700px){
+  .js:not(.rm) .flip-copy{padding-block:0}
+  .js:not(.rm) .flip .name{font-size:clamp(38px,min(4.4vw,7vh),60px)}.js:not(.rm) .flip .name span{margin-top:10px}
+  .js:not(.rm) .flip .lede{margin-top:12px;font-size:16px;line-height:1.5}
+  .js:not(.rm) .steps{margin-top:16px}.js:not(.rm) .step{padding-block:9px}.js:not(.rm) .step span{font-size:14px}
+  .js:not(.rm) .fig-t{margin-top:12px}
+}
+@media (max-width:820px){
+  .flip .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding:calc(var(--nav) + 14px) var(--gutter) 18px}
+  .flip-copy,.fig{display:contents}
+  .flip-head{grid-row:1}
+  .rig{grid-row:2;min-height:120px;margin-block:4px;aspect-ratio:auto}
+  #shirt{left:calc(-1*var(--gutter));top:-6px;width:calc(100% + 2*var(--gutter));height:calc(100% + 12px)}
+  .fig-t{grid-row:3;text-align:left;margin-top:0}
+  .steps{grid-row:4}
+  .flip .name span{margin-top:10px;font-size:clamp(23px,3.6vw,30px)}.flip .lede{margin-top:12px;font-size:16px;line-height:1.5;text-wrap:balance}
+  .parts{min-height:18px}
+  /* three steps side by side, the line on top shows which one is open */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--space-5);margin-top:14px;border-bottom:0;position:relative}
+  .step{display:block;padding:11px 0}
+  .step span{display:block;margin-top:4px;font-size:14px;line-height:1.45}
+  .flip-note{grid-template-columns:auto 1fr;gap:6px var(--space-5);padding-block:30px 24px}
+  .flip-note q{grid-column:1/-1;order:-1;font-size:20px}
+  .flip-note a{justify-self:start;padding-block:11px}
+}
+@media (min-width:641px) and (max-width:820px){.js:not(.rm) .steps li:last-child span{padding-right:56px}}   /* keeps clear of the menu button */
+@media (max-width:640px){
+  /* on a phone they become tabs, and only the open one shows its text */
+  .js:not(.rm) .steps{column-gap:0;padding-bottom:86px}
+  .js:not(.rm) .step b{line-height:22px}
+  .js:not(.rm) .step span{position:absolute;left:0;right:64px;top:45px;margin:0;opacity:0;transition:opacity .3s;pointer-events:none}
+  .js:not(.rm) .step[aria-current] span{opacity:1}
+  .rm .steps,html:not(.js) .steps{grid-template-columns:1fr}
+  .rm .rig,html:not(.js) .rig{min-height:300px}
+  .flip .lede{font-size:15px}
+}
+/* what a phone shows with its address bar open */
+@media (max-width:640px) and (max-height:760px){
+  .js:not(.rm) .flip .stage{padding-top:calc(var(--nav) + 10px);padding-bottom:10px}
+  .js:not(.rm) .flip .name{font-size:34px}.js:not(.rm) .flip .name span{margin-top:7px;font-size:min(21px,5.6vw)}
+  .js:not(.rm) .flip .lede{margin-top:8px;font-size:14px;line-height:1.42}
+  .js:not(.rm) .rig{min-height:80px;margin-block:2px 6px}
+  .js:not(.rm) .steps{margin-top:8px;padding-bottom:84px}
+  .js:not(.rm) .step span{top:43px;line-height:1.4}
+}
+/* too short to pin: the page scrolls as usual, and beside the text the shirt stays in view */
+@media (max-height:560px),(max-width:640px) and (max-height:600px){
+  .js:not(.rm) .flip .pin{height:auto}
+  .js:not(.rm) .flip .pin>.stage{position:relative;height:auto;padding-bottom:28px}
+}
+@media (max-width:820px) and (max-height:560px),(max-width:640px) and (max-height:600px){.js:not(.rm) .rig{height:min(300px,80vw)}}
+@media (min-width:821px) and (max-height:560px){
+  .js:not(.rm) .flip-copy{padding-block:28px}
+  .js:not(.rm) .fig{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));align-self:start;padding-block:10px}
+}
+</style>
+<section class="flip tick" id="hiyp">
+  <div class="pin" id="hiypPin">
+    <div class="stage">
+      <div class="flip-copy">
+        <div class="flip-head">
+          <h2 class="name">HIYP <span>I nearly died hiking in Switzerland, so I'm building a shirt.</span></h2>
+          <p class="lede">HIYP (say "hip") has AI built in and helps you survive with no signal. It's my capstone project. I pitched it, found three teammates, and now we're building it.</p>
+        </div>
+        <ol class="steps" id="steps">
+          <li><div class="step"><b>Sense</b> <span>An ESP32-S3 reads your heart rate, your blood oxygen, and the temperature, pressure and humidity around you. It has a microphone too.</span></div></li>
+          <li><div class="step"><b>Infer</b> <span>A Radxa Rock 5B+ runs the AI model on the device, so your data never leaves it.</span></div></li>
+          <li><div class="step"><b>Advise</b> <span>Ask it a question out loud, and it answers from a survival knowledge base we're putting together.</span></div></li>
+        </ol>
+      </div>
+      <div class="fig">
+        <div class="rig" id="rig"><canvas id="shirt" role="img" aria-label="A T-shirt drawn in dots"></canvas><noscript><img src="/img/hiyp-shirt.webp" width="800" height="816" alt="A T-shirt drawn in dots" loading="lazy"></noscript></div>
+        <div class="fig-t">
+          <p class="parts mono" id="parts"><span class="on">MAX30102 for pulse and SpO2, BME280&nbsp;for&nbsp;the&nbsp;air, INMP441&nbsp;microphone</span> <span>Radxa&nbsp;Rock&nbsp;5B+ runs&nbsp;the&nbsp;model, no&nbsp;internet&nbsp;needed</span> <span>It answers out loud</span></p>
+        </div>
       </div>
     </div>
-    <div class="real screens" id="screens">
-      <figure><img src="/img/go-out-home.webp" width="640" height="1308" loading="lazy" decoding="async" alt="Go Out's home screen: the Toronto skyline, friends going out, and recommended places like Bar Maaya."></figure>
-      <figure><img src="/img/go-out-map.webp" width="640" height="1308" loading="lazy" decoding="async" alt="Go Out's map of downtown Toronto, with venues marked around King Street West."></figure>
-      <figure><img src="/img/go-out-venue.webp" width="640" height="1196" loading="lazy" decoding="async" alt="A venue in Go Out: Isabelle's, marked quiet right now, with buttons to go tonight or make a plan."></figure>
+  </div>
+  <div class="flip-note">
+    <time class="mono" datetime="2026-01-04">January 4, 2026</time>
+    <q>Maybe I could pack a model (or multiple) into a small device and use it as a wearable assistant.</q>
+    <a href="/notes/2026-01-04/">Read the note</a>
+  </div>
+</section>
+
+<style>
+/* The offline band. It stays hidden, with no gap, until the page is really saved on this device. */
+.ofl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-block:0;min-height:348px}
+.ofl[hidden]{display:none}
+.ofl-text{padding-block:var(--space-8);position:relative}
+.ofl-say{font:400 clamp(26px,2.5vw,34px)/1.18 var(--font-sans);letter-spacing:-.025em;text-wrap:balance}
+.ofl-say span{display:block;color:var(--ash)}
+.ofl-kept{margin-top:var(--space-4)}
+.ofl .btn{margin-top:var(--space-5)}
+.ofl .btn[hidden]{display:inline-flex;visibility:hidden}
+.ofl canvas{position:absolute;right:0;top:0;width:54%;height:100%;pointer-events:none}
+/* The line that explains what you are looking at when the landscape turns into Mars. A second row under the nav, or a card by the thumb on phones. */
+.ofl-bar{position:fixed;z-index:49;top:var(--nav);left:0;right:0;background:var(--void);border-bottom:1px solid var(--rule);transform:translateY(-101%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.ofl-bar.in{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.ofl-bar>div{max-width:var(--frame);min-height:48px;margin:0 auto;padding:0 var(--gutter);border-inline:1px solid var(--rule);display:flex;align-items:center;gap:var(--space-5);font-size:15px;line-height:1.4}
+.ofl-bar p{text-wrap:pretty}
+.ofl-bar button{margin-left:auto;flex:none;height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;cursor:pointer}
+.ofl-bar button:hover{text-decoration-color:var(--oxide)}
+.ofl-bar button[hidden]{display:none}
+.ofl-bar i{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--oxide);transform-origin:0 50%;transform:scaleX(0)}
+.ofl-bar.play i{animation:oflTime var(--for) linear}
+@keyframes oflTime{from{transform:none}}
+/* A curtain of dots closes and opens again while the page jumps to the top and back. */
+.ofl-veil{position:fixed;inset:0;z-index:48;pointer-events:none;visibility:hidden;--o:0%;background:radial-gradient(circle closest-side,var(--void) var(--o),transparent calc(var(--o) + 4%)) 0 0/9px 9px;transition:--o .6s cubic-bezier(.3,0,.3,1),visibility 0s .6s}
+.ofl-veil.in{visibility:visible;--o:150%;transition:--o .32s cubic-bezier(.4,0,.6,1)}
+@media (max-width:820px){
+  .ofl .btn{height:44px}
+  .ofl-bar{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;right:88px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transform:translateY(calc(100% + 40px))}
+  .ofl-bar>div{border:0;min-height:56px;padding:6px 14px}
+  .ofl-bar i{bottom:0}
+}
+@media (max-width:640px){
+  .ofl{grid-template-columns:minmax(0,1fr);min-height:0}
+  .ofl-text{padding-block:228px 56px}
+  .ofl-say{font-size:clamp(21px,6.6vw,26px)}
+  .ofl-kept{min-height:3em}   /* the list of what's saved grows to two lines */
+  .ofl canvas{width:100%;height:212px}
+  .ofl-bar>div{padding-block:10px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+  .ofl-bar button{margin:0}
+}
+</style>
+<div id="offline">
+  <aside class="sec ofl tick" aria-label="This page works offline" hidden>
+    <div class="ofl-text">
+      <p class="ofl-say">This page works offline too. <span>Turn your wifi off and reload it.</span></p>
+      <p class="mono ofl-kept"></p>
+      <button class="btn btn-quiet" type="button">I can't, just show me</button>
     </div>
+    <canvas aria-hidden="true"></canvas>
+  </aside>
+  <script>/* Already saved in this visit: the band is there from the start, so a reload or the back button returns to the same place. */
+  (b=>{try{const s=sessionStorage.said;if(s&&navigator.serviceWorker.controller){b.querySelector('.ofl-kept').textContent=s;b.hidden=false}}catch(_){}})(document.querySelector('.ofl'))</script>
+  <div class="ofl-bar"><div><p></p><button type="button" hidden></button></div><i></i></div>
+  <div class="ofl-veil" aria-hidden="true"></div>
+  <span class="sr" role="status"></span>
+</div>
+
+<section class="sec tick" id="finished" aria-label="Finished projects">
+  <article class="band half flip-lr" id="wartime">
+    <div>
+      <h2 class="name">The Wartime Report <span>A news site that AI agents write</span></h2>
+      <p class="say">A daily report on the 2026 Iran war, researched and drafted by AI agents. It only goes out if it links its sources, the links work, and it isn't a repeat of the day before.</p>
+      <p class="res">It peaked at 3,500 visitors, and I cut the context usage and API costs by 50%.</p>
+      <p class="go"><a class="btn btn-quiet" href="https://thewartimereport.com" target="_blank" rel="noopener">Read today's report</a></p>
+      <p class="stack">Python, Claude, OpenClaw</p>
+    </div>
+    <div class="real map"><img src="/img/wartime-strait.webp" width="1400" height="1250" loading="lazy" decoding="async" alt="A map from The Wartime Report: Iran, the Gulf of Oman, and the Strait of Hormuz circled between them."></div>
   </article>
 
   <article class="band half" id="ai">
     <div>
-      <span class="chip">used at Flipp</span>
-      <h3 class="name">A coding agent my whole team ended up using <span>Turn a ticket into a pull request</span></h3>
-      <p class="say">It's eight Claude Code skills that take a Jira ticket and turn it into a pull request that's ready for review. It uses MCP to look up context, subagents to split up the work, and hooks to check itself.</p>
-      <p class="res">All 12 engineers on my team started using it. Our sprint velocity went up 20% in the first month.</p>
-      <p class="say also">I taught the team how to use it, gave a talk at U&nbsp;of&nbsp;T on how I use AI and how I built my Claude Code skills, and built an MCP server that connects Claude Code to Databricks.</p>
+      <h2 class="name">A coding agent my whole team used <span>Turn a ticket into a pull request</span></h2>
+      <p class="say">Eight Claude Code skills that turn a Jira ticket into a pull request, ready for review. MCP looks up the context, subagents split the work, and hooks&nbsp;check&nbsp;it.</p>
+      <p class="res">All 12 engineers on my team started using it, and our sprint velocity went up 20% in the first month.</p>
+      <p class="say also">I taught the team how to use it, gave a talk at U&nbsp;of&nbsp;T about how I built it, and made an MCP server that connects Claude Code to Databricks.</p>
     </div>
     <div class="run" id="run">
       <div class="plot">
@@ -457,7 +752,7 @@ html:not(.js) .run .again,.rm .run .again{display:none}
           <li><b>Ticket</b><span>comes in from Jira</span></li>
           <li><b>Context</b><span>looked up over MCP</span></li>
           <li><b>Build</b><span>split between subagents</span></li>
-          <li><b>Check</b><span>hooks check it</span></li>
+          <li><b>Check</b><span>done by hooks</span></li>
           <li><b>Pull request</b><span>ready for a person to review</span></li>
         </ol>
       </div>
@@ -465,16 +760,23 @@ html:not(.js) .run .again,.rm .run .again{display:none}
     </div>
   </article>
 
-  <article class="band half flip-lr" id="wartime">
-    <div>
-      <span class="chip">live</span>
-      <h3 class="name">The Wartime Report <span>A news site that AI agents write</span></h3>
-      <p class="say">A daily report on the 2026 Iran war. AI agents research and draft it. A report can't go out unless it links its sources, the links work, and it isn't a repeat of the day before.</p>
-      <p class="res">It peaked at 3,500 visitors. I also got the context usage and API costs down by 50%.</p>
-      <p class="go"><a class="btn btn-quiet" href="https://thewartimereport.com" target="_blank" rel="noopener">Read today's report</a></p>
-      <p class="stack">Python, Claude, OpenClaw</p>
+  <article class="band goout" id="go-out">
+    <div class="top">
+      <div>
+        <h2 class="name">Go Out <span>See how busy a place is before you go</span></h2>
+      </div>
+      <div>
+        <p class="say">An iOS app for finding places to go out. See how busy places are on a live heatmap, see what your friends are up to, and RSVP. It was my idea, and I built the whole thing.</p>
+        <p class="res">1,000+ venues in 3 cities. I got the ranking query down from 1.8&nbsp;s to 250&nbsp;ms (p95).</p>
+        <p class="go"><a class="btn btn-primary" href="https://apps.apple.com/ca/app/go-out-app/id6778612359" target="_blank" rel="noopener">Get it on the App Store</a> <a class="btn btn-quiet" href="https://www.gooutapp.site/" target="_blank" rel="noopener">See the site</a></p>
+        <p class="stack">TypeScript, React Native, Supabase, Mapbox, Puppeteer</p>
+      </div>
     </div>
-    <div class="real map"><img src="/img/wartime-strait.webp" width="1400" height="1250" loading="lazy" decoding="async" alt="A map from The Wartime Report: Iran, the Gulf of Oman, and the Strait of Hormuz circled between them."></div>
+    <div class="real screens" id="screens" role="group" aria-label="Screenshots of Go Out">
+      <figure><img src="/img/go-out-home.webp" width="640" height="1308" loading="lazy" decoding="async" alt="Go Out's home screen: the Toronto skyline, friends going out, and recommended places like Bar Maaya."></figure>
+      <figure><img src="/img/go-out-map.webp" width="640" height="1308" loading="lazy" decoding="async" alt="Go Out's map of downtown Toronto, with venues marked around King Street West."></figure>
+      <figure><img src="/img/go-out-venue.webp" width="640" height="1196" loading="lazy" decoding="async" alt="A venue in Go Out: Isabelle's, marked quiet right now, with buttons to go tonight or make a plan."></figure>
+    </div>
   </article>
 </section>
 
@@ -520,7 +822,7 @@ html:not(.js) .run .again,.rm .run .again{display:none}
 </style>
 <section class="sec tick" id="experience">
   <h2 class="h2">Experience</h2>
-  <p class="lede">I've done two data engineering jobs while finishing my degree.</p>
+  <p class="lede">I've had two data engineering jobs while finishing my degree.</p>
   <div class="xp">
     <div class="months real" aria-hidden="true">
       <!-- x is months since January 2023. The degree starts before that, so its dots come in from the left. -->
@@ -533,306 +835,31 @@ html:not(.js) .run .again,.rm .run .again{display:none}
     <article class="job-row">
       <div><h3>Data Engineer, <span>Flipp</span></h3><p class="mono">Data Enablement Team, Toronto. <span>May 2025 to Sep 2026.</span></p></div>
       <ul>
-        <li><b aria-hidden="true">$16k</b><p>Led the Databricks runtime migration and moved streams to nightly batch. This saved $16k a month in compute and cut runtimes&nbsp;by&nbsp;33%.</p></li>
-        <li><b aria-hidden="true">2 PB+</b><p>Built batch and Kafka streaming pipelines that process 2 PB+ a month, used for analytics, billing and AI across 6,000+ businesses.</p></li>
-        <li><b aria-hidden="true">100+</b><p>Designed a Delta Lake model (bronze, silver, gold) with 100+ tables, used by 8+&nbsp;teams and 20+ dashboards.</p></li>
-        <li><b aria-hidden="true">5</b><p>Rebuilt the geocodes pipeline and its Airflow DAG so it runs daily, which supported the expansion into 5 new countries.</p></li>
+        <li><b aria-hidden="true">$16k</b><p>I led the Databricks runtime migration and moved streams to nightly batch. That saved $16k a month in compute and cut runtimes&nbsp;by&nbsp;33%.</p></li>
+        <li><b aria-hidden="true">2 PB+</b><p>I built batch and Kafka streaming pipelines that process 2 PB+ a month. They're used for analytics, billing and AI across 6,000+ businesses.</p></li>
+        <li><b aria-hidden="true">100+</b><p>I designed a Delta Lake model (bronze, silver, gold) with 100+ tables. It's used by 8+&nbsp;teams and 20+ dashboards.</p></li>
+        <li><b aria-hidden="true">5</b><p>I rebuilt the geocodes pipeline and its Airflow DAG so it runs daily. That helped us expand into 5 new countries.</p></li>
       </ul>
     </article>
     <article class="job-row">
       <div><h3>Data Engineering Intern, <span>Westlake Pipe and Fittings</span></h3><p class="mono">Internal Platforms, Toronto. <span>Jan to Aug 2024.</span></p></div>
       <ul>
-        <li><b aria-hidden="true">85%</b><p>Built an SOP training system for 300+ employees, which cut onboarding&nbsp;time by&nbsp;85%.</p></li>
-        <li><p>It runs on Python ETL jobs I wrote that pull messy SOP data out of CSVs and PDFs every day and load it into MySQL.</p></li>
+        <li><b aria-hidden="true">85%</b><p>I built an SOP training system for 300+ employees. It cut onboarding&nbsp;time by&nbsp;85%.</p></li>
+        <li><p>I wrote the Python ETL jobs behind it. They pull messy SOP data out of CSVs and PDFs every day and load it into MySQL.</p></li>
       </ul>
     </article>
     <article class="job-row">
       <div><h3>BASc, <span>Computer Engineering</span></h3><p class="mono">University of Toronto. <span>2022 to April 2027.</span></p></div>
       <ul>
-        <li><p>President of the ECE Club, after four straight years of club roles.</p></li>
-        <li><p>Did the PEY Co-op, and took courses in databases, distributed computing, operating systems, computer security and networks.</p></li>
+        <li><p>I'm president of the ECE Club, after four straight years of club roles.</p></li>
+        <li><p>I did the PEY Co-op, and took courses in databases, distributed computing, operating systems, computer security and networks.</p></li>
       </ul>
     </article>
   </div>
 </section>
 
 <style>
-/* HIYP. A shirt drawn in dots that turns with the scroll: one full turn, three steps. */
-.flip{position:relative;border-top:1px solid var(--rule)}
-.flip .pin{--len:2.3}
-.js:not(.rm) #hiyp{scroll-margin-top:0}   /* the scene already leaves room for the menu bar */
-.flip .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);column-gap:var(--space-7);padding:var(--nav) var(--gutter) 0}
-/* on a very tall screen the scene stops at 1080px, like the hero and Mars, and stays in the middle */
-@media (min-width:821px) and (min-height:1081px){.js:not(.rm) .flip .pin>.stage{top:calc(50svh - 540px);height:1080px}}
-.flip-copy{align-self:center;padding-block:var(--space-5)}
-.flip .h2{font-size:clamp(34px,min(4.4vw,7vh),52px);margin-top:14px}
-.flip .lede{font-size:17px;margin-top:20px;max-width:33em}
-.steps{margin-top:28px;border-bottom:1px solid var(--rule)}
-/* the line over the open step fills as you scroll through it */
-.steps li{background:linear-gradient(var(--oxide-bright),var(--oxide-bright)) 0 0/calc(var(--k,0)*100%) 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 0/100% 1px no-repeat}
-.step{display:grid;grid-template-columns:88px 1fr;gap:var(--space-4);width:100%;padding:14px 0;border:0;background:none;color:var(--ash);font:inherit;text-align:left;transition:color .3s}
-button.step{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.step b{font:500 17px/1.4 var(--font-sans);letter-spacing:-.01em;transition:color .3s}
-.step span{font-size:15px;line-height:1.5}
-button.step:hover b,.step[aria-current] b{color:var(--ink)}
-.step[aria-current] span{color:#cfc9c1}
-.fig{display:flex;flex-direction:column;justify-content:center;min-height:0;padding-block:var(--space-4)}
-.rig{position:relative;flex:0 1 auto;min-height:0;aspect-ratio:1/1.02}
-/* the drawing may spill past its box, up to the frame line, so nothing is cut off hard */
-#shirt{position:absolute;left:-44px;top:-72px;width:calc(100% + 44px + var(--gutter));height:calc(100% + 100px);touch-action:pan-y;cursor:grab}
-#shirt:active{cursor:grabbing}
-.rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.fig-t{position:relative;text-align:center;margin-top:24px}
-.parts{display:grid}
-.parts span{grid-area:1/1;text-wrap:balance;align-self:end;color:var(--ink);opacity:0;transition:opacity .3s}
-.parts .on{opacity:1}
-.drawn{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ash)}
-/* no motion or no script: a still shirt, every step open, every part listed */
-.rm .parts span,html:not(.js) .parts span{grid-area:auto;opacity:1}
-.rm .parts,html:not(.js) .parts{gap:5px}.rm .drawn,html:not(.js) .drawn{margin-top:10px}
-.rm .step,html:not(.js) .step{color:#cfc9c1}.rm .step b,html:not(.js) .step b{color:var(--ink)}
-.rm .flip .stage,html:not(.js) .flip .stage{padding-block:var(--space-8)}
-.rm .rig,html:not(.js) .rig{min-height:440px}
-html:not(.js) #shirt{display:none}
-.flip-note{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:var(--space-4) var(--space-7);padding:36px var(--gutter) 40px;border-top:1px solid var(--rule)}
-.flip-note q{quotes:"\201c" "\201d";font-size:22px;line-height:1.4;letter-spacing:-.015em;max-width:32em;text-wrap:pretty}
-.flip-note a{font-size:15px;white-space:nowrap}
-@media (min-width:821px) and (max-height:700px){
-  .js:not(.rm) .flip-copy{padding-block:0}
-  .js:not(.rm) .flip .h2{font-size:clamp(34px,min(4.4vw,6.6vh),52px);margin-top:8px}
-  .js:not(.rm) .flip .lede{margin-top:12px;font-size:16px;line-height:1.5}
-  .js:not(.rm) .steps{margin-top:16px}.js:not(.rm) .step{padding-block:9px}.js:not(.rm) .step span{font-size:14px}
-  .js:not(.rm) .fig-t{margin-top:12px}
-}
-@media (max-width:820px){
-  .flip .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding:calc(var(--nav) + 14px) var(--gutter) 18px}
-  .flip-copy,.fig{display:contents}
-  .flip-head{grid-row:1}
-  .rig{grid-row:2;min-height:120px;margin-block:4px;aspect-ratio:auto}
-  #shirt{left:calc(-1*var(--gutter));top:-6px;width:calc(100% + 2*var(--gutter));height:calc(100% + 12px)}
-  .fig-t{grid-row:3;text-align:left;margin-top:0}
-  .steps{grid-row:4}
-  .flip .h2{margin-top:10px;font-size:clamp(34px,5.4vw,44px)}.flip .lede{margin-top:10px;font-size:16px;line-height:1.5}
-  .parts{min-height:18px}
-  .drawn{margin-top:2px;font-size:13px}
-  /* three steps side by side, the line on top shows which one is open */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--space-5);margin-top:14px;border-bottom:0;position:relative}
-  .step{display:block;padding:11px 0}
-  .step span{display:block;margin-top:4px;font-size:14px;line-height:1.45}
-  .flip-note{grid-template-columns:1fr;gap:10px;padding-block:28px 30px}
-  .flip-note q{font-size:20px}
-  .flip-note a{justify-self:start;padding-block:11px;margin-block:-4px}
-}
-@media (max-width:640px){
-  /* on a phone they become tabs, and only the open one shows its text */
-  .js:not(.rm) .steps{column-gap:0;padding-bottom:86px}
-  .js:not(.rm) .step b{line-height:22px}
-  .js:not(.rm) .step span{position:absolute;left:0;right:64px;top:45px;margin:0;opacity:0;transition:opacity .3s;pointer-events:none}
-  .js:not(.rm) .step[aria-current] span{opacity:1}
-  .rm .steps,html:not(.js) .steps{grid-template-columns:1fr}
-  .rm .rig,html:not(.js) .rig{min-height:300px}
-  .flip .lede{font-size:15px}
-  .flip .chip{letter-spacing:-.035em}
-}
-/* what a phone shows with its address bar open */
-@media (max-width:640px) and (max-height:760px){
-  .js:not(.rm) .flip .stage{padding-top:calc(var(--nav) + 10px);padding-bottom:10px}
-  .js:not(.rm) .flip .h2{margin-top:6px;font-size:min(30px,7.8vw)}
-  .js:not(.rm) .flip .lede{margin-top:7px;font-size:14px;line-height:1.42}
-  .js:not(.rm) .rig{min-height:80px;margin-block:2px 6px}
-  .js:not(.rm) .steps{margin-top:8px;padding-bottom:84px}
-  .js:not(.rm) .step span{top:43px;line-height:1.4}
-}
-/* too short to pin: the page scrolls as usual, and beside the text the shirt stays in view */
-@media (max-height:560px),(max-width:640px) and (max-height:600px){
-  .js:not(.rm) .flip .pin{height:auto}
-  .js:not(.rm) .flip .pin>.stage{position:relative;height:auto;padding-bottom:28px}
-}
-@media (max-width:820px) and (max-height:560px),(max-width:640px) and (max-height:600px){.js:not(.rm) .rig{height:min(300px,80vw)}}
-@media (min-width:821px) and (max-height:560px){
-  .js:not(.rm) .flip-copy{padding-block:28px}
-  .js:not(.rm) .fig{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));align-self:start;padding-block:10px}
-}
-</style>
-<section class="flip tick" id="hiyp">
-  <div class="pin" id="hiypPin">
-    <div class="stage">
-      <div class="flip-copy">
-        <div class="flip-head">
-          <span class="chip building">HIYP, building, capstone 2026 to 2027</span>
-          <h2 class="h2">I nearly died hiking in Switzerland, so I'm building a shirt.</h2>
-          <p class="lede">HIYP is my capstone project. It's a shirt with AI built into it that helps you survive when you have no signal. I pitched it, found three teammates, and now we're building it. It's pronounced "hip".</p>
-        </div>
-        <ol class="steps" id="steps">
-          <li><div class="step"><b>Sense</b> <span>An ESP32-S3 reads your heart rate and blood oxygen, plus the temperature, pressure and humidity around you. There's also a microphone.</span></div></li>
-          <li><div class="step"><b>Infer</b> <span>A Radxa Rock 5B+ runs the AI model right on the device, so none of your data gets sent anywhere.</span></div></li>
-          <li><div class="step"><b>Advise</b> <span>You ask it a question out loud, and it answers using a survival knowledge base we're putting together.</span></div></li>
-        </ol>
-      </div>
-      <div class="fig">
-        <div class="rig" id="rig"><canvas id="shirt" role="img" aria-label="A T-shirt drawn in dots"></canvas><noscript><img src="/img/hiyp-shirt.webp" width="800" height="816" alt="A T-shirt drawn in dots" loading="lazy"></noscript></div>
-        <div class="fig-t">
-          <p class="parts mono" id="parts"><span class="on">MAX30102 pulse and SpO2, BME280 air, INMP441 microphone</span> <span>Radxa Rock 5B+, on-device model, no internet needed</span> <span>answers out loud</span></p>
-          <p class="drawn">This is a drawing. We're still building the real one.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="flip-note">
-    <time class="mono" datetime="2026-01-04">January 4, 2026</time>
-    <q>Maybe I could pack a model (or multiple) into a small device and use it as a wearable assistant.</q>
-    <a href="/notes/2026-01-04/">Read the note</a>
-  </div>
-</section>
-
-<style>
-/* Enyo. The text scrolls normally and Mars holds still behind its right edge, so nothing is ever cut off in a small window. */
-.mars{--len:1.35;--tall:min(100svh,1080px);border-top:1px solid var(--rule);position:relative}
-.mars-sky{position:relative;height:92vw;height:min(92vw,66svh);overflow:clip}
-#planet{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* without WebGL or script: the same planet as a flat disc of dots */
-.mars-sky::before{content:"";position:absolute;left:50%;top:50%;height:min(100% - 20px,88vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
-  background:radial-gradient(circle at 64% 32%,transparent 12%,rgba(12,11,10,.93) 74%),radial-gradient(var(--oxide-bright) 1.7px,transparent 2.3px) 50% 50%/7px 7px}
-.js .mars:not(.flat) .mars-sky::before{display:none}
-.flat #planet{visibility:hidden}
-.mars-text{position:relative;z-index:1;padding:var(--space-5) var(--gutter) 64px;max-width:660px}
-.mars-text .say{color:var(--ink);text-wrap:pretty}
-.mars-text .say+.say{margin-top:var(--space-4);color:var(--ash)}
-.mars-list{margin-top:var(--space-7);border-top:1px solid var(--rule)}
-.mars-list li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--space-4);align-items:baseline;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.45;color:var(--ash);text-wrap:pretty}
-.mars-list b{font-weight:500;color:var(--ink)}
-@media (max-width:820px){.mars-text .btn{height:44px}}
-@media (max-width:400px){.mars-list li{grid-template-columns:88px minmax(0,1fr);gap:var(--space-3)}}
-@media (min-width:1000px){
-  #mars{scroll-margin-top:0}   /* a link lands with Mars whole, just under the menu bar */
-  .mars{display:grid;min-height:calc(var(--len)*var(--tall))}
-  .mars>*{grid-area:1/1;min-width:0}
-  .mars-sky{position:sticky;top:calc((100svh - var(--tall))/2);height:var(--tall)}
-  .mars-sky::before{left:66.25%;top:calc(50% + 28px);height:min(100% - 88px,min(65vw,806px))}
-  .mars-sky::after{content:"";position:absolute;inset:0 auto 0 0;width:58%;background:linear-gradient(90deg,var(--void) 72%,transparent)}
-  .js .mars:not(.flat) .mars-sky::after{display:none}
-  .mars-text{align-self:center;padding-block:var(--space-9);max-width:min(570px,46%)}
-}
-/* a short window, or less motion: Mars scrolls with the text */
-.rm .mars{min-height:0}.rm .mars-sky{position:relative}
-@media (max-height:560px){.mars{min-height:0}.mars-sky{position:relative}}
-</style>
-<section class="mars tick" id="mars" aria-labelledby="marsName">
-  <div class="mars-sky" id="marsStage"><canvas id="planet" aria-hidden="true"></canvas></div>
-  <div class="mars-text" id="program">
-    <span class="chip building">started December 2026</span>
-    <h2 class="name" id="marsName">Enyo <span>Robots that look after themselves on Mars</span></h2>
-    <p class="say">From Mars, the closest data center is 3 to 22 light-minutes away. If your server goes down up there, nobody's coming to restart it. Whatever you bring has to run on its own, talk to whatever's nearby, and fix itself.</p>
-    <p class="say">It's the same problem if you're hiking with no signal, or if the power goes out in your whole city. I want to build tools that still work in all three.</p>
-    <p class="say">This is my newest project and most of it is still on paper, so I made a game out of the plan.</p>
-    <div class="go"><a class="btn btn-primary" href="/mars/">Play the game</a><a class="btn btn-quiet" href="/mars/#plan">Read the plan</a></div>
-    <ul class="mars-list">
-      <li><span class="chip">playable</span><p>A <b>game</b> about finding ice with a drone, a few radios and a rover.</p></li>
-      <li><span class="chip building">building</span><p><b>Jamlog</b>, a pipeline for drone flight logs.</p></li>
-      <li><span class="chip paper">on paper</span><p><b>Scout</b>, a drone that explores by itself, with no pilot and no connection back home.</p></li>
-      <li><span class="chip paper">on paper</span><p><b>Mesh</b>, a decentralized network so robots can talk to each other without a central server.</p></li>
-      <li><span class="chip paper">on paper</span><p><b>Vision</b>, which turns what the robots see into maps they can use.</p></li>
-    </ul>
-  </div>
-</section>
-
-<style>
-/* The game: a bright window into Mars in an otherwise dark page. The lens shows the same view as the robots' map. */
-.game{position:relative;border-top:1px solid var(--rule)}
-.lens{--x:55%;--y:47%;--r:120px;position:relative;display:block;height:560px;height:clamp(360px,calc(100svh - var(--nav) - 160px),600px);overflow:clip;background:#d98f68;touch-action:pan-y;-webkit-touch-callout:none}
-.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none}
-.lens .lens-map{position:absolute;inset:0;clip-path:circle(var(--r) at var(--x) var(--y))}
-.lens i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;border:2px solid var(--ink);pointer-events:none}
-.lens-tag,.lens-far{position:absolute;pointer-events:none;border-radius:var(--radius-lg)}
-.lens-tag{right:var(--gutter);bottom:var(--space-5);padding:11px 14px;background:var(--ink);color:#2a120a;font:500 14px/1.2 var(--font-sans);letter-spacing:-.01em}
-.lens-far{left:var(--gutter);max-width:calc(100% - 2*var(--gutter));top:var(--space-5);padding:9px 12px;background:var(--void);color:var(--ink)}
-.lens-go{position:absolute;left:var(--x);top:min(var(--y) + var(--r)*.6,100% - 92px);translate:-50% -50%;padding:9px 12px;border-radius:var(--radius-md);background:var(--oxide);color:var(--void);font:500 13px/1 var(--font-sans);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
-.lens:focus-visible .lens-go{opacity:1}
-@media (hover:hover){.lens:hover .lens-go{opacity:1}}
-.lens:focus-visible{outline:0}
-.lens:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--void),inset 0 0 0 6px var(--ink);pointer-events:none}
-.game-cap{display:grid;grid-template-columns:5fr 7fr;gap:var(--space-3) 0;padding:var(--space-6) 0 var(--space-7)}
-.game-cap>*{padding-inline:var(--gutter)}
-.game-cap h3{font:400 20px/1.4 var(--font-sans);letter-spacing:-.02em}
-.game-cap p{font-size:16px;line-height:1.55;color:var(--ash);text-wrap:pretty}
-@media (max-width:820px){.lens{--r:88px}.game-cap{grid-template-columns:minmax(0,1fr);padding-block:var(--space-5) var(--space-7)}}
-@media (max-width:560px){.lens{height:auto;aspect-ratio:13/15}.lens-tag{right:auto;left:var(--gutter);bottom:var(--space-4)}.lens-far{top:var(--space-4)}}
-</style>
-<section class="game tick" id="game" aria-label="The game">
-  <a class="lens" id="lens" href="/mars/" draggable="false" aria-label="Play the game. A small base on Mars with a drone, a rover and three radio relays in front of layered cliffs.">
-    <picture><source media="(max-width:560px)" srcset="/mars/world-phone.webp"><img src="/mars/world.webp" width="2160" height="990" alt="" draggable="false" loading="lazy" decoding="async"></picture>
-    <picture class="lens-map"><source media="(max-width:560px)" srcset="/mars/map-phone.webp"><img src="/mars/map.webp" width="2160" height="990" alt="" draggable="false" loading="lazy" decoding="async"></picture>
-    <i></i><b class="lens-go">Play the game</b>
-    <span class="lens-far mono" id="far">Earth is 3 to 22 light-minutes away</span>
-    <span class="lens-tag">Inside the circle is what the robots see</span>
-  </a>
-  <div class="game-cap">
-    <h3>Here's a preview of the idea</h3>
-    <p>You land on Mars with a drone, a few radios and a rover. Ask Earth for help, then try to find ice and bring it home before the answer gets back.</p>
-  </div>
-</section>
-
-<style>
-/* The offline band. It stays hidden, with no gap, until the page is really saved on this device. */
-.ofl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-block:0;min-height:348px}
-.ofl[hidden]{display:none}
-.ofl-text{padding-block:var(--space-8);position:relative}
-.ofl-say{font:400 clamp(26px,2.5vw,34px)/1.18 var(--font-sans);letter-spacing:-.025em;text-wrap:balance}
-.ofl-say span{display:block;color:var(--ash)}
-.ofl-kept{margin-top:var(--space-4)}
-.ofl .btn{margin-top:var(--space-5)}
-.ofl .btn[hidden]{display:inline-flex;visibility:hidden}
-.ofl canvas{position:absolute;right:0;top:0;width:54%;height:100%;pointer-events:none}
-/* The line that explains what you are looking at when the landscape turns into Mars. A second row under the nav, or a card by the thumb on phones. */
-.ofl-bar{position:fixed;z-index:49;top:var(--nav);left:0;right:0;background:var(--void);border-bottom:1px solid var(--rule);transform:translateY(-101%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
-.ofl-bar.in{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.ofl-bar>div{max-width:var(--frame);min-height:48px;margin:0 auto;padding:0 var(--gutter);border-inline:1px solid var(--rule);display:flex;align-items:center;gap:var(--space-5);font-size:15px;line-height:1.4}
-.ofl-bar p{position:relative;padding-left:18px;text-wrap:pretty}
-.ofl-bar p::before{content:"";position:absolute;left:0;top:calc(.7em - 4px);width:8px;height:8px;border-radius:50%;background:var(--oxide-bright)}
-.ofl-bar.on p::before{background:var(--earth)}
-.ofl-bar button{margin-left:auto;flex:none;height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;cursor:pointer}
-.ofl-bar button:hover{text-decoration-color:var(--oxide)}
-.ofl-bar button[hidden]{display:none}
-.ofl-bar i{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--oxide);transform-origin:0 50%;transform:scaleX(0)}
-.ofl-bar.play i{animation:oflTime var(--for) linear}
-@keyframes oflTime{from{transform:none}}
-/* A curtain of dots closes and opens again while the page jumps to the top and back. */
-.ofl-veil{position:fixed;inset:0;z-index:48;pointer-events:none;visibility:hidden;--o:0%;background:radial-gradient(circle closest-side,var(--void) var(--o),transparent calc(var(--o) + 4%)) 0 0/9px 9px;transition:--o .6s cubic-bezier(.3,0,.3,1),visibility 0s .6s}
-.ofl-veil.in{visibility:visible;--o:150%;transition:--o .32s cubic-bezier(.4,0,.6,1)}
-@media (max-width:820px){
-  .ofl .btn{height:44px}
-  .ofl-bar{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;right:88px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transform:translateY(calc(100% + 40px))}
-  .ofl-bar>div{border:0;min-height:56px;padding:6px 14px}
-  .ofl-bar i{bottom:0}
-}
-@media (max-width:640px){
-  .ofl{grid-template-columns:minmax(0,1fr);min-height:0}
-  .ofl-text{padding-block:228px 56px}
-  .ofl-say{font-size:clamp(21px,6.6vw,26px)}
-  .ofl-kept{min-height:3em}   /* the list of what's saved grows to two lines */
-  .ofl canvas{width:100%;height:212px}
-  .ofl-bar>div{padding-block:10px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
-  .ofl-bar button{margin:0 0 0 18px}
-}
-</style>
-<div id="offline">
-  <aside class="sec ofl tick" aria-label="This page works offline" hidden>
-    <div class="ofl-text">
-      <p class="ofl-say">This page works offline too. <span>Turn your wifi off and reload it.</span></p>
-      <p class="mono ofl-kept"></p>
-      <button class="btn btn-quiet" type="button">I can't, just show me</button>
-    </div>
-    <canvas aria-hidden="true"></canvas>
-  </aside>
-  <script>/* Already saved in this visit: the band is there from the start, so a reload or the back button returns to the same place. */
-  (b=>{try{const s=sessionStorage.said;if(s&&navigator.serviceWorker.controller){b.querySelector('.ofl-kept').textContent=s;b.hidden=false}}catch(_){}})(document.querySelector('.ofl'))</script>
-  <div class="ofl-bar"><div><p></p><button type="button" hidden></button></div><i></i></div>
-  <div class="ofl-veil" aria-hidden="true"></div>
-  <span class="sr" role="status"></span>
-</div>
-
-<style>
-/* More projects. First a chart, then eight small ones strung on one line that runs from edge to edge: solid where a thing is finished, dots where he's still building it. */
+/* More projects. First a chart, then eight small ones strung on one line that runs from edge to edge: solid where a thing is finished, dots where it's still being built. */
 .more-lead{display:grid;grid-template-columns:5fr 7fr;margin:var(--space-8) calc(var(--gutter)*-1) 0;border-block:1px solid var(--rule)}
 .more-lead>*{padding:var(--space-8) var(--gutter)}
 .more-lead .name{font-size:clamp(32px,3vw,42px);line-height:1.08;letter-spacing:-.035em}
@@ -866,8 +893,7 @@ html:not(.js) #shirt{display:none}
 .more-list .over{fill:var(--void)}
 .more-list .hit{fill:var(--ink);stroke:var(--ink)}
 .more-list .strip{stroke:var(--void);stroke-width:4}
-.more-list .chip{margin-top:var(--space-5)}
-.more-list h3{margin-top:10px;font:500 20px/1.25 var(--font-sans);letter-spacing:-.025em}
+.more-list h3{margin-top:16px;font:500 20px/1.25 var(--font-sans);letter-spacing:-.025em}
 .more-list p{margin-top:var(--space-2);font-size:15px;line-height:1.5;color:var(--ash);text-wrap:pretty}
 .more-list .res{color:var(--ink)}
 .more-list .stack{margin-top:var(--space-3);font-size:12px;line-height:1.6;color:var(--dust)}
@@ -903,21 +929,19 @@ html:not(.js) #shirt{display:none}
   .more-list{grid-template-columns:minmax(0,1fr);row-gap:40px}
   .more-list li:nth-child(n){--l:var(--end);--r:var(--end);--w:0s}
   .more-list svg{width:min(183px,47vw);height:auto}
-  .more-list .chip{position:absolute;right:0;top:24px;margin:0}
   .more-list h3{margin-top:18px}
 }
 </style>
 <section class="sec tick" id="more">
   <h2 class="h2">More projects</h2>
-  <p class="lede">Some of these are finished, and some I'm still working on.</p>
+  <p class="lede">Some of these are finished. I'm still building the two dotted ones, Trust&nbsp;Mesh and Little&nbsp;Eyes.</p>
 
   <article class="more-lead">
     <div>
-      <span class="chip">code on GitHub</span>
       <h3 class="name">Is Toronto losing its green?</h3>
-      <p class="say">I turned 200 satellite images of the Toronto area into a table of vegetation per H3 cell per date. I wanted to find where we lost green between 2022 and 2026, but summer 2026 was actually greener overall, which was surprising.</p>
+      <p class="say">I turned 200 satellite images of the Toronto area into a table that shows how green each part was over time. I wanted to see where we lost green, but 2026 was actually the greenest of the five summers. That surprised me.</p>
       <p class="go"><a class="btn btn-quiet" href="https://github.com/agrimshar/s2-warehouse" target="_blank" rel="noopener">See the code</a></p>
-      <p class="stack">PySpark, Delta Lake, dbt, DuckDB, Airflow&nbsp;3, S3</p>
+      <p class="stack">PySpark, Delta Lake, dbt, DuckDB, Airflow&nbsp;3, S3, H3</p>
     </div>
     <figure class="ndvi real">
       <svg role="img" aria-labelledby="ndviT ndviD">
@@ -940,56 +964,48 @@ html:not(.js) #shirt{display:none}
   <ul class="more-list" id="genie">
     <li class="real">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H20M52 76V20a8 8 0 0 1 8-8h98a8 8 0 0 1 8 8v56M78 31l11 10-11 10M98 52h17M176 80H1200"/><path class="deck" d="M45 80H173"/></svg></div>
-      <span class="chip">runs on my laptop</span>
       <h3>Offline local agent</h3>
       <p>An AI agent that runs completely on my laptop. No subscription, and it still works if the internet goes down.</p>
       <p class="stack">llama.cpp, GGUF, OpenCode, Gemma, Qwen</p>
     </li>
     <li class="real">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H1200"/><path class="over" d="M4 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM0 75h42M60 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM56 75h42M176 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM172 75h42"/><g class="hit" transform="translate(135 34) rotate(-14)"><path d="M-17-14h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4z"/><path class="strip" d="M-20-5h40"/></g></svg></div>
-      <span class="chip">code on GitHub</span>
       <h3><a href="https://github.com/agrimshar/fraud_detection_pipeline_realtime" target="_blank" rel="noopener">Real-Time Card Fraud Detection</a></h3>
-      <p>A streaming pipeline that takes data from Kafka, PostgreSQL and files, puts it into 10 Delta tables, and checks it against a live watchlist to catch fraud.</p>
+      <p>A streaming pipeline that catches fraud. It pulls from Kafka, PostgreSQL and files into 10 Delta tables, and checks them against a live watchlist.</p>
       <p class="res">Alerts go out within 8&nbsp;s of a transaction (p95), at 4,000 events a second.</p>
       <p class="stack">Kafka, Spark Structured Streaming, Databricks, Delta Lake</p>
     </li>
     <li class="real building">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H-5"/><circle cx="14" cy="80" r="14.1"/><circle cx="104" cy="30" r="18.8"/><circle cx="194" cy="80" r="14.1"/><path d="M29 69Q52 38 79 31M129 31Q156 38 179 69M213 80H1200"/></svg></div>
-      <span class="chip building">building</span>
       <h3>Trust Mesh</h3>
-      <p>Helps you meet people through people you already know. You connect with someone in person, ask your network who can help with something, and get introduced by someone who can vouch for you.</p>
+      <p>Meet people through people you already know. Connect in person, ask your network for help, and get introduced by someone who can vouch for you.</p>
       <p class="stack">Expo, React Native. HackAI Toronto, December 2026</p>
     </li>
     <li class="real building">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H-6M2 80Q46 24 90 80Q46 136 2 80M98 80H105M112 80Q134 54 156 80Q134 106 112 80M164 80H171M178 80Q203 108 228 80M236 80H1200"/><circle cx="46" cy="80" r="14.1"/><path class="pt" stroke-width="11" d="M46 80h0M134 80h0"/></svg></div>
-      <span class="chip building">building</span>
       <h3>Little Eyes</h3>
       <p>A map of surveillance cameras that anyone can add to. Other people can confirm a camera or dispute it.</p>
       <p class="stack">React Native, Expo, Supabase, PostGIS</p>
     </li>
     <li class="real">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path class="over" d="M42 106V8a4 4 0 0 1 4-4h64l24 24v78a4 4 0 0 1-4 4H46a4 4 0 0 1-4-4zM110 4v20a4 4 0 0 0 4 4h20"/><path class="faint" d="M58 24h34M58 36h60M58 48h46"/><path d="M-900 80H58c10 0 14-22 20-22s-6 32 0 32 8-20 14-20-3 16 3 16 6-10 11-10 0 4 8 4H1200"/></svg></div>
-      <span class="chip">live</span>
       <h3><a href="https://policycraft.cloud" target="_blank" rel="noopener">PolicyCraft</a></h3>
-      <p>Generates legal documents for you. It's live and takes payments.</p>
+      <p>Writes legal documents for you. It's live and takes payments.</p>
       <p class="stack">Netlify, Stripe</p>
     </li>
     <li class="real">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H1200M9 80C78 80 82 41 150 41M9 80C78 80 82 54 150 54M9 80C78 80 82 67 150 67M9 80C78 80 82 93 150 93M9 80C78 80 82 106 150 106M9 80C78 80 82 119 150 119"/><path class="pt" stroke-width="18" d="M9 80h0"/><path class="pt" stroke-width="9" d="M152 41h0M152 54h0M152 67h0M152 80h0M152 93h0M152 106h0M152 119h0"/></svg></div>
-      <span class="chip">open source</span>
       <h3><a href="https://github.com/agrimshar/agentpkg" target="_blank" rel="noopener">agentpkg</a></h3>
-      <p>You write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.</p>
+      <p>Write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM. It's open source.</p>
     </li>
     <li class="real">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path class="faint" d="M0 14H214M0 46H214M0 110H214M24 2V120M66 2V120M108 2V120M150 2V120M192 2V120M0 120L150 2"/><path d="M-900 80H24V46H108V14H150V80H1200"/><path class="pt" stroke-width="9" d="M24 80h0M108 46h0M150 14h0"/><path class="pt" stroke-width="17" d="M192 80h0"/></svg></div>
-      <span class="chip">course project</span>
       <h3><a href="https://github.com/agrimshar/ArcGIS-Mapper" target="_blank" rel="noopener">GIS Mapper</a></h3>
-      <p>A map app that finds routes with A*. It also solves the travelling salesman problem using simulated annealing.</p>
+      <p>A map app I made for a course. It finds routes with A*, and solves the travelling salesman problem with simulated annealing.</p>
       <p class="stack">C++, GTK, libcurl, OpenStreetMap</p>
     </li>
     <li class="real">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H1200M46 80C78 80 66 32 98 32H126C158 32 146 80 178 80"/><path class="pt" stroke-width="9" d="M8 80h0M46 80h0M90 80h0M134 80h0M98 32h0M126 32h0"/><path class="pt" stroke-width="18" d="M178 80h0"/></svg></div>
-      <span class="chip">merged</span>
       <h3><a href="https://github.com/crynta/terax-ai/pulls?q=is%3Apr+author%3Aagrimshar+is%3Amerged" target="_blank" rel="noopener">terax-ai</a></h3>
       <p>An open-source AI terminal with 9.5k stars. I got a Rust pull request merged into it.</p>
     </li>
@@ -1004,13 +1020,16 @@ html:not(.js) #shirt{display:none}
 .yr{font:400 32px/1.1 var(--font-sans);letter-spacing:-.04em;color:var(--earth)}
 .yr.now{color:var(--oxide-bright)}
 .yr span{font:400 12px/1.3 var(--font-mono);letter-spacing:-.01em}
+/* the awards have no year, so they get a drawing in the same line as the small projects */
+.yr.aw{grid-row:1/3;align-self:start;line-height:0}
+.yr svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rec h3{font:500 18px/1.3 var(--font-sans);letter-spacing:-.02em;text-wrap:balance}
 .rec .did{grid-area:1/3/3;font-size:15px;line-height:1.5;color:#cfc9c1;text-wrap:pretty}
-.rec .org{grid-column:2;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ash)}
+.rec .org{grid-column:2;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ash);text-wrap:balance}
 .cyl-ctl,.floor,.cback{display:none}
 @media (max-width:820px){
   .rec{grid-template-columns:92px minmax(0,1fr);column-gap:var(--space-4)}
-  .yr{grid-row:1/4;align-self:start;font-size:28px}.yr span{display:block;margin-top:5px}.yr.aw{font-size:20px;line-height:1.3}
+  .yr{grid-row:1/4;align-self:start;font-size:28px}.yr span{display:block;margin-top:5px}.yr.aw{grid-row:1/4}
   .rec .did,.rec .org{grid-area:auto/2;margin-top:6px}
 }
 /* the drum */
@@ -1025,6 +1044,7 @@ html:not(.js) #shirt{display:none}
 .is3d .cback{display:block;padding:26px;background:radial-gradient(circle,#574e46 1.6px,transparent 2.2px) 50% 0/14px 14px content-box,#161311;box-shadow:inset 0 0 0 8px #37312c}
 .is3d .yr{font-size:76px;line-height:.9;letter-spacing:-.06em;margin-left:-4px}
 .is3d .yr span{display:block;margin:12px 0 0 5px;font-size:13px}
+.is3d .yr svg{width:84px;height:84px;stroke-width:2.4}
 .is3d .rec h3{margin-top:auto;font-size:21px;line-height:1.2}
 .is3d .rec .did{margin-top:10px;font-size:15px}
 .is3d .rec .org{margin-top:14px}
@@ -1042,19 +1062,19 @@ html:not(.js) #shirt{display:none}
 </style>
 <section class="sec tick" id="record">
   <h2 class="h2">Clubs, talks and awards</h2>
-  <p class="lede">Four straight years of club roles, and now I run the ECE Club.</p>
+  <p class="lede">I've had club roles for four straight years, and now I run the ECE Club.</p>
   <div class="cyl-wrap" id="cylWrap">
     <div class="cyl-stage" id="cylStage">
       <div class="cyl" id="cyl">
         <article class="rec"><p class="yr now">2026 <span>to now</span></p><h3>President</h3><p class="did">I run the club. I'm also leading our dinner dance on February&nbsp;12, 2027.</p><p class="org">U of T ECE Club</p></article>
-        <article class="rec"><p class="yr">2026</p><h3>Speaker</h3><p class="did">A seminar talk on how I use AI and how I built my Claude&nbsp;Code skills.</p><p class="org">University of Toronto</p></article>
-        <article class="rec"><p class="yr">2024 <span>to 2026</span></p><h3>Finance Director</h3><p class="did">Took care of the club's budget, fundraising, sponsors and reporting.</p><p class="org">U of T ECE Club</p></article>
-        <article class="rec"><p class="yr">2024</p><h3>Google Cybersecurity Certificate</h3><p class="did">Covered NIST, OWASP, Splunk, Wireshark, Linux, SQL and Python.</p><p class="org">Google, via Coursera</p></article>
-        <article class="rec"><p class="yr">2023 <span>to 2024</span></p><h3>Facilities Manager</h3><p class="did">Booked rooms, kept track of equipment and inventory, and worked with university staff.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><p class="yr">2026</p><h3>Speaker</h3><p class="did">I gave a seminar talk on how I use AI and how I built my Claude&nbsp;Code skills.</p><p class="org">University of Toronto</p></article>
+        <article class="rec"><p class="yr">2024 <span>to 2026</span></p><h3>Finance Director</h3><p class="did">I took care of the club's budget, fundraising, sponsors and reporting.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><p class="yr">2024</p><h3>Google Cybersecurity Certificate</h3><p class="did">It covered NIST, OWASP, Splunk, Wireshark, Linux, SQL and Python.</p><p class="org">Google, via Coursera</p></article>
+        <article class="rec"><p class="yr">2023 <span>to 2024</span></p><h3>Facilities Manager</h3><p class="did">I booked rooms, kept track of equipment and inventory, and worked with university staff.</p><p class="org">U of T ECE Club</p></article>
         <article class="rec"><p class="yr">2022 <span>to 2023</span></p><h3>First Year Class Rep</h3><p class="did">I was the link between my class and the faculty.</p><p class="org">U of T ECE</p></article>
-        <article class="rec"><p class="yr aw">Award</p><h3>Lieutenant Governor's Community Volunteer Award</h3><p class="org">Ontario</p></article>
-        <article class="rec"><p class="yr aw">Award</p><h3>PureFacts PureScholars Award</h3><p class="org">In Electrical and Computer Engineering</p></article>
-        <article class="rec"><p class="yr aw">Award</p><h3>Rogers Edward Admission Scholarship</h3><p class="org">University of Toronto admission award</p></article>
+        <article class="rec"><p class="yr aw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55C15 43 7 33 7 22.5a13 13 0 0 1 25-5 13 13 0 0 1 25 5C57 33 49 43 32 55z"/></svg></p><h3>Lieutenant Governor's Community Volunteer Award</h3><p class="org">Ontario</p></article>
+        <article class="rec"><p class="yr aw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 5l8.5 18.5M46 5l-8.5 18.5M26 5l6 13M38 5l-6 13M50 41a18 18 0 1 1-36 0 18 18 0 0 1 36 0M32 31.5l2.9 6 6.600.9-4.800 4.600 1.200 6.5-5.9-3.200-5.9 3.200 1.200-6.5-4.800-4.600 6.600-.9z"/></svg></p><h3>PureFacts PureScholars Award</h3><p class="org">In Electrical and Computer Engineering</p></article>
+        <article class="rec"><p class="yr aw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 13L61 26 32 39 3 26zM15 32v13c0 4.5 7.5 8 17 8s17-3.5 17-8V32M55 29v17"/></svg></p><h3>Rogers Edward Admission Scholarship</h3><p class="org">University of Toronto admission award</p></article>
         <svg class="floor" viewBox="-700 -700 1400 1400" aria-hidden="true"><circle r="612" stroke-width="5" stroke-dasharray="0 26.704"/><circle r="640" stroke-width="3.5" stroke-dasharray="0 27.926"/><path class="m now" d="M0 576h0"/><path class="m" d="M370.2 441.2h0"/><path class="m" d="M567.2 100.0h0"/><path class="m" d="M498.8 -288.0h0"/><path class="m" d="M197.0 -541.3h0"/><path class="m" d="M-197.0 -541.3h0"/><path class="m" d="M-498.8 -288.0h0"/><path class="m" d="M-567.2 100.0h0"/><path class="m" d="M-370.2 441.2h0"/></svg>
       </div>
     </div>
@@ -1096,7 +1116,7 @@ html:not(.js) #skills .lede{display:none}
   .used{grid-template-columns:1fr}.used li{grid-template-columns:9.5em minmax(0,1fr)}
   .picks{margin-top:var(--space-5)}.picks .btn{flex:1 1 auto;justify-content:center;height:44px;padding:0 12px}
   #skills .pit{margin-top:var(--space-4)!important}
-  .pit-say{min-height:4.5em;font-size:17px}.pit-say.stick{padding-right:84px}
+  .pit-say{min-height:4.5em;padding-right:64px;font-size:17px}.pit-say.stick{padding-right:84px}
 }
 </style>
 <section class="sec tick" id="skills">
@@ -1107,12 +1127,12 @@ html:not(.js) #skills .lede{display:none}
   <p class="pit-say" id="pitSay" role="status" hidden></p>
   <!-- The map of tool to project. data-in is how a sentence names the place, data-pick gives it a button, data-now means I'm still building it. -->
   <ul class="used" id="used">
-    <li data-pick data-in="in {Go Out}"><a href="#go-out">Go Out</a><span>TypeScript, React Native, Supabase, Mapbox, Puppeteer</span></li>
-    <li data-pick data-in="in the {coding agent}"><a href="#ai">Coding agent</a><span>Claude Code, MCP servers, Agent pipelines, Databricks</span></li>
-    <li data-pick data-in="at {Flipp}"><a href="#experience">Flipp</a><span>Databricks, Kafka, Delta Lake, Airflow</span></li>
     <li data-pick data-now data-in="in {HIYP}"><a href="#hiyp">HIYP</a><span>ESP32, Embedded sensors, Local LLMs</span></li>
+    <li data-pick data-in="in the {coding agent}"><a href="#ai">Coding agent</a><span>Claude Code, MCP servers, Agent pipelines, Databricks</span></li>
+    <li data-pick data-in="in {Go Out}"><a href="#go-out">Go Out</a><span>TypeScript, React Native, Supabase, Mapbox, Puppeteer</span></li>
+    <li data-pick data-in="at {Flipp}"><a href="#experience">Flipp</a><span>Databricks, Kafka, Delta Lake, Airflow</span></li>
     <li data-pick data-in="on the {satellite images}"><a href="#more">Satellite images</a><span>Python, SQL, Spark, Delta Lake, dbt, DuckDB, Airflow, AWS, Docker, GitHub Actions</span></li>
-    <li data-pick data-in="in {Fraud detection}"><a href="#more">Fraud detection</a><span>Python, SQL, Kafka, Spark, Databricks, Delta Lake, Postgres</span></li>
+    <li data-pick data-in="in {fraud detection}"><a href="#more">Fraud detection</a><span>Python, SQL, Kafka, Spark, Databricks, Delta Lake, Postgres</span></li>
     <li data-in="in {The Wartime Report}"><a href="#wartime">The Wartime Report</a><span>Python, Agent pipelines</span></li>
     <li data-in="at {Westlake}"><a href="#experience">Westlake</a><span>Python, SQL</span></li>
     <li data-in="in my {offline agent}"><a href="#more">Offline agent</a><span>Local LLMs, llama.cpp</span></li>
@@ -1157,6 +1177,7 @@ html:not(.js) #skills .lede{display:none}
 /* on a very tall screen the ride stops at 1080px and stays in the middle, so there's no hole under the grid */
 @media (min-width:821px) and (min-height:1081px){.js:not(.rm) .tunnel .stage{top:calc(50svh - 540px);height:1080px;overflow:clip visible}}
 @media (max-height:760px) and (min-width:821px){.plate{padding:14px 18px}.plate b{font-size:17px}.tunnel .lede{margin-top:var(--space-3)}}
+@media (max-height:560px){.tunnel .stage{padding-block:64px}}
 </style>
 <section class="tunnel tick" id="archive">
   <div class="stage">
@@ -1303,15 +1324,16 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
 .links .cp-stack{display:grid;justify-items:start}
 .links>*>svg{position:absolute;right:var(--gutter);top:24px;width:18px;height:18px;fill:none;stroke:var(--dust);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .links>:hover>svg{stroke:var(--oxide-bright)}.links>a:hover>svg{transform:translate(2px,-2px)}
-/* his name in dots, blue for what's done and orange for what isn't yet. It is a finished picture (img/name-dots.svg). With script the same dots gather once and move out of the way of the pointer. */
-.signoff{position:relative;margin-inline:calc(var(--gutter)*-1);padding:clamp(26px,4vh,48px) var(--gutter)}
-.signoff img{display:block;width:100%;max-width:1140px;height:auto;margin-top:clamp(20px,3.4vh,32px)}
+/* my name in dots, blue for what's done and orange for what isn't yet. It is a finished picture (img/name-dots.svg). With script the same dots gather once and move out of the way of the pointer. */
+.signoff{position:relative;margin-inline:calc(var(--gutter)*-1);padding:clamp(32px,5vh,56px) var(--gutter)}
+.signoff img{display:block;width:100%;max-width:1140px;height:auto}
 .signoff canvas{position:absolute;left:0;bottom:0;width:100%;height:0}
 .signoff.live img{visibility:hidden}
 @media (max-width:820px){.contact{padding-top:64px}.links{grid-template-columns:1fr}.links>*{border-left:0;padding-block:18px;display:flex;align-items:baseline;gap:var(--space-3)}.links>*+*{border-top:1px solid var(--rule)}.links .mono{margin:0 32px 0 auto}.links .cp-stack{justify-items:end}.links>*>svg{top:21px}.write .btn{height:44px}.write>a{padding-block:4px}}
+@media (max-width:820px) and (max-height:560px){.write>a{font-size:min(44px,calc((100vw - 2*var(--gutter) - 2px)/9.95))}}   /* on its side, the menu button sat on the end of it */
 </style>
 <section class="sec tick contact" id="contact">
-  <h2 class="h2">Write to me</h2>
+  <h2 class="h2">Reach out to me</h2>
   <p class="lede">I graduate in April 2027 and I'm looking for a job after that. If you're working on anything with space, autonomous systems or offline AI, I'd love to hear about it.</p>
   <div class="write">
     <a href="mailto:agrimshars@gmail.com">agrimshars@gmail.com</a>
@@ -1323,7 +1345,6 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
     <button type="button" class="cp" data-copy="heyreaper" data-said="Discord name copied"><b>Discord</b><span class="mono cp-stack"><span class="cp-a">heyreaper</span><span class="cp-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Copied</span></span><span class="sr">copy</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 6.5h8v8h-8zM11.5 6.5v-3h-8v8h3"/></svg></button>
   </div>
   <div class="signoff" id="signoff">
-    <p class="chip building">still building</p>
     <picture><source media="(max-width:600px)" srcset="/img/name-dots-small.svg" width="112" height="17"><img src="/img/name-dots.svg" width="190" height="29" alt="" loading="lazy" decoding="async"></picture>
   </div>
 </section>
@@ -1355,15 +1376,20 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
   .fab.open .fab-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .fab-scrim{position:fixed;inset:0;z-index:60;background:rgba(12,11,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
   .fab.open .fab-scrim{opacity:1;pointer-events:auto}
-  .fab-menu{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:61;width:min(250px,calc(100vw - 32px));max-height:calc(100svh - 110px);overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.65);transform-origin:calc(100% - 28px) calc(100% + 40px);transform:scale(.15);opacity:0;visibility:hidden;pointer-events:none;transition:transform .18s ease-in,opacity .14s,visibility 0s .18s}
+  .fab-menu{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:61;width:min(250px,calc(100vw - 32px));max-height:calc(100svh - 94px);overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.65);transform-origin:calc(100% - 28px) calc(100% + 40px);transform:scale(.15);opacity:0;visibility:hidden;pointer-events:none;transition:transform .18s ease-in,opacity .14s,visibility 0s .18s}
   .fab.open .fab-menu{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .16s,visibility 0s}
   .fab-menu a{display:block;padding:12px 14px;border-radius:var(--radius-md);font-size:17px;line-height:1.2;color:var(--ink);text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .12s,transform .12s}
   .fab.open .fab-menu a{opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i,0)*26ms + 70ms)}
   .fab-menu a:active{background:var(--raised)}
 }
+/* on its side, a phone has no height for ten links in a row: two columns beside the button instead */
+@media (min-width:500px) and (max-width:820px) and (max-height:560px){
+  .fab-menu{right:84px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 100px));max-height:calc(100svh - 32px);transform-origin:calc(100% + 40px) calc(100% - 28px)}
+  .fab-menu ul{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:1fr}
+}
 /* high contrast themes drop backgrounds and shadows, so shape and state get a border or a system colour */
 @media (forced-colors:active){
-  .key span::before,.chip::before,.note-x::before,.note-x::after,.nav ul a::after{forced-color-adjust:none}
+  .key span::before,.trip .ln,.note-x::before,.note-x::after,.nav ul a::after{forced-color-adjust:none}
   .fab-btn,.disc{border:1px solid}.fab-btn span{background:ButtonText}
   .picks .btn[aria-pressed=true],.disc.on,.disc[aria-current]{forced-color-adjust:none;background:Highlight;color:HighlightText}
 }
@@ -1372,9 +1398,9 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
   <div class="fab-scrim" id="fabScrim"></div>
   <nav class="fab-menu" id="fabMenu" aria-label="Jump to a section"><ul>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#hiyp">HIYP</a></li>
     <li><a href="#mars">Enyo</a></li>
+    <li><a href="#hiyp">HIYP</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#more">More projects</a></li>
     <li><a href="#record">Clubs and awards</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -1423,14 +1449,14 @@ function glProg(gl,vs,fs){
    The land: a real fluid solve on the GPU (advect, project, advect dye). The dye decides where Mars shows through Earth.
    The ideas: five pictures made of dots that drift in from all around. The finished ones then open into the real thing. */
 function liquid(){
-  const sec=$('.hero'),cv=$('#liquid'),art=$('#art'),strip=$('#ideas'),links=$$('a',strip);
+  const sec=$('.hero'),cv=$('#liquid'),art=$('#art'),links=$$('#ideas a');
   /* where each picture sits in hero-ideas.webp: dots across and down, x, y, width, height. win is the part that opens: x, y, width, height, corner, all in dots. crop is the part of the real picture you see */
   const PIC=[
-    {n:[49,101],at:[12,12,110,227],win:[3,3,43,95,5.2],src:'/img/go-out-map.webp',crop:[.0156,0,.9563,1],tone:[1.1,1.15,1]},
-    {n:[82,80],at:[134,12,184,180]},
-    {n:[82,84],at:[330,12,184,189],win:[5,14,72,47.4,.4],src:'/img/wartime-map.webp',crop:[.03,.027,.943,.94],tone:[1.6,.66,.55]},
+    {n:[86,47],at:[727,12,194,106],warm:1,pale:.8},
     {n:[84,82],at:[526,12,189,184],warm:1,pale:.3},
-    {n:[86,47],at:[727,12,194,106],warm:1,pale:.8}];
+    {n:[82,84],at:[330,12,184,189],win:[5,14,72,47.4,.4],src:'/img/wartime-map.webp',crop:[.03,.027,.943,.94],tone:[1.6,.66,.55]},
+    {n:[82,80],at:[134,12,184,180]},
+    {n:[49,101],at:[12,12,110,227],win:[3,3,43,95,5.2],src:'/img/go-out-map.webp',crop:[.0156,0,.9563,1],tone:[1.1,1.15,1]}];
   let gl=null;try{gl=cv.getContext('webgl2',{antialias:false,alpha:false})}catch(e){}
   const fail=()=>sec.classList.add('nogl');if(!gl)return fail();
 
@@ -1462,11 +1488,11 @@ void main(){
       o=vec4(mix(e,ma,mars)*fall,(.26+.14*t)*smoothstep(0.,.03,hg-c.y));return;
     }
   }
-  /* sun and stars, only in the part of the sky that has no words in it */
-  if(mars>.5&&f.x>box.x&&f.y<box.y+box.w+tall*.04){
-    vec2 sun=floor((box.xy+box.zw-tall*vec2(.05,.03))/G);
+  /* sun and stars. The stars only where the sky has no words in it. The sun hangs lower on a desktop, clear of the offline bar */
+  if(mars>.5&&f.x>box.x){
+    vec2 sun=floor((box.xy+box.zw-tall*vec2(.05,box.x>tall*.2?.1:.03))/G);
     if(length(cell-sun)<max(2.,floor(tall*.042/G+.5))+.3)o=vec4(1.,.84,.66,.42);
-    else if(h2(cell)>.987)o=vec4(.62,.46,.4,.16);
+    else if(f.y<box.y+box.w+tall*.04&&h2(cell)>.987)o=vec4(.62,.46,.4,.16);
   }
 }`;
   const REN=F3+`uniform sampler2D T,E,M,I;uniform vec2 res,gone;uniform float G,F,D;uniform vec4 to[2],at[2];
@@ -1478,7 +1504,7 @@ void main(){
   /* the dye shows the other planet. Once Mars has flooded in, that's Earth */
   float d=smoothstep(.12,.5,texture(T,c).x)*D,m=abs(fl-d),soft=abs(fl*.55-smoothstep(.04,.75,texture(T,f/res).x)*D);
   vec4 e=texelFetch(E,ivec2(cell),0),ms=texelFetch(M,ivec2(cell),0);
-  float k=(1.-gone.x*room(0,p))*(1.-gone.y*room(1,p)),re=mix(e.a,e.a*.35,m)*k,rm=ms.a*mix(.35,1.,m)*k;
+  float k=(1.-gone.x*room(0,p))*(1.-gone.y*room(1,p)),re=mix(e.a,e.a*.35,m)*k,rm=ms.a*mix(.35,1.,m)*(ms.a>.41?1.:k);   // the sun is the brightest and stays whole
   vec3 col=mix(vec3(.047,.043,.039),vec3(.105,.045,.03),soft);
   col+=e.rgb*(1.-smoothstep(re-.1,re,l))*.85*(1.-m)*step(.01,re)+ms.rgb*(1.-smoothstep(rm-.1,rm,l))*m*step(.01,rm);
   o=vec4(col,1.);
@@ -1525,7 +1551,7 @@ void main(){
   function photo(src){
     const o={t:null},put=im=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
       for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);o.t=t;still()};
-    (files[src]=files[src]||new Promise((y,n)=>{const im=new Image();im.onload=()=>y(im);im.onerror=n;im.src=src})).then(put).catch(()=>{});return o;
+    (files[src]=files[src]||new Promise((y,n)=>{const im=new Image();im.onload=()=>y(im);im.onerror=n;im.src=src})).then(put).catch(()=>{if(o===atlas)fail()});return o;   // no pictures? Then the still
   }
   function mk(w,h){
     const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
@@ -1562,7 +1588,7 @@ void main(){
     }catch(e){console.error(e);ok=false;fail()}
     /* each picture as big as it fits. If its dots would get too fine, use fewer of them. On small screens the phone is bigger and stands behind the hill */
     const min=(wide?4.4:3.5)*dpr;
-    for(const o of PIC){const[a,b]=o.n,q=Math.min(aw/a,ah/b*(!wide&&b>a?1.5:1),6.6*dpr),s=Math.min(1,q/min),nx=Math.round(a*s),ny=Math.round(b*s),pt=q/s,bw=nx*pt,bh=ny*pt;
+    for(const o of PIC){const[a,b]=o.n,q=Math.min(aw/a,ah/b*(!wide&&b>a*2?1.5:1),6.6*dpr),s=Math.min(1,q/min),nx=Math.round(a*s),ny=Math.round(b*s),pt=q/s,bw=nx*pt,bh=ny*pt;
       o.g=[nx,ny];o.P=pt;o.box=[Math.round(box[0]+(aw-bw)/2),Math.round(box[1]+Math.min(ah-bh,(ah-bh)/2)),bw,bh];o.lod=Math.max(0,Math.log2(o.at[2]/nx)-.4);o.s=[nx/a,ny/b]}
     const max=Math.max(...PIC.map(o=>o.g[0]*o.g[1]));if(max>N){N=max;gl.bindBuffer(gl.ARRAY_BUFFER,ids);gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from({length:N},(_,i)=>i),gl.STATIC_DRAW)}
   }
@@ -1598,21 +1624,31 @@ void main(){
     gl.disable(gl.BLEND);
   }
 
-  /* which idea is up. When the page opens they go by once on their own, 2.4 s each, then it rests on Go Out. Anything you do ends that */
-  let want=-1,flood=0,lens=0,auto=6,wait=1.1;for(const o of PIC)o.a=o.e=0;
-  const pick=i=>{want=i;links.forEach((c,j)=>c.classList.toggle('on',j===i));still()};
-  const stop=()=>{if(auto>5)return;auto=6;strip.classList.remove('tour');if(want<0)pick(0)};
-  if(R.classList.contains('boot'))auto=0;
-  links.forEach((c,i)=>{for(const e of['pointerenter','focus'])c.addEventListener(e,()=>{stop();pick(i)})});
-  for(const e of['scroll','keydown'])addEventListener(e,stop,{passive:true});
-  art.addEventListener('click',()=>links[want]&&links[want].click());
+  /* which idea is up. They go round for good, TURN seconds each, and up is the clock that the line on the strip shows. Pointing at one or tabbing to it holds that one: once it has opened (FULL) the clock waits, and it goes on when you leave. A mouse that only lies there lets go after REST seconds */
+  const TURN=4.6,FULL=2,REST=4;
+  let want=-1,up=TURN-1.1,over=-1,key=-1,idle=0,px=0,py=0,flood=0,lens=0;for(const o of PIC)o.a=o.e=0;
+  const line=()=>links[want].style.setProperty('--p',RM?1:Math.min(1,up/TURN).toFixed(4));
+  const pick=i=>{want=i;up=0;line();links.forEach((c,j)=>c.classList.toggle('on',j===i));still()};
+  const held=()=>over<0?key:over,show=()=>{const i=held();if(i>=0&&i!==want)pick(i)};
+  links.forEach((c,i)=>{
+    /* only a pointer that really moved counts. When you click, read and scroll back, the page moves under a mouse that lies still, and that must not hold it */
+    c.addEventListener('pointermove',e=>{const m=e.screenX!==px||e.screenY!==py;px=e.screenX;py=e.screenY;if(m&&e.pointerType!=='touch'){over=i;idle=0;show()}});
+    c.addEventListener('pointerleave',()=>{over=-1;show()});
+    c.addEventListener('focus',()=>{if(c.matches(':focus-visible')){key=i;over=-1;show()}});
+    c.addEventListener('blur',()=>{key=-1});
+    c.addEventListener('click',()=>{over=key=-1;if(i!==want)pick(i)});
+  });
+  /* the picture is a link too. Just after a change that's still the one you see */
+  art.addEventListener('click',()=>{if(ok&&want>=0)links[PIC.reduce((b,o,i)=>o.a>PIC[b].a?i:b,want)].click()});
   function ideas(dt){
-    if(auto<6&&atlas.t&&(wait-=dt)<0){if(auto===5){stop();pick(0)}else{strip.classList.add('tour');pick(auto++);wait=2.4}}
+    if(over>=0&&(idle+=dt)>REST)over=-1;
+    if(atlas.t&&(held()<0||up<FULL)&&(up+=dt)>=TURN)pick((want+1)%PIC.length);
+    if(want>=0)line();
     const busy=PIC.some((o,i)=>i!==want&&o.a>.55);
     PIC.forEach((o,i)=>{const on=i===want;
       if(!on)o.a=Math.max(0,o.a-dt/.55);else if(!busy)o.a=Math.min(1,o.a+dt/1.05);
       o.e=clamp(o.e+(on&&o.a>.86&&o.t&&o.t.t?dt/.8:on?0:-dt/.3))});
-    lens+=(.9*inside-lens)*(1-Math.exp(-dt*3));flood+=(+(want===4||R.classList.contains('off'))-flood)*(1-Math.exp(-dt*2.2));
+    lens+=(.9*inside-lens)*(1-Math.exp(-dt*3));flood+=(+(want===0||R.classList.contains('off'))-flood)*(1-Math.exp(-dt*2.2));
   }
 
   /* pointer: moving paints and pushes, resting keeps a pool open under the cursor, leaving lets it close on its own */
@@ -1641,12 +1677,12 @@ void main(){
   function still(){
     if(!RM)return;const w=W,h=H2;resize();if(!ok)return;
     if(w!==W||h!==H2)for(let i=0;i<60;i++){const q=i/60;splat((box[0]+box[2]*(1.1-.25*q))/W,tall/H2*(.14+.07*Math.sin(q*4)),-6,2,.2,.006);step(1/60)}
-    PIC.forEach((o,i)=>{o.a=o.e=+(i===want)});flood=+(want===4||R.classList.contains('off'));draw();
+    PIC.forEach((o,i)=>{o.a=o.e=+(i===want)});flood=+(want===0||R.classList.contains('off'));draw();
   }
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;fail()});
   cv.addEventListener('webglcontextrestored',()=>{try{build();dirty=true;sec.classList.remove('nogl');still()}catch(e){console.error(e)}});
   try{build()}catch(e){console.error(e);return fail()}
-  if(auto)pick(0);
+  if(!R.classList.contains('boot'))pick(0);
   if(RM){new MutationObserver(still).observe(R,{attributes:true,attributeFilter:['class']});return}
   /* the fluid steps at most once every 10 ms. A 120 Hz screen skips every other frame, so it spreads the same as at 60 and costs half as much */
   let due=0;
@@ -1830,7 +1866,7 @@ function flip(){
   });
 }
 
-/* Mars, drawn in dots. They ride in as a flat ring of dust, settle into a planet when you reach it, and lift out of the way of the cursor.
+/* Mars, drawn in dots. They ride in as a flat ring of dust, settle into a planet on the way in, while the line about solid and dots is still on screen above it, and lift out of the way of the cursor.
    The dark and bright regions sit about where the real ones are. The side behind the text is the night side, so the words stay easy to read. */
 function planet(){
   const sec=$('#mars'),cv=$('#planet'),text=$('#program'),wide=matchMedia('(min-width:1000px)'),dpr=Math.min(devicePixelRatio||1,2);
@@ -1925,9 +1961,29 @@ void main(){
   if(RM){addEventListener('resize',()=>{if(ready)render(0)});return}
   add(sec,(t,dt)=>{
     if(!ready)return;
-    const r=cv.getBoundingClientRect(),c=(r.top+r.height/2)/innerHeight,want=wide.matches?clamp((1.1-c)/.48):clamp((.95-c)/.45),far=(want-form)*(1-Math.exp(-dt*5));
+    const r=cv.getBoundingClientRect(),c=(r.top+r.height/2)/innerHeight,want=wide.matches?clamp((1.35-c)/.5):clamp((1.15-c)/.45),far=(want-form)*(1-Math.exp(-dt*5));
     form+=clamp(far,-dt*.9,dt*.9);render(dt);
   });
+}
+
+/* Enyo's progress. A drone drops in over the game, flies the track to Jamlog and stays there, working. The lanes ahead of it light up once, then go back to being dots. */
+function trip(){
+  const root=$('#trip');if(RM||!root)return;
+  const pic=$('.pic',root),drone=$('.drone',root),lanes=$('.lanes',root),lit=lanes.cloneNode(true),END=4.6,put=(el,k,v)=>el.style.setProperty(k,v);let T=-1;
+  lit.classList.add('lit');lit.firstChild.remove();
+  /* when each ring arrives and when a word gets its colour (seconds). The pad comes first in the page */
+  const parts=[['.at',[2.3,1.55,2.9,3.2,3.5]],['.done em,.now em',[1.7,2.4]]].flatMap(([q,ts])=>$$(q,root).map((el,i)=>({el,at:ts[i]})));
+  /* a: dropping in. k: the flight, with the line drawn behind it. The higher the drone, the bigger it looks. Returns how far it still has to go */
+  const play=()=>{
+    const h=T<0?0:pic.clientHeight,a=ss(0,.9,T),k=ss(1.2,2.45,T);
+    for(const p of parts)p.el.classList.toggle('wait',T<p.at);
+    put(root,'--ln',k.toFixed(4));put(lit,'--s',lerp(h*.2-150,h,clamp((T-2.4)/1.9)).toFixed(1)+'px');
+    put(drone,'--o',ss(0,.4,T).toFixed(3));put(drone,'--dx',(26*(1-a)*(1-a)).toFixed(1)+'px');put(drone,'--up',(1+.3*Math.max(1-a,Math.sin(k*Math.PI))).toFixed(3));
+    return-h*.2*(1-k)-70*(1-a)};
+  play();
+  add(root,(t,dt)=>{if(T<0)return;const on=T<END;T+=dt;const y=on?play():0;if(on&&T>=END)lit.remove();
+    put(drone,'--dy',(y+Math.sin(T*2.1)*1.3*ss(2.45,3.2,T)).toFixed(2)+'px');put(drone,'--a',(T*560%360).toFixed(0)+'deg')});
+  const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();lanes.after(lit);T=0}},{rootMargin:'0px 0px -28% 0px'});o.observe(root);
 }
 
 /* The game window. The lens goes from robot to robot by itself, follows the cursor or a finger, and grows while you hold it there. */
@@ -1981,7 +2037,7 @@ function genie(){
 /* 9. The drum. Nine cards standing on a ring of dots. It turns once, from my first club role to President, and then it's yours: drag it, press a card, or use the buttons and arrow keys. */
 function cylinder(){
   const wrap=$('#cylWrap'),stage=$('#cylStage'),cyl=$('#cyl');if(RM||!wrap)return;
-  const recs=$$('.rec',cyl),n=recs.length,A=360/n,marks=$$('.floor .m',cyl),say=$('#cylSay'),wide=matchMedia('screen and (min-width:821px)');
+  const recs=$$('.rec',cyl),n=recs.length,A=360/n,marks=$$('.floor .m',cyl),say=$('#cylSay'),wide=matchMedia('screen and (min-width:821px) and (min-height:561px)');   /* a phone on its side can't fit a card and the buttons, so it keeps the list */
   const plates=recs.map(()=>D.createElement('i'));plates.forEach(b=>{b.className='cback'});cyl.prepend(...plates);
   const FIRST=-A*recs.findIndex(r=>$('.yr',r).textContent.startsWith('2022')),TURN=3.4;
   /* ang is where the drum is, v how fast it turns (degrees a second), to is where it's heading. turn: 0 waiting, up to 1 playing, 2 done */
@@ -2000,7 +2056,7 @@ function cylinder(){
     recs.forEach((r,i)=>{const turn='rotateY('+i*A+'deg) translateZ(';r.style.transform=turn+Rd+'px)';plates[i].style.transform=turn+(Rd-9)+'px)'});draw()};
   lay();addEventListener('resize',lay);wide.addEventListener('change',lay);
   /* you moved it: head for the nearest card and say which one it is */
-  const head=a=>{turn=2;rest=false;to=Math.round(a/A)*A;const r=recs[at(to)];say.textContent=['.yr','h3','.org'].map(q=>$(q,r).textContent).join(', ')};
+  const head=a=>{turn=2;rest=false;to=Math.round(a/A)*A;const r=recs[at(to)];say.textContent=['.yr','h3','.org'].map(q=>$(q,r).textContent).filter(Boolean).join(', ')};
   const go=d=>head((turn===2?to:ang)-d*A);
   $('#cylNext').addEventListener('click',()=>go(1));$('#cylPrev').addEventListener('click',()=>go(-1));
   stage.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&wide.matches&&!e.altKey&&!e.ctrlKey&&!e.metaKey){go(d);e.preventDefault()}});
@@ -2289,7 +2345,7 @@ function email(){
   });
   signoff();
 }
-/* The last picture on the page: his name in dots. The dots are read from the picture itself, one pixel each. They lie around as dust, gather once when you arrive (the blue ones first, the orange ones are still building), and after that they make room for the pointer. */
+/* The last picture on the page: my name in dots. The dots are read from the picture itself, one pixel each. They lie around as dust, gather once when you arrive (the blue ones first, the orange ones are still building), and after that they make room for the pointer. */
 function signoff(){
   const box=$('#signoff'),img=box&&$('img',box);if(RM||!img)return;
   const cv=D.createElement('canvas'),ctx=cv.getContext('2d');cv.setAttribute('aria-hidden','true');
@@ -2348,8 +2404,8 @@ function menu(){
 }
 /* The nav underlines the section you are in. */
 function where(){
-  const links=new Map($$('.nav nav a').map(a=>[a.hash.slice(1),a])),order=$$('main>section[id]'),group={game:'mars',more:'',record:'',skills:'',archive:'',contact:''};let on=null;
-  const set=()=>{let id='';for(const s of order){if(s.getBoundingClientRect().top<=innerHeight*.4)id=s.id;else break}
+  const links=new Map($$('.nav nav a').map(a=>[a.hash.slice(1),a])),order=$$('main>section[id]'),group={game:'mars',finished:'projects',more:'',record:'',skills:'',archive:'',contact:''};let on=null;
+  const set=()=>{let id='';for(const s of order){if(s.getBoundingClientRect().top<=Math.min(innerHeight*.4,360))id=s.id;else break}   /* Projects is short, so a tall window must not skip it */
     id=id in group?group[id]:id;const a=links.get(id)||null;if(a===on)return;if(on)on.removeAttribute('aria-current');if(a)a.setAttribute('aria-current','true');on=a};
   let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;set()})},{passive:true});set();
 }
@@ -2370,7 +2426,7 @@ function offline(){
   const paint=()=>{R.classList.toggle('off',off||demo);wifi.on=!(off||demo);show.hidden=off;
     if(off)say.innerHTML="You're offline right now, <span>and it still works.</span>";else say.innerHTML=online};
   const note=(text,secs,label,act)=>{clearTimeout(tm);barSay.textContent=text;barDo.hidden=!label;barDo.textContent=label||'';barDo.onclick=act||null;
-    bar.classList.toggle('on',!off&&!demo);bar.classList.add('in');if(secs)tm=setTimeout(hush,secs*1000)};
+    bar.classList.add('in');if(secs)tm=setTimeout(hush,secs*1000)};
   const hush=()=>{clearTimeout(tm);bar.classList.remove('in','play')};
 
   /* The band takes its place while it's out of sight and the page is still, so nothing jumps under the reader and a link still lands where it should. */
@@ -2422,21 +2478,22 @@ function offline(){
   const start=()=>idle().then(save).catch(()=>{});if(SW.controller)SW.addEventListener('controllerchange',start,{once:true});if(D.readyState==='complete')start();else addEventListener('load',start);
 }
 
-/* The wifi signal, drawn in dots around one solid dot, which is this device. Waves go out while you're connected, then it rests. When the connection drops, the arcs go quiet from the outside in and the solid dot stays. */
+/* The wifi signal, all of it in dots on one grid. The small bright cluster at the bottom is this device. Waves go out while you're connected, then it rests. When the connection drops, the arcs go quiet from the outside in and the cluster stays. */
 function signal(cv){
-  const c=cv.getContext('2d'),N=4,lit=Array(N).fill(1),me={on:true};let w=0,h=0,dpr=0,X,Y,S,G,dots=[],T=0,seen=-9,was=true,flip=-9,waves=[],dirty=true;
+  const c=cv.getContext('2d'),N=4,lit=Array(N).fill(1),me={on:true};let w=0,h=0,dpr=0,X,Y,S,G,dots=[],core=[],T=0,seen=-9,was=true,flip=-9,waves=[],dirty=true;
   const tint=[...Array(17)].map((_,i)=>'rgb('+[[64,127],[58,166],[52,184]].map(([a,b])=>Math.round(lerp(a,b,i/16)))+')');
-  /* where every dot sits, which arc it belongs to and how strongly. Worked out once per size. */
+  /* where every dot sits, which arc it belongs to and how strongly. Worked out once per size. The arcs are a whole number of dots apart, as big as fits with space all around. */
   const lay=()=>{const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!W||(W===w&&H===h&&d===dpr))return;w=W;h=H;dpr=d;cv.width=w*d;cv.height=h*d;dirty=true;
-    const wide=w>440;G=wide?9:7;X=(Math.round(w*(wide?.6:.5)/G)+.5)*G;Y=h-(wide?5.5:4.5)*G;S=(Y+G*2)/(N+.35);dots=[];
-    for(let y=G/2;y<h;y+=G)for(let x=G/2;x<w;x+=G){const d=Math.hypot(x-X,y-Y);if(d<G*2)continue;
-      const i=clamp(Math.round(d/S)-1,0,N-1),e=(d-S*(i+1))/(S*.235),fan=1-ss(.62,.98,Math.abs(Math.atan2(x-X,Y-y)));
-      dots.push({x,y,d,i,v:Math.exp(-e*e)*fan*(1-i*.13),edge:(wide?ss(0,w*.4,x):1)*ss(0,G*3,h-y)})}};
+    const side=w<cv.parentNode.clientWidth-1,mid=side?.56:.5;G=side&&w>500?9:7;const rows=(side?h:h+16)/G,n=Math.max(3,Math.floor(Math.min((rows-10)/4.35,(w*(1-mid)/G-3)/3.3)));
+    S=n*G;X=(Math.floor(w*mid/G)+.5)*G;Y=(Math.round((rows+n*4.35-2)/2)+.5)*G;dots=[];core=[];
+    for(let y=G/2;y<h;y+=G)for(let x=G/2;x<w;x+=G){const d=Math.hypot(x-X,y-Y);if(d<G*3.2){if(d<G*2.3)core.push([x,y]);continue}
+      const i=clamp(Math.round((d-G*2)/S)-1,0,N-1),e=(d-G*2-S*(i+1))/(S*.29),fan=1-ss(.62,.98,Math.abs(Math.atan2(x-X,Y-y)));
+      dots.push({x,y,d,i,v:Math.exp(-e*e)*fan*(1-i*.13),edge:(side?ss(0,w*.4,x):1)*ss(0,G*3,h-y)})}};
   const draw=()=>{c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
     for(const o of dots){let p=0;for(const s of waves){const q=(T-s)*S*1.9,e=(o.d-q)/(S*.34);if(e*e<6)p=Math.max(p,Math.exp(-e*e)*(1-ss(S*2,S*6,q)))}
       const v=o.v*lit[o.i],k=clamp(v*(.84+.3*p)+p*.16*o.edge),a=Math.max(o.edge*.8,ss(0,.3,v));if(a<.03)continue;
       c.globalAlpha=a;c.fillStyle=tint[Math.round(clamp(k*1.5)*16)];if(k<.06){const z=1.5+k*3;c.fillRect(o.x-z/2,o.y-z/2,z,z);continue}c.beginPath();c.arc(o.x,o.y,lerp(.8,G*.48,k),0,7);c.fill()}
-    c.globalAlpha=1;c.fillStyle='#7fa6b8';c.beginPath();c.arc(X,Y,G*1.25,0,7);c.fill()};
+    c.globalAlpha=1;c.fillStyle='#c3dce7';for(const[x,y]of core){c.beginPath();c.arc(x,y,G*.4,0,7);c.fill()}};
   if(RM){const still=()=>{lay();if(w){lit.fill(was?1:0);draw()}};new ResizeObserver(still).observe(cv);return{set on(v){was=v;still()}}}
   add(cv,(t,dt)=>{lay();if(!w)return;
     if(t-seen>.3)for(let i=0;i<3;i++)waves.push(t+.3+i*1.4);seen=T=t;
@@ -2448,7 +2505,7 @@ function signal(cv){
   return me;
 }
 
-for(const f of[liquid,reveal,run,flip,planet,lens,genie,cylinder,physics,tunnel,notes,email,menu,where,offline]){try{f()}catch(e){console.error(f.name,e)}}
+for(const f of[liquid,reveal,run,flip,planet,trip,lens,genie,cylinder,physics,tunnel,notes,email,menu,where,offline]){try{f()}catch(e){console.error(f.name,e)}}
 /* paper gets the page as it is without a script */
 for(const e of['beforeprint','afterprint'])addEventListener(e,()=>R.classList.toggle('js',e==='afterprint'));
 requestAnimationFrame(frame);
