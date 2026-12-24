@@ -144,7 +144,7 @@ header .name:hover svg{transform:translateX(-4px)}
 .me{margin-top:-.2em;font-size:clamp(20px,2vw,28px);line-height:1.4;letter-spacing:-.015em;max-width:27em;text-wrap:balance}
 .me a{text-decoration-color:var(--oxide-bright);text-decoration-thickness:2px}
 .me a:hover{color:var(--oxide-bright)}
-.named{grid-column:2;max-width:38em;font-size:17px;line-height:1.5;color:var(--ash)}
+.named{grid-column:2;max-width:38em;font-size:17px;line-height:1.5;color:var(--ash);text-wrap:balance}
 
 /* ---- the plan. Three parts side by side, and the rows of all three line up. */
 .trio{--g:36px;display:grid;grid-template-columns:calc(var(--c) + var(--pad) + var(--g)) calc(var(--c) + var(--g)*2) minmax(0,1fr);--c:calc((100% - var(--pad)*2 - var(--g)*4)/3);grid-template-rows:repeat(5,auto)}
@@ -201,7 +201,7 @@ header .name:hover svg{transform:translateX(-4px)}
 /* ---- progress, footer */
 .progress{background:var(--oxide);color:var(--void);padding:clamp(72px,11vh,132px) var(--pad);overflow-x:clip}
 .progress .lede{margin-top:24px}
-.together .lede,.progress .lede{text-wrap:balance}
+.together .lede,.progress .lede,.kit p{text-wrap:balance}
 .way{position:relative;margin-top:clamp(-150px,48px - 11.3vw,-20px)}
 .land,.strip{display:block;width:100%;overflow:visible}
 .strip{display:none}
