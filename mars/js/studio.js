@@ -39,18 +39,38 @@ class MeshView extends View {
   constructor(st, cv) {
     super(st, cv); this.floor(0, .2, '#0d3a4e'); this.hemi.groundColor.set('#8cc3da'); this.hemi.color.set('#f0fbff'); this.lines = new Lines(); this.s.add(this.lines.mesh);
     const r = this.r = makeRover(); r.g.position.set(-5.4, 0, 1.3); r.g.rotation.y = -2.2; r.g.scale.setScalar(.82); this.s.add(r.g); const s = this.o = makeScout(); s.g.scale.setScalar(.85); this.s.add(s.g);
-    this.n = [[-2.3, -2], [-1.7, 2.6], [.6, .3], [2.5, -2.6], [2.7, 2.5]].map(([x, z], i) => { const o = makeRelay(); o.g.position.set(x, 0, z); o.g.rotation.y = i * 1.3; this.s.add(o.g); return { o, p: v3(x, 2.68, z), up: true, wob: 0 }; });
-    this.a = { p: v3(-5.9, 2.4, .8), up: true }; this.b = { p: v3(5.3, 3.5, -.2), up: true }; this.say = document.getElementById('meshState') || {};
+    this.n = [[-2.3, -2], [-1.7, 2.6], [.6, .3], [2.5, -2.6], [2.7, 2.5]].map(([x, z], i) => { const o = makeRelay(); o.g.position.set(x, 0, z); o.g.rotation.y = i * 1.3; this.s.add(o.g); return { o, p: v3(x, 2.68, z), up: true, wob: 0, lean: i === 3 ? -.5 : .5 }; });
+    this.a = { p: v3(-5.9, 2.4, .8), up: true }; this.b = { p: v3(5.3, 3.5, -.2), up: true }; this.spots = this.n.map(n => [n, n.p.clone().setY(1.2), 1.35]);
+    s.g.position.set(5.3, 3.52, -.2); this.box = [...this.n.map(n => n.o.g), r.g, s.g].map(g => { const b = new T.Box3().setFromObject(g), c = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) c.push(v3(x, y, z)); return c; });
+    this.say = document.getElementById('meshState'); this.text = this.say.firstElementChild; this.say.onclick = () => this.press(this.who); this.gone = 0;
   }
-  tap(key) { const k = key ? this.n.find(n => !n.up) || this.n[2] : this.pick(this.n.map(n => [n, n.p.clone().setY(1.2), 1.35])); if (!k) return; k.up = !k.up; k.wob = 1; k.o.lamp.emissiveIntensity = k.up ? .9 : 0; k.o.lamp.color.set(k.up ? '#9fdcf5' : '#40464a'); k.up ? sound.fix() : sound.zap(); this.touched = true; }
+  tap(key) { this.press(key ? this.n.find(n => !n.up) || this.who : this.pick(this.spots)); }
+  press(k) { if (!k) return; this.used = this.hot.has(k); k.up = !k.up; k.wob = 1; k.o.lamp.emissiveIntensity = k.up ? .9 : 0; k.o.lamp.color.set(k.up ? '#9fdcf5' : '#40464a'); k.up ? sound.fix() : sound.zap(); this.last = k; this.awake = 3; }
+  step(dt) { super.step(dt); if (this.w) this.note(dt); }
+  /** The message hangs on the relay it's about, like a flag on a pole. It tries above and below, and picks the spot that covers the least. */
+  note(dt) {
+    const { w, h, cam, say, who, box, L } = this, fade = go => go && this.at && !this.st.still && (this.gone += dt) < .14; if (fade(who !== this.at)) return say.classList.remove('on');
+    if (this.text.textContent !== this.msg) this.text.textContent = this.msg; const W = say.offsetWidth, H = say.offsetHeight; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); const at = p => { const q = p.clone().project(cam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; };
+    const B = box.map(c => { const p = c.map(at), X = p.map(q => q[0]), Y = p.map(q => q[1]); return { l: Math.min(...X), r: Math.max(...X), t: Math.min(...Y), b: Math.max(...Y) }; }), S = L.map(([a, b]) => [at(a.p), at(b.p)].sort((a, b) => a[0] - b[0])), on = ([a, b], x) => lerp(a[1], b[1], clamp((x - a[0]) / (b[0] - a[0] || 1)));
+    const me = B[this.n.indexOf(who)], tip = at(who.o.tip.getWorldPosition(v3())), foot = at(who.p.clone().setY(0));
+    const spot = (up, k) => { // k slides the flag to one side of its pole
+      const X = up ? tip[0] : foot[0], x = clamp(X - W / 2 + k * (W / 2 - 18), 12, w - W - 12), l = x - 6, r = x + W + 6, Y = [...B.filter(b => b.r > l && b.l < r).map(b => up ? b.t : b.b), ...S.filter(s => s[1][0] > l && s[0][0] < r).flatMap(s => [on(s, l), on(s, r)])];
+      const y = clamp(up ? Math.min(tip[1] - 14, ...Y) - 8 - H : Math.max(foot[1], ...Y) + 10, 0, h - H), hit = B.filter(b => b.r > l && b.l < r && b.b > y - 2 && b.t < y + H + 2).length, past = B.filter(b => b !== me && X > b.l && X < b.r && (up ? b.t < me.t : b.b > me.b)).length, cross = S.filter(s => X > s[0][0] && X < s[1][0] && (up ? on(s, X) < tip[1] - 6 : on(s, X) > foot[1])).length;
+      return { up, k, X, x, y, end: up ? tip[1] - 9 : foot[1] + 5, cost: hit * 20 + past * 9 + cross * 3 + Math.abs(k) - (who === this.at && up === this.up && k === this.k) };
+    };
+    const b = [spot(true, 0), spot(false, 0), spot(true, -1), spot(true, 1), spot(false, -1), spot(false, 1)].reduce((a, b) => b.cost < a.cost ? b : a), moved = who !== this.at || b.up !== this.up || b.k !== this.k; if (fade(moved && who === this.at)) return say.classList.remove('on');
+    this.at = who; this.up = b.up; this.k = b.k; this.gone = 0; const y = this.y = moved || this.st.still ? b.y : damp(this.y, b.y, 14, dt), px = v => Math.round(v * 2) / 2 + 'px';
+    say.style.transform = `translate(${px(b.x)},${px(y)})`; for (const [k, v] of [['--x', b.X - b.x], ['--y', b.up ? H : b.end - y], ['--h', Math.max(0, b.up ? b.end - y - H : y - b.end)]]) say.style.setProperty(k, px(v)); say.classList.add('on');
+  }
   update(dt) {
     const N = [this.a, ...this.n, this.b], on = N.filter(n => n.up), R = 5.6, L = [], from = new Map([[this.a, null]]), q = [this.a]; spinRotors(this.o, dt, this.st.still ? 0 : 26); this.b.p.y = 3.4 + Math.sin(this.t * 1.4) * .12; this.o.g.position.copy(this.b.p); this.o.g.rotation.y = 1.2 + Math.sin(this.t * .4) * .2; this.r.head.rotation.y = Math.sin(this.t * .5) * .6 - .3;
     for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) if (on[i].p.distanceTo(on[j].p) < R && !(on[i] === this.a && on[j] === this.b)) L.push([on[i], on[j]]); L.sort((x, y) => x[0].p.distanceTo(x[1].p) - y[0].p.distanceTo(y[1].p));
     while (q.length) { const n = q.shift(); for (const [x, y] of L) { const o = x === n ? y : y === n ? x : null; if (o && !from.has(o)) { from.set(o, n); q.push(o); } } } const hot = []; let k = this.b; while (from.get(k)) { hot.push([from.get(k), k]); k = from.get(k); }
     this.lines.view.value.set(this.st.W, this.st.H); this.lines.begin(); for (const [x, y] of L) this.lines.seg(x.p, y.p, { c: col('#ffffff'), a: .55, w: 1.6 * this.st.d }); let at = 0; for (const [x, y] of hot.reverse()) { this.lines.seg(x.p, y.p, { c: col('#e4572e'), a: 1, w: 7 * this.st.d, dash: .62, flow: this.st.still ? 0 : 3, at }); at += x.p.distanceTo(y.p); } this.lines.end();
-    for (const n of this.n) { n.wob = Math.max(0, n.wob - dt * 1.4); const w = Math.sin(n.wob * 22) * n.wob * n.wob; n.o.body.scale.set(1 + w * .1, 1 - w * .15, 1 + w * .1); n.o.body.rotation.z = damp(n.o.body.rotation.z, n.up ? 0 : .5, 7, dt); }
-    const down = this.n.some(n => !n.up), msg = !hot.length ? 'Cut off. Press one to bring it back' : down ? 'Went around it' : this.touched ? 'Getting through' : 'Press a relay to break it'; if (this.say.textContent !== msg) this.say.textContent = msg;
-    const y = clamp(this.yaw, -.9, .9), n = Math.max(1, 1.56 / (this.w / this.h || 1.56)), d = 21.5 * n; this.cam.position.set(Math.sin(y) * d * .82, d * .5, Math.cos(y) * d * .82); this.cam.lookAt(0, 1.2, 0);
+    for (const n of this.n) { n.wob = Math.max(0, n.wob - dt * 1.4); const w = Math.sin(n.wob * 22) * n.wob * n.wob; n.o.body.scale.set(1 + w * .1, 1 - w * .15, 1 + w * .1); n.o.body.rotation.z = damp(n.o.body.rotation.z, n.up ? 0 : n.lean, 7, dt); }
+    this.L = L; this.hot = new Set(hot.flat()); const k1 = this.last, cut = !hot.length; this.who = cut && k1.up ? this.n.find(n => !n.up) : k1 || this.n[0]; if (this.ptr) this.cv.style.cursor = !this.drag && this.pick(this.spots) ? 'pointer' : '';
+    this.msg = cut ? 'Cut off. Press to fix it' : !k1 ? 'Press a relay to break it' : k1.up ? 'Working again' : this.used ? 'Went around it' : 'Didn\'t need that one';
+    const y = clamp(this.yaw, -.7, .7), n = Math.max(1, 1.64 / (this.w / this.h || 1.64)), d = 21.5 * n, a = Math.sin(y), c = Math.cos(y); this.cam.position.set(a * d * .82 + c * .15, d * .5 + .5, c * d * .82 - a * .15); this.cam.lookAt(c * .15, 1.7, -a * .15);
   }
 }
 

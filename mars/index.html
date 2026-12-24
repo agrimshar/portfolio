@@ -26,7 +26,7 @@
 <link rel="modulepreload" href="js/vendor/three.module.min.js">
 <link rel="modulepreload" href="js/vendor/three.core.min.js">
 <!-- without scripts the 3D pictures become still ones, and the buttons that need a script step aside -->
-<noscript><style>canvas,#play,#copy,#again,.switches,.state,.trip,.together .lede,.live,.links [href="#kit"]{display:none!important}.still{display:block!important}</style></noscript>
+<noscript><style>canvas,#play,#copy,#again,.switches,.trip,.together .lede,.links [href="#kit"]{display:none!important}.still{display:block!important}</style></noscript>
 </head>
 <body>
 
@@ -81,7 +81,7 @@
   </div>
   <div class="said">
   <p class="light" id="light">Light takes 3 to 22 minutes to get from Earth to Mars, depending on where the two planets are.</p>
-  <p class="me">I'm Agrim, a computer engineering student in Toronto. I nearly died hiking in Switzerland, and now I'm building <a href="/#hiyp">a shirt that helps you survive with no signal</a>. Enyo is the same problem for robots, in the place where help is furthest away.</p>
+  <p class="me">I'm Agrim, a computer engineering student in Toronto. I nearly died hiking in Switzerland, and now I'm building <a href="/#hiyp">a shirt that helps you survive with no signal</a>. Enyo is the same idea for robots on Mars, where help is a whole planet away.</p>
   <p class="named">Enyo is a Greek goddess of war. She goes into battle with Ares, the Greek Mars.</p>
   </div>
 </section>
@@ -106,7 +106,7 @@
     <h2 id="h-mesh">Mesh</h2>
     <p class="lede">I want robots to talk to each other without a central server.</p>
   </div>
-  <div class="stage"><canvas data-view="mesh" tabindex="0" role="button" aria-label="A rover and a drone passing messages through five relays. Press a relay to break it."></canvas><img class="still" src="/img/mars-mesh.webp" width="912" height="778" alt="A rover and a drone passing messages through five relays" loading="lazy" decoding="async"><p class="state" id="meshState" role="status">Getting through</p></div>
+  <div class="stage"><canvas data-view="mesh" tabindex="0" role="button" aria-label="A rover and a drone passing messages through five relays. Press a relay to break it."></canvas><img class="still" src="/img/mars-mesh.webp" width="912" height="778" alt="A rover and a drone passing messages through five relays" loading="lazy" decoding="async"><p class="state" id="meshState" role="status"><span>Press a relay to break it</span></p></div>
   <dl>
     <div><dt>Passing it on</dt><dd>If two robots can't hear each other, a third one carries the message between them.</dd></div>
     <div><dt>When one breaks</dt><dd>Messages go around it. If nobody's in range, a robot keeps what it knows and shares it later.</dd></div>
@@ -121,7 +121,7 @@
   </div>
   <div class="stage"><canvas data-view="vision" role="img" aria-label="A field of dots in the shape of a landscape, filling in wherever Scout looks"></canvas><img class="still" src="/img/mars-vision.webp" width="912" height="778" alt="A field of dots in the shape of a landscape, with Scout above it" loading="lazy" decoding="async"></div>
   <dl>
-    <div><dt>From photos to ground</dt><dd>Every photo becomes a handful of points in space. Collect enough of them and you have the shape of the land.</dd></div>
+    <div><dt>From photos to a map</dt><dd>Every photo becomes a handful of points in space. Collect enough and you have the shape of the land.</dd></div>
     <div><dt>What it's for</dt><dd>It marks what's safe to drive on, what's too steep, and what nobody has looked at yet.</dd></div>
     <div><dt>Closer to home</dt><dd>Caves, mines and collapsed buildings. Places with no map to download.</dd></div>
   </dl>
@@ -134,15 +134,19 @@
   <div class="switches" role="group" aria-label="Turn each part on or off">
     <button aria-pressed="true" data-k="scout"><i></i><span>Scout</span></button><button aria-pressed="true" data-k="mesh"><i></i><span>Mesh</span></button><button aria-pressed="true" data-k="vision"><i></i><span>Vision</span></button>
   </div>
-  <p class="verdict" id="verdict" role="status">Scout looks, Vision maps, Mesh shares. The rover drives somewhere it's never been.</p>
+  <p class="verdict" id="verdict" role="status">Scout looks around, Vision makes the map, and Mesh shares it. Now the rover can drive somewhere it's never been.</p>
 </section>
 
 <section class="honest" id="real">
   <h2>What's real in the game</h2>
+  <!-- the drawings are real too: where the planets are today, a route the game found on its own map, and a cut through its ridge -->
   <ul>
-    <li>The wait for Earth is worked out from where both planets are right now.</li>
-    <li>Scout finds its own route with A*, and changes its mind when it's wrong.</li>
-    <li>The radios need range and a clear line over the ridge.</li>
+    <li><svg class="orbits" viewBox="0 0 360 216" aria-hidden="true"><g transform="matrix(98 0 0 49 180 108)"><ellipse transform="rotate(23)" cx="-0.017" rx="1.000" ry="1.000"/><ellipse transform="rotate(-104)" cx="-0.142" rx="1.524" ry="1.517"/></g><circle class="sun" cx="180" cy="108" r="13"/><path class="way" id="ray" d="M274 119 293 165"/><circle class="e" id="now-earth" cx="274" cy="119" r="11"/><circle class="m" id="now-mars" cx="293" cy="165" r="8"/></svg>
+      <p>The wait for Earth is worked out from where both planets are right now. <span id="wait"></span></p></li>
+    <li><svg class="route" aria-hidden="true" viewBox="0 0 360 216"><path class="guess" d="M55 168 296 130"/><path class="rock" d="M170 -20Q168 -20 162 -10Q156 0 158 17Q160 34 164 45Q168 56 174 58Q181 61 189 61Q198 61 198 58Q198 56 193 45Q187 34 184 14Q181 -6 176 -13Q172 -20 170 -20zM-11 32Q-13 32 -18 36Q-23 39 -23 49Q-24 60 -18 64Q-12 69 -4 70Q4 71 9 65Q13 59 12 51Q12 43 8 38Q4 33 -2 32Q-9 31 -11 32zM191 86Q189 86 188 90Q186 95 192 118Q198 142 197 148Q197 155 200 168Q203 181 201 198Q199 215 200 217Q202 218 211 219Q219 219 224 217Q228 216 231 211Q233 206 230 191Q227 176 228 163Q229 151 228 135Q226 120 223 111Q219 101 213 94Q206 88 200 87Q194 86 191 86zM383 103Q383 103 382 107Q381 112 382 115Q383 117 384 115Q385 112 384 108Q383 103 383 103zM243 149Q241 150 239 154Q238 159 239 162Q241 166 245 168Q249 170 254 169Q258 169 260 166Q261 163 261 159Q262 155 260 152Q258 150 252 149Q245 148 243 149z"/><path class="way" d="M55 168Q131 114 143 106Q156 98 166 93Q176 88 184 85Q192 82 197 82Q203 82 209 84Q215 85 223 88Q231 91 239 96Q248 100 296 130"/><circle cx="55" cy="168" r="8"/><circle cx="296" cy="130" r="8"/></svg>
+      <p>Scout finds its own route with A*, and changes its mind when it's wrong.</p></li>
+    <li><svg class="radio" viewBox="0 0 360 216" aria-hidden="true"><path class="guess" d="M55 146H300"/><path class="rock" d="M-5 172Q60 172 64 171Q68 171 74 169Q79 167 85 172Q90 178 94 178Q98 179 101 178Q104 178 106 176Q109 174 113 170Q117 165 123 167Q128 168 138 169Q147 169 149 169Q150 168 153 160Q155 151 157 150Q158 148 161 137Q164 125 165 116Q166 106 168 105Q169 103 170 94Q172 86 173 85Q175 84 177 74Q180 65 192 65Q205 64 206 65Q207 66 213 107Q218 149 220 151Q221 153 224 162Q226 171 228 172Q229 173 250 171Q270 169 289 172Q308 174 312 174Q316 174 319 172Q322 171 323 172Q325 172 329 176Q333 180 335 181Q338 182 342 181Q346 180 349 177Q352 174 353 174Q355 174 357 175Q360 177 365 177L365 220H-5z"/><path class="way" d="M55 146 180 39 300 148"/><path class="post" d="M55 172V146M180 65V39M300 174V148"/><circle cx="55" cy="146" r="8"/><circle cx="180" cy="39" r="8"/><circle cx="300" cy="148" r="8"/></svg>
+      <p>The radios only reach so far, and they can't talk through rock.</p></li>
   </ul>
 </section>
 

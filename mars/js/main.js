@@ -1,4 +1,4 @@
-import { lightDelay, spell } from './delay.js';
+import { lightDelay, position, spell } from './delay.js';
 import { GLYPH } from './glyphs.js';
 import { sound } from './sound.js';
 import './kit.js';
@@ -17,9 +17,13 @@ $('#copy').onclick = async e => { const b = e.currentTarget; try { await navigat
     const say = !back ? `This dot left Earth when you opened the page. It's moving at the speed of light, and it still needs ${spell(d - s)} to get to Mars.` : k < 1 ? `Your dot reached Mars after ${one}. Now you're waiting for the answer to come back.` : `There and back in ${spell(d * 2)}. That's one question.`; if (say !== last) p.textContent = last = say; };
   if (trip && p) { run(); setInterval(run, 1000); } }
 
+// ---- the little solar system, with both planets where they are today
+if ($('#wait')) { const T = (Date.now() / 864e5 - 10957.5) / 36525, a = -80 * Math.PI / 180, put = n => { const [x, y] = position(n, T), p = [180 + 98 * (x * Math.cos(a) - y * Math.sin(a)), 108 + 49 * (x * Math.sin(a) + y * Math.cos(a))].map(v => v.toFixed(1)), c = $('#now-' + n); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); return p.join(' '); };
+  $('#ray').setAttribute('d', `M${put('earth')} ${put('mars')}`); $('#wait').textContent = `Today it's ${spell(lightDelay()).replace(' ', '\u00a0')} each way.`; }
+
 // ---- take a part away and see what the rover does. The words work even when the picture can't.
 let world, game, studio;
-const LINES = { '111': 'Scout looks, Vision maps, Mesh shares. The rover drives somewhere it\'s never been.', '011': 'Without Scout, nobody has seen the other side. The rover stops where its map ends.', '101': 'Without Mesh, Scout has the whole map and nobody else does. The rover sits and waits.', '110': 'Without Vision it\'s all just photos. Scout flew right over the road, but there\'s no map to drive on.' };
+const LINES = { '111': 'Scout looks around, Vision makes the map, and Mesh shares it. Now the rover can drive somewhere it\'s never been.', '011': 'Without Scout, nobody has seen the other side. The rover stops where its map ends.', '101': 'Without Mesh, Scout has the whole map and nobody else does. The rover sits and waits.', '110': 'Without Vision it\'s all just photos. Scout flew right over the road, but there\'s no map to drive on.' };
 $$('.switches button').forEach(b => b.onclick = () => {
   const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); on ? sound.fix() : sound.cut(); studio?.view('toy')?.toggle(b.dataset.k);
   const k = $$('.switches button').map(x => +(x.getAttribute('aria-pressed') === 'true')).join('');
@@ -30,7 +34,7 @@ $$('.switches button').forEach(b => b.onclick = () => {
 const can3D = () => { try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch { return false; } };
 /** No 3D. The stills behind the canvases show up instead, and one line says why. */
 function flat(why, again) {
-  const b = $('#play'), p = document.createElement('p'); for (const e of [...$$('canvas'), $('#meshState'), $('#again')]) if (e) e.hidden = true;
+  const b = $('#play'), p = document.createElement('p'); for (const e of [...$$('canvas'), $('#again')]) if (e) e.hidden = true;
   p.className = 'need'; p.setAttribute('role', 'status'); p.textContent = why; b.closest('.row').after(p); if (again) { b.disabled = false; b.textContent = 'Try again'; b.onclick = () => location.reload(); } else b.hidden = true;
 }
 
