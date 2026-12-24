@@ -1538,7 +1538,7 @@ void main(){
   function photo(src){
     const o={t:null},put=im=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
       for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);o.t=t;still()};
-    (files[src]=files[src]||new Promise((y,n)=>{const im=new Image();im.onload=()=>y(im);im.onerror=n;im.src=src})).then(put).catch(()=>{});return o;
+    (files[src]=files[src]||new Promise((y,n)=>{const im=new Image();im.onload=()=>y(im);im.onerror=n;im.src=src})).then(put).catch(()=>{if(o===atlas)fail()});return o;   // no pictures? Then the still
   }
   function mk(w,h){
     const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
