@@ -90,6 +90,7 @@
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/hero-ideas.webp" as="image">
 <script>/* The opening plays once per visit, and never on a link to a section. */
 (e=>{let seen=1;try{seen=sessionStorage.seen;sessionStorage.seen=1}catch(_){}
 e.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':seen||location.hash.length>1?'':' boot')})(document.documentElement)</script>
@@ -101,7 +102,7 @@ e.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':s
 :root{
   --void:#0c0b0a; --surface:#141210; --raised:#1d1a17; --rule:#2a2622; --border:#6e655c;
   --ink:#f3efe9; --ash:#9a938b; --dust:#857d75;
-  --oxide:#e4572e; --oxide-bright:#ff7a4d; --oxide-deep:#7c2a12;
+  --oxide:#e4572e; --oxide-bright:#ff7a4d;
   --earth:#7fa6b8; --earth-deep:#2c4652; --go:#6fd58e;
   --font-sans:"Host Grotesk","Helvetica Neue",Arial,sans-serif;
   --font-mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -113,7 +114,7 @@ e.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' rm':s
 @media (max-width:820px){:root{--gutter:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--void);overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{background:var(--void);overflow-x:clip;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--void);color:var(--ink);font:400 16px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration-color:var(--border);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--oxide)}
@@ -123,9 +124,10 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 .mono{font:400 12px/1.5 var(--font-mono);letter-spacing:-.01em;color:var(--ash);font-variant-numeric:tabular-nums}
 .frame{max-width:var(--frame);margin:0 auto;border-inline:1px solid var(--rule);position:relative}
-section[id],article[id],.anchor{scroll-margin-top:var(--nav)}
+section[id],article[id]{scroll-margin-top:var(--nav)}
+a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab never leaves the focus under the menu */
 .sec{position:relative;border-top:1px solid var(--rule);padding:var(--space-9) var(--gutter)}
-@media (max-width:820px){.sec{padding-block:64px}.sec .lede{margin-top:var(--space-4);font-size:17px}.work-grid,.cards,.xp,.notes,.pit,.cyl-wrap{margin-top:var(--space-6)!important}.ghost{margin-top:var(--space-5)!important}}
+@media (max-width:820px){.sec{padding-block:64px}.sec .lede{margin-top:var(--space-4);font-size:17px}.xp,.notes,.pit,.cyl-wrap{margin-top:var(--space-6)!important}}
 .tick::before,.tick::after{content:"";position:absolute;top:-6px;width:11px;height:11px;z-index:3;pointer-events:none;
   background:linear-gradient(var(--border),var(--border)) center/100% 1px no-repeat,linear-gradient(var(--border),var(--border)) center/1px 100% no-repeat}
 .tick::before{left:-6px}.tick::after{right:-6px}
@@ -137,6 +139,7 @@ section[id],article[id],.anchor{scroll-margin-top:var(--nav)}
 .btn-primary:hover{background:var(--oxide-bright)}
 .btn-quiet{border-color:var(--border);color:var(--ink);background:transparent}
 .btn-quiet:hover{border-color:var(--ink)}
+@media (pointer:coarse){.btn,#projects .btn{height:44px}}
 /* status: a dot and a plain word. blue = done, orange = building, hollow ring = on paper */
 .chip{display:inline-flex;align-items:center;gap:8px;font:400 12px/1.3 var(--font-mono);letter-spacing:-.01em;color:var(--earth)}
 .chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
@@ -203,6 +206,15 @@ section[id],article[id],.anchor{scroll-margin-top:var(--nav)}
 @keyframes bootU{from{opacity:0;transform:translateY(26px)}}
 @keyframes bootN{from{opacity:0;transform:translateY(-100%)}}
 @keyframes bootP{from{opacity:0;transform:scale(.3)}}
+/* on paper: dark ink, no menu, no scenes. The script steps aside before printing, so this is the plain page */
+@media print{
+  :root{--void:#fff;--surface:#fff;--raised:#fff;--ink:#111;--ash:#444;--dust:#555;--rule:#ccc;--border:#999;--oxide:#b8401c;--oxide-bright:#b8401c;--earth:#3d687b;color-scheme:light}
+  .nav,.skip,.fab,#offline,#liquid,#art,.rig,.mars-sky,#warp,#picks,#pit,#pitSay,.write .cp,.signoff{display:none!important}
+  .hero{min-height:0!important}#used{display:grid!important}
+  .note-in{content-visibility:visible!important}.note-in,.step,.rec .did,.goout p,.goout .name span{color:#333!important}
+  .btn-primary{color:var(--ink);border-color:var(--border)}.plate{transform:none!important;opacity:1!important}
+  .job-row li,.rec,.more-list li,.plate,.lens,.map,.screens{break-inside:avoid}h2,h3{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -211,7 +223,7 @@ section[id],article[id],.anchor{scroll-margin-top:var(--nav)}
 <style>
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav);background:rgba(12,11,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .nav-in{max-width:var(--frame);height:100%;margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:var(--space-6);border-inline:1px solid var(--rule)}
-.mark{font:500 16px/1 var(--font-sans);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.mark{font:500 16px/var(--nav) var(--font-sans);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .nav nav{margin-right:auto}
 .nav ul{display:flex;gap:var(--space-5)}
 .nav ul a{font-size:14px;color:var(--ash);text-decoration:none}
@@ -222,6 +234,7 @@ section[id],article[id],.anchor{scroll-margin-top:var(--nav)}
 .nav{transition:border-color .6s}
 .off .nav{border-color:var(--oxide)}
 .nav .btn{height:34px;padding:0 12px;font-size:13px}
+.nav .btn::before{content:"";position:absolute;inset:-6px 0}
 @media (max-width:820px){.nav nav{display:none}.nav-in{justify-content:space-between}}
 </style>
 <header class="nav">
@@ -323,7 +336,7 @@ section[id],article[id],.anchor{scroll-margin-top:var(--nav)}
 .band .go{margin-top:28px}
 .band .say,.band .res{text-wrap:pretty}
 /* Go Out: his app's own dark red behind three real screens. They sit on steps, run off the bottom edge and drift a little as you scroll. */
-.goout{margin-top:var(--space-8);background:#1e070e;overflow:hidden}
+.goout{margin-top:var(--space-8);background:#1e070e;overflow:clip}
 .goout .top{display:grid;grid-template-columns:5fr 7fr;padding-top:var(--space-8)}
 .goout .top>*{padding-inline:var(--gutter)}
 .goout .say{margin-top:34px}
@@ -369,7 +382,7 @@ section[id],article[id],.anchor{scroll-margin-top:var(--nav)}
 .run .cur{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;will-change:transform}
 .run .cur svg{display:block;width:17px;height:17px;fill:var(--ink);stroke:var(--void);stroke-width:1.2}
 .run .cur span{position:absolute;left:13px;top:15px;padding:4px 7px;border-radius:var(--radius-sm);font:500 12px/1.2 var(--font-mono);letter-spacing:-.02em;white-space:nowrap;background:var(--c,var(--ink));color:var(--void)}
-.run .again{justify-self:start;margin:var(--space-4) 0 0 calc(var(--w) + var(--lead));height:38px;visibility:hidden}
+.run .again{justify-self:start;margin:var(--space-4) 0 0 calc(var(--w) + var(--lead));visibility:hidden}
 .run .again.on{visibility:visible}
 html:not(.js) .run .again,.rm .run .again{display:none}
 @media (max-width:1100px){.screens{aspect-ratio:1240/540}.screens figure:nth-child(1){margin-top:-32%}.run{--w:200px;--lead:32px;--r:104px}.run .cur span{left:4px;top:19px;transform:translateX(-50%)}.half .res,.half .say{font-size:16px}}
@@ -395,7 +408,7 @@ html:not(.js) .run .again,.rm .run .again{display:none}
 <section class="sec tick" id="projects">
   <h2 class="h2">Projects</h2>
   <p class="lede">I make most of my stuff with AI agents now. I come up with the idea and the workflow, they write the code, and I review all of it. A few years ago, this would've taken me months.</p>
-  <p class="key"><span>If the picture is solid, it's real.</span> <span>If it's made of dots, I'm still building it.</span></p>
+  <p class="key" id="build"><span>If the picture is solid, it's real.</span> <span>If it's made of dots, I'm still building it.</span></p>
 
   <article class="band goout" id="go-out">
     <div class="top">
@@ -502,6 +515,7 @@ html:not(.js) .run .again,.rm .run .again{display:none}
   .job-row b{display:block;margin-bottom:var(--space-3);font-size:38px}
   .job-row li p{font-size:16px}
 }
+@media (max-width:720px){.months .since{display:none}}
 @media (max-width:350px){.months .mono{letter-spacing:-.07em}}
 </style>
 <section class="sec tick" id="experience">
@@ -517,7 +531,7 @@ html:not(.js) .run .again,.rm .run .again{display:none}
       <span class="mono y" style="left:0">2023</span><span class="mono y" style="left:23.077%">2024</span><span class="mono y" style="left:46.154%">2025</span><span class="mono y" style="left:69.231%">2026</span><span class="mono y" style="left:92.308%">2027</span>
     </div>
     <article class="job-row">
-      <div><h3>Data Engineer, <span>Flipp</span></h3><p class="mono">Toronto. <span>May 2025 to Sep 2026.</span></p></div>
+      <div><h3>Data Engineer, <span>Flipp</span></h3><p class="mono">Data Enablement Team, Toronto. <span>May 2025 to Sep 2026.</span></p></div>
       <ul>
         <li><b aria-hidden="true">$16k</b><p>Led the Databricks runtime migration and moved streams to nightly batch. This saved $16k a month in compute and cut runtimes&nbsp;by&nbsp;33%.</p></li>
         <li><b aria-hidden="true">2 PB+</b><p>Built batch and Kafka streaming pipelines that process 2 PB+ a month, used for analytics, billing and AI across 6,000+ businesses.</p></li>
@@ -526,7 +540,7 @@ html:not(.js) .run .again,.rm .run .again{display:none}
       </ul>
     </article>
     <article class="job-row">
-      <div><h3>Data Engineering Intern, <span>Westlake Pipe and Fittings</span></h3><p class="mono">Toronto. <span>Jan to Aug 2024.</span></p></div>
+      <div><h3>Data Engineering Intern, <span>Westlake Pipe and Fittings</span></h3><p class="mono">Internal Platforms, Toronto. <span>Jan to Aug 2024.</span></p></div>
       <ul>
         <li><b aria-hidden="true">85%</b><p>Built an SOP training system for 300+ employees, which cut onboarding&nbsp;time by&nbsp;85%.</p></li>
         <li><p>It runs on Python ETL jobs I wrote that pull messy SOP data out of CSVs and PDFs every day and load it into MySQL.</p></li>
@@ -546,9 +560,12 @@ html:not(.js) .run .again,.rm .run .again{display:none}
 /* HIYP. A shirt drawn in dots that turns with the scroll: one full turn, three steps. */
 .flip{position:relative;border-top:1px solid var(--rule)}
 .flip .pin{--len:2.3}
+.js:not(.rm) #hiyp{scroll-margin-top:0}   /* the scene already leaves room for the menu bar */
 .flip .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);column-gap:var(--space-7);padding:var(--nav) var(--gutter) 0}
+/* on a very tall screen the scene stops at 1080px, like the hero and Mars, and stays in the middle */
+@media (min-width:821px) and (min-height:1081px){.js:not(.rm) .flip .pin>.stage{top:calc(50svh - 540px);height:1080px}}
 .flip-copy{align-self:center;padding-block:var(--space-5)}
-.flip .h2{font-size:clamp(34px,min(4.2vw,7vh),56px);margin-top:14px}
+.flip .h2{font-size:clamp(34px,min(4.4vw,7vh),52px);margin-top:14px}
 .flip .lede{font-size:17px;margin-top:20px;max-width:33em}
 .steps{margin-top:28px;border-bottom:1px solid var(--rule)}
 /* the line over the open step fills as you scroll through it */
@@ -582,7 +599,7 @@ html:not(.js) #shirt{display:none}
 .flip-note a{font-size:15px;white-space:nowrap}
 @media (min-width:821px) and (max-height:700px){
   .js:not(.rm) .flip-copy{padding-block:0}
-  .js:not(.rm) .flip .h2{font-size:clamp(34px,min(4.2vw,6.6vh),56px);margin-top:8px}
+  .js:not(.rm) .flip .h2{font-size:clamp(34px,min(4.4vw,6.6vh),52px);margin-top:8px}
   .js:not(.rm) .flip .lede{margin-top:12px;font-size:16px;line-height:1.5}
   .js:not(.rm) .steps{margin-top:16px}.js:not(.rm) .step{padding-block:9px}.js:not(.rm) .step span{font-size:14px}
   .js:not(.rm) .fig-t{margin-top:12px}
@@ -708,7 +725,7 @@ html:not(.js) #shirt{display:none}
     <p class="say">From Mars, the closest data center is 3 to 22 light-minutes away. If your server goes down up there, nobody's coming to restart it. Whatever you bring has to run on its own, talk to whatever's nearby, and fix itself.</p>
     <p class="say">It's the same problem if you're hiking with no signal, or if the power goes out in your whole city. I want to build tools that still work in all three.</p>
     <p class="say">This is my newest project and most of it is still on paper, so I made a game out of the plan.</p>
-    <div class="go"><a class="btn btn-primary" href="/mars/">Play the game</a><a class="btn btn-quiet" href="/mars/#progress">Read the plan</a></div>
+    <div class="go"><a class="btn btn-primary" href="/mars/">Play the game</a><a class="btn btn-quiet" href="/mars/#plan">Read the plan</a></div>
     <ul class="mars-list">
       <li><span class="chip">playable</span><p>A <b>game</b> about finding ice with a drone, a few radios and a rover.</p></li>
       <li><span class="chip building">building</span><p><b>Jamlog</b>, a pipeline for drone flight logs.</p></li>
@@ -728,13 +745,14 @@ html:not(.js) #shirt{display:none}
 .lens i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;border:2px solid var(--ink);pointer-events:none}
 .lens-tag,.lens-far{position:absolute;pointer-events:none;border-radius:var(--radius-lg)}
 .lens-tag{right:var(--gutter);bottom:var(--space-5);padding:11px 14px;background:var(--ink);color:#2a120a;font:500 14px/1.2 var(--font-sans);letter-spacing:-.01em}
-.lens-far{left:var(--gutter);top:var(--space-5);padding:9px 12px;background:var(--void);color:var(--ink)}
+.lens-far{left:var(--gutter);max-width:calc(100% - 2*var(--gutter));top:var(--space-5);padding:9px 12px;background:var(--void);color:var(--ink)}
 .lens-go{position:absolute;left:var(--x);top:min(var(--y) + var(--r)*.6,100% - 92px);translate:-50% -50%;padding:9px 12px;border-radius:var(--radius-md);background:var(--oxide);color:var(--void);font:500 13px/1 var(--font-sans);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
 .lens:focus-visible .lens-go{opacity:1}
 @media (hover:hover){.lens:hover .lens-go{opacity:1}}
 .lens:focus-visible{outline:0}
 .lens:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--void),inset 0 0 0 6px var(--ink);pointer-events:none}
-.game-cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34em);gap:var(--space-3) var(--space-7);padding:var(--space-6) var(--gutter) var(--space-7)}
+.game-cap{display:grid;grid-template-columns:5fr 7fr;gap:var(--space-3) 0;padding:var(--space-6) 0 var(--space-7)}
+.game-cap>*{padding-inline:var(--gutter)}
 .game-cap h3{font:400 20px/1.4 var(--font-sans);letter-spacing:-.02em}
 .game-cap p{font-size:16px;line-height:1.55;color:var(--ash);text-wrap:pretty}
 @media (max-width:820px){.lens{--r:88px}.game-cap{grid-template-columns:minmax(0,1fr);padding-block:var(--space-5) var(--space-7)}}
@@ -791,6 +809,7 @@ html:not(.js) #shirt{display:none}
   .ofl{grid-template-columns:minmax(0,1fr);min-height:0}
   .ofl-text{padding-block:228px 56px}
   .ofl-say{font-size:clamp(21px,6.6vw,26px)}
+  .ofl-kept{min-height:3em}   /* the list of what's saved grows to two lines */
   .ofl canvas{width:100%;height:212px}
   .ofl-bar>div{padding-block:10px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
   .ofl-bar button{margin:0 0 0 18px}
@@ -805,6 +824,8 @@ html:not(.js) #shirt{display:none}
     </div>
     <canvas aria-hidden="true"></canvas>
   </aside>
+  <script>/* Already saved in this visit: the band is there from the start, so a reload or the back button returns to the same place. */
+  (b=>{try{const s=sessionStorage.said;if(s&&navigator.serviceWorker.controller){b.querySelector('.ofl-kept').textContent=s;b.hidden=false}}catch(_){}})(document.querySelector('.ofl'))</script>
   <div class="ofl-bar"><div><p></p><button type="button" hidden></button></div><i></i></div>
   <div class="ofl-veil" aria-hidden="true"></div>
   <span class="sr" role="status"></span>
@@ -822,7 +843,7 @@ html:not(.js) #shirt{display:none}
 .ndvi svg{overflow:visible;font:400 12px var(--font-mono);letter-spacing:-.01em}
 .ndvi text{fill:var(--dust)}
 .ndvi .y{fill:var(--ash);text-anchor:middle}
-.ndvi .v{fill:var(--ink);font-size:14px;text-anchor:middle;stroke:var(--void);stroke-width:8;paint-order:stroke;stroke-linejoin:round}
+.ndvi .v{fill:var(--ink);font-size:14px;text-anchor:middle;stroke:var(--void);stroke-width:2.5;paint-order:stroke;stroke-linejoin:round}
 .ndvi .grid{stroke:var(--rule)}
 .ndvi .ln{stroke:var(--earth);stroke-width:3;stroke-linecap:round}
 .ndvi .cell{fill:var(--earth);stroke:var(--void);stroke-width:6;paint-order:stroke}
@@ -925,10 +946,12 @@ html:not(.js) #shirt{display:none}
       <p class="stack">llama.cpp, GGUF, OpenCode, Gemma, Qwen</p>
     </li>
     <li class="real">
-      <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H1200M9 80C78 80 82 41 150 41M9 80C78 80 82 54 150 54M9 80C78 80 82 67 150 67M9 80C78 80 82 93 150 93M9 80C78 80 82 106 150 106M9 80C78 80 82 119 150 119"/><path class="pt" stroke-width="18" d="M9 80h0"/><path class="pt" stroke-width="9" d="M152 41h0M152 54h0M152 67h0M152 80h0M152 93h0M152 106h0M152 119h0"/></svg></div>
-      <span class="chip">open source</span>
-      <h3><a href="https://github.com/agrimshar/agentpkg" target="_blank" rel="noopener">agentpkg</a></h3>
-      <p>You write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.</p>
+      <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H1200"/><path class="over" d="M4 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM0 75h42M60 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM56 75h42M176 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM172 75h42"/><g class="hit" transform="translate(135 34) rotate(-14)"><path d="M-17-14h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4z"/><path class="strip" d="M-20-5h40"/></g></svg></div>
+      <span class="chip">code on GitHub</span>
+      <h3><a href="https://github.com/agrimshar/fraud_detection_pipeline_realtime" target="_blank" rel="noopener">Real-Time Card Fraud Detection</a></h3>
+      <p>A streaming pipeline that takes data from Kafka, PostgreSQL and files, puts it into 10 Delta tables, and checks it against a live watchlist to catch fraud.</p>
+      <p class="res">Alerts go out within 8&nbsp;s of a transaction (p95), at 4,000 events a second.</p>
+      <p class="stack">Kafka, Spark Structured Streaming, Databricks, Delta Lake</p>
     </li>
     <li class="real building">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H-5"/><circle cx="14" cy="80" r="14.1"/><circle cx="104" cy="30" r="18.8"/><circle cx="194" cy="80" r="14.1"/><path d="M29 69Q52 38 79 31M129 31Q156 38 179 69M213 80H1200"/></svg></div>
@@ -952,12 +975,10 @@ html:not(.js) #shirt{display:none}
       <p class="stack">Netlify, Stripe</p>
     </li>
     <li class="real">
-      <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H1200"/><path class="over" d="M4 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM0 75h42M60 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM56 75h42M176 66h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4zM172 75h42"/><g class="hit" transform="translate(135 34) rotate(-14)"><path d="M-17-14h34a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4z"/><path class="strip" d="M-20-5h40"/></g></svg></div>
-      <span class="chip">code on GitHub</span>
-      <h3><a href="https://github.com/agrimshar/fraud_detection_pipeline_realtime" target="_blank" rel="noopener">Real-Time Card Fraud Detection</a></h3>
-      <p>A streaming pipeline that takes data from Kafka, PostgreSQL and files, puts it into 10 Delta tables, and checks it against a live watchlist to catch fraud.</p>
-      <p class="res">Alerts go out within 8&nbsp;s of a transaction (p95), at 4,000 events a second.</p>
-      <p class="stack">Kafka, Spark Structured Streaming, Databricks, Delta Lake</p>
+      <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H1200M9 80C78 80 82 41 150 41M9 80C78 80 82 54 150 54M9 80C78 80 82 67 150 67M9 80C78 80 82 93 150 93M9 80C78 80 82 106 150 106M9 80C78 80 82 119 150 119"/><path class="pt" stroke-width="18" d="M9 80h0"/><path class="pt" stroke-width="9" d="M152 41h0M152 54h0M152 67h0M152 80h0M152 93h0M152 106h0M152 119h0"/></svg></div>
+      <span class="chip">open source</span>
+      <h3><a href="https://github.com/agrimshar/agentpkg" target="_blank" rel="noopener">agentpkg</a></h3>
+      <p>You write an AI agent once, then compile it for Claude Code, Cursor, Copilot, Windsurf, CrewAI, OpenAI or APM.</p>
     </li>
     <li class="real">
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path class="faint" d="M0 14H214M0 46H214M0 110H214M24 2V120M66 2V120M108 2V120M150 2V120M192 2V120M0 120L150 2"/><path d="M-900 80H24V46H108V14H150V80H1200"/><path class="pt" stroke-width="9" d="M24 80h0M108 46h0M150 14h0"/><path class="pt" stroke-width="17" d="M192 80h0"/></svg></div>
@@ -970,7 +991,7 @@ html:not(.js) #shirt{display:none}
       <div class="pic"><svg viewBox="0 0 262 120" aria-hidden="true"><path d="M-900 80H1200M46 80C78 80 66 32 98 32H126C158 32 146 80 178 80"/><path class="pt" stroke-width="9" d="M8 80h0M46 80h0M90 80h0M134 80h0M98 32h0M126 32h0"/><path class="pt" stroke-width="18" d="M178 80h0"/></svg></div>
       <span class="chip">merged</span>
       <h3><a href="https://github.com/crynta/terax-ai/pulls?q=is%3Apr+author%3Aagrimshar+is%3Amerged" target="_blank" rel="noopener">terax-ai</a></h3>
-      <p>An open-source AI terminal with 7.3k stars. I got a Rust pull request merged into it.</p>
+      <p>An open-source AI terminal with 9.5k stars. I got a Rust pull request merged into it.</p>
     </li>
   </ul>
 </section>
@@ -1117,14 +1138,14 @@ html:not(.js) #skills .lede{display:none}
 .plate b{font:500 19px/1.2 var(--font-sans);letter-spacing:-.02em;text-wrap:balance}
 .plate:hover{background:var(--raised);box-shadow:inset 0 0 0 1px var(--oxide)}
 .plate.near{box-shadow:inset 0 0 0 1px var(--oxide-bright)}
-.plate.rest{grid-column:span 3;flex-direction:row;align-items:flex-start;background:var(--void)}
-.plate svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--oxide-bright);stroke-width:1.5;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.plate.rest{grid-column:span 3;position:relative;background:var(--void)}
+.plate svg{position:absolute;right:20px;top:20px;width:22px;height:22px;fill:none;stroke:var(--oxide-bright);stroke-width:1.5;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .plate:hover svg{transform:translate(3px,-3px)}
 @media (max-width:820px){
   .tunnel .stage{padding-block:64px}.tunnel .lede{margin-top:var(--space-4);font-size:17px}
   .plates{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(92px,auto);gap:var(--space-2);margin-top:var(--space-6)}
   .plate{padding:14px}.plate b{font-size:16px}
-  .plate.rest{grid-column:auto}.plate svg{width:18px;height:18px}
+  .plate.rest{grid-column:auto;padding-right:36px}.plate svg{right:12px;top:14px;width:18px;height:18px}
 }
 @media (min-width:821px) and (min-height:621px),(min-width:700px) and (min-height:900px){
   .js:not(.rm) .tunnel{height:260vh}
@@ -1133,6 +1154,8 @@ html:not(.js) #skills .lede{display:none}
   .js:not(.rm) .plates{flex:1;min-height:0;grid-auto-rows:minmax(0,164px);margin-top:clamp(20px,4vh,44px);perspective:800px;transform-style:preserve-3d}
   .tunnel.fly .plate{will-change:transform,opacity}
 }
+/* on a very tall screen the ride stops at 1080px and stays in the middle, so there's no hole under the grid */
+@media (min-width:821px) and (min-height:1081px){.js:not(.rm) .tunnel .stage{top:calc(50svh - 540px);height:1080px;overflow:clip visible}}
 @media (max-height:760px) and (min-width:821px){.plate{padding:14px 18px}.plate b{font-size:17px}.tunnel .lede{margin-top:var(--space-3)}}
 </style>
 <section class="tunnel tick" id="archive">
@@ -1156,7 +1179,7 @@ html:not(.js) #skills .lede{display:none}
       <a class="plate" href="https://github.com/agrimshar/Fork-Simulator" target="_blank" rel="noopener"><b>Fork Simulator</b><span class="mono">operating systems</span></a>
       <a class="plate" href="https://github.com/agrimshar/Experimental-Database" target="_blank" rel="noopener"><b>Linked List Database</b><span class="mono">data structures</span></a>
       <a class="plate" href="https://github.com/agrimshar/flaskr-tdd" target="_blank" rel="noopener"><b>Flask Blog Application</b><span class="mono">web</span></a>
-      <a class="plate rest" href="https://github.com/agrimshar" target="_blank" rel="noopener"><b>Everything else is on GitHub</b><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 17L17 5M7 5h10v10"/></svg></a>
+      <a class="plate rest" href="https://github.com/agrimshar" target="_blank" rel="noopener"><b>Everything else is on GitHub</b><span class="mono">agrimshar</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 17L17 5M7 5h10v10"/></svg></a>
     </div>
   </div>
 </section>
@@ -1187,14 +1210,14 @@ html:not(.js) #skills .lede{display:none}
 .notes a{color:var(--ash)}
 .notes a:hover{color:var(--ink)}
 .notes-all{padding:var(--space-5) 0 0 var(--when);font-size:16px}
-.notes-all .mono{margin-left:var(--space-3)}
+.notes-all a{margin-right:var(--space-3)}.notes-all .mono{white-space:nowrap}
 /* the words of the sentence, while they travel between the row and their place in the note */
 .note-fly{position:absolute;inset:0 auto auto 0;z-index:3;pointer-events:none;color:var(--ink);font-size:var(--line);line-height:normal;letter-spacing:-.02em}
 .note-fly span{position:absolute;left:0;top:0;white-space:pre;transform-origin:0 0;will-change:transform}
 .note.flying .note-tease,.note.flying mark{visibility:hidden}
 /* closed once script runs. The row opens by growing its grid track, and the paragraphs rise in one after another. */
-.js .note-body{grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.3,1,.3,1)}
-.js .note.open .note-body{grid-template-rows:1fr}
+.js .note-body{grid-template-rows:0fr;pointer-events:none;transition:grid-template-rows .65s cubic-bezier(.3,1,.3,1)}
+.js .note.open .note-body{grid-template-rows:1fr;pointer-events:auto}
 .js .note-in p{opacity:0;transform:translateY(16px);transition:opacity .15s,transform .15s}
 .js .note.open .note-in p{opacity:1;transform:none;transition:opacity .4s,transform .6s cubic-bezier(.2,.9,.25,1);transition-delay:calc(var(--n,0)*45ms + 60ms)}
 .note.now,.note.now *,.note.now *::before,.note.now *::after{transition:none!important}
@@ -1207,7 +1230,7 @@ html:not(.js) .note time{color:var(--ink)}
   .note h3{grid-area:1/1;z-index:1}
   .note-head{grid-template-columns:minmax(0,1fr) 44px;padding:18px 0 20px}
   .note-head time{font-size:16px}
-  .note-tease{grid-area:2/1;display:grid;grid-template-rows:1fr;margin-top:6px;transition:grid-template-rows .65s cubic-bezier(.3,1,.3,1),margin .65s cubic-bezier(.3,1,.3,1),opacity .25s .1s}
+  .note-tease{grid-area:2/1;align-self:start;display:grid;grid-template-rows:1fr;margin-top:6px;transition:grid-template-rows .65s cubic-bezier(.3,1,.3,1),margin .65s cubic-bezier(.3,1,.3,1),opacity .25s .1s}
   .note-tease span{overflow:hidden;min-height:0}
   .note.open .note-tease{grid-template-rows:0fr;margin-top:0}
   .note-x{grid-area:1/2;margin-top:3px}
@@ -1263,7 +1286,7 @@ html:not(.js) .note time{color:var(--ink)}
 </section>
 
 <style>
-.contact{padding:clamp(48px,8.2vh,120px) var(--gutter) 0;overflow:clip}
+.contact{padding:clamp(48px,8.2vh,120px) var(--gutter) 0}
 .contact .lede{max-width:42em;text-wrap:pretty}
 /* the address is the button: a real mailto link, with a quiet way to copy it beside it */
 .write{margin-top:clamp(28px,5vh,64px);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-5)}
@@ -1283,7 +1306,7 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
 /* his name in dots, blue for what's done and orange for what isn't yet. It is a finished picture (img/name-dots.svg). With script the same dots gather once and move out of the way of the pointer. */
 .signoff{position:relative;margin-inline:calc(var(--gutter)*-1);padding:clamp(26px,4vh,48px) var(--gutter)}
 .signoff img{display:block;width:100%;max-width:1140px;height:auto;margin-top:clamp(20px,3.4vh,32px)}
-.signoff canvas{position:absolute;left:0;bottom:0;width:100%}
+.signoff canvas{position:absolute;left:0;bottom:0;width:100%;height:0}
 .signoff.live img{visibility:hidden}
 @media (max-width:820px){.contact{padding-top:64px}.links{grid-template-columns:1fr}.links>*{border-left:0;padding-block:18px;display:flex;align-items:baseline;gap:var(--space-3)}.links>*+*{border-top:1px solid var(--rule)}.links .mono{margin:0 32px 0 auto}.links .cp-stack{justify-items:end}.links>*>svg{top:21px}.write .btn{height:44px}.write>a{padding-block:4px}}
 </style>
@@ -1315,14 +1338,14 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
 <footer class="foot mono">
   <span>Agrim Sharma. Toronto, Earth.</span>
   <span>Updated December 2026</span>
-  <a href="https://github.com/agrimshar/portfolio" target="_blank" rel="noopener">How this page is made</a>
+  <a href="https://github.com/agrimshar/portfolio" target="_blank" rel="noopener">See the code</a>
 </footer>
 
 <style>
 /* floating section menu for small screens: pops out of the button on a spring, links arrive in a stagger */
 .fab{display:none}
 @media (max-width:820px){
-  .fab{display:block}
+  .js .fab{display:block}
   .fab-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:62;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
   .fab-btn:active{transform:scale(.9)}
   .fab.open .fab-btn{transform:rotate(90deg)}
@@ -1337,6 +1360,12 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
   .fab-menu a{display:block;padding:12px 14px;border-radius:var(--radius-md);font-size:17px;line-height:1.2;color:var(--ink);text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .12s,transform .12s}
   .fab.open .fab-menu a{opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i,0)*26ms + 70ms)}
   .fab-menu a:active{background:var(--raised)}
+}
+/* high contrast themes drop backgrounds and shadows, so shape and state get a border or a system colour */
+@media (forced-colors:active){
+  .key span::before,.chip::before,.note-x::before,.note-x::after,.nav ul a::after{forced-color-adjust:none}
+  .fab-btn,.disc{border:1px solid}.fab-btn span{background:ButtonText}
+  .picks .btn[aria-pressed=true],.disc.on,.disc[aria-current]{forced-color-adjust:none;background:Highlight;color:HighlightText}
 }
 </style>
 <div class="fab" id="fab">
@@ -1374,14 +1403,15 @@ const glide=(el,T=.22,top=1.15)=>{let q=0,v=0,last=-9;return(t,dt)=>{
   const p=prog(el);if(t-last>.3){q=p;v=0}last=t;
   const w=2/T,x=w*Math.max(0,dt),k=1/(1+x+.48*x*x+.235*x*x*x),d=clamp(q-p,-top*T,top*T),m=(v+w*d)*Math.max(0,dt),n=q-d+(d+m)*k;
   v=(v-w*m)*k;if((p>q)===(n>p)){v=0;return q=p}return q=n}};
-let sv=0,lastY=scrollY,lastT=performance.now();
+let lastT=performance.now();
 function frame(t){
   const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
-  const y=scrollY;sv=lerp(sv,y-lastY,.2);lastY=y;
   for(const m of mods)if(m.el._vis){try{m.tick(t/1000,dt)}catch(e){console.error(e);m.el._vis=false;io.unobserve(m.el)}}
   requestAnimationFrame(frame);
 }
 if(R.classList.contains('boot'))setTimeout(()=>R.classList.remove('boot'),2800);
+/* Links glide there, but only once the page has loaded. A reload or the back button puts you back at once. */
+if(!RM)addEventListener('load',()=>setTimeout(()=>{R.style.scrollBehavior='smooth'},400));
 
 function glProg(gl,vs,fs){
   const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
@@ -1618,7 +1648,9 @@ void main(){
   try{build()}catch(e){console.error(e);return fail()}
   if(auto)pick(0);
   if(RM){new MutationObserver(still).observe(R,{attributes:true,attributeFilter:['class']});return}
-  add(sec,(t,dt)=>{if(gl.isContextLost())return;resize();if(!ok)return;const d=clamp(dt,.004,1/30);input(t,d);step(d);ideas(dt);draw()});
+  /* the fluid steps at most once every 10 ms. A 120 Hz screen skips every other frame, so it spreads the same as at 60 and costs half as much */
+  let due=0;
+  add(sec,(t,dt)=>{if(gl.isContextLost())return;resize();if(!ok)return;due+=dt;if(due>.01){const d=Math.min(due,1/30);due=0;input(t,d);step(d)}ideas(dt);draw()});
 }
 
 /* The coding agent's run. The track is only dots until an agent has been down it: orange while it works, solid blue once it's done. It plays once when you get there, and again if you ask. */
@@ -1640,19 +1672,20 @@ function run(){
     return{d,on,l:lines[on],a,b,from:build?0:-46}});
   let T=-1,w=0,h=0;
   /* the picture is stretched, so measure each line the way it looks on screen */
+  const read=l=>{if(l.at)return;const n=l.el.getTotalLength();l.at=[];for(let i=0;i<=40;i++){const c=l.el.getPointAtLength(n*i/40);l.at.push([c.x,c.y])}};
+  for(const l of lines)(window.requestIdleCallback||setTimeout)(()=>read(l));   /* slow to ask for, so once per line and while the page is quiet */
   const measure=()=>{w=pic.clientWidth/100;h=pic.clientHeight/500;
-    for(const l of lines){const n=l.el.getTotalLength();l.p=[];l.len=0;let q=0;
-      for(let i=0;i<=40;i++){const c=l.el.getPointAtLength(n*i/40),x=c.x*w,y=c.y*h;if(q)l.len+=Math.hypot(x-q[0],y-q[1]);l.p.push(q=[x,y,l.len])}}};
+    for(const l of lines){read(l);l.p=[];l.len=0;let q=0;for(const[a,b]of l.at){const x=a*w,y=b*h;if(q)l.len+=Math.hypot(x-q[0],y-q[1]);l.p.push(q=[x,y,l.len])}}};
   const tip=(l,k)=>{const s=k*l.len,p=l.p;let i=1;while(i<40&&p[i][2]<s)i++;const a=p[i-1],b=p[i],f=clamp((s-a[2])/(b[2]-a[2]||1));return[lerp(a[0],b[0],f),lerp(a[1],b[1],f)]};
   const how=l=>{const u=clamp((T-l.a)/(l.b-l.a));return u<.5?2*u*u:1-2*(1-u)*(1-u)};
   const show=()=>{
     for(const p of parts){const s=T<p.a?0:T<p.b?1:2;if(s!==p.s){p.s=s;p.el.classList.toggle('wait',!s);p.el.classList.toggle('hot',s===1);if(s===2&&p.len)p.el.style.strokeDasharray=''}
       if(s===1&&p.len)p.el.style.strokeDasharray=(how(p)*p.len).toFixed(1)+' 9999'}
-    for(const c of crew){const i=ss(c.a-.3,c.a+.05,T),o=ss(c.b,c.b+.3,T),q=c.l?tip(c.l,how(c.l)):[c.on[0]*w,c.on[1]*h];
+    if(T>=0)for(const c of crew){const i=ss(c.a-.3,c.a+.05,T),o=ss(c.b,c.b+.3,T),q=c.l?tip(c.l,how(c.l)):[c.on[0]*w,c.on[1]*h];
       c.d.style.opacity=(i*(1-o)).toFixed(3);c.d.style.transform='translate('+(q[0]+(1-i)*c.from).toFixed(1)+'px,'+(q[1]+(1-i)*26+o*14).toFixed(1)+'px)'}
   };
   const start=()=>{measure();T=0;show()};
-  measure();show();
+  show();
   add(root,(t,dt)=>{if(T<0||T>=END)return;T+=dt;show();if(T>=END)btn.classList.add('on')});
   const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();start()}},{threshold:.45});o.observe(box);
   addEventListener('resize',()=>{if(T>=0&&T<END)measure()});
@@ -1661,7 +1694,7 @@ function run(){
 
 /* 3a. The shirt, in centimetres: a front and a back panel, two sleeves and a ribbed collar, each one a grid of stitches d apart.
    A stitch is x,y,z, its normal, how far it stands out on a fold, and a number: its kind (1 plain, 2 hem, 3 collar) plus 4 or 8 on the left or right sleeve. */
-function shirt(d){
+function*shirt(d){
   const out=[],{sin,cos,abs,pow,PI,round,sqrt}=Math,hypot=(x,y)=>sqrt(x*x+y*y),ridge=u=>Math.exp(1.5*(sin(u)-1));   /* a fold: narrow round ridge, wide valley */
   const HEM=-36,CH=9,ARM=8.5,AX=19.4,AY=26.2,NX=8.6,NY=31.5;                              /* hem, chest, armpit, shoulder point, neck point */
   const wide=y=>21.6+1.9*ss(-8,HEM,y)-.5*ss(-16,-6,y)*ss(8,-2,y),deep=(y,f)=>f?12.4+1.3*ss(-6,HEM,y)+1.2*ss(-8,9,y):10.9+1.8*ss(-4,HEM,y)+1.5*ss(-6,10,y);
@@ -1682,35 +1715,35 @@ function shirt(d){
     h+=(f?.8*ss(5,14,y)*ss(27,16,y):ss(25,16,y)*ss(-8,8,y))*Math.exp(-pow((x*x-74)/100,2));
     return h*ss(22,18.5,abs(x)-ss(-10,-30,y)*4)*ss(.5,5,top(x)-y)*(1-ss(-4.2,-1.5,y-neck(x,f))*ss(NX+3,NX,abs(x)))};
   /* turns a grid of points into stitches: normals from the neighbours, folds pushed out along them, then the normals of the folded cloth */
-  const piece=(I,J,at,fold,kind,ring)=>{
-    const id=(i,j)=>(ring?(i+I)%I:clamp(i,0,I-1))*J+clamp(j,0,J-1),A=new Float32Array(I*J*3),B=A.slice(),n=A.slice(),h=new Float32Array(I*J),each=f=>{for(let i=0;i<I;i++)for(let j=0;j<J;j++)f(i,j,id(i,j))};
+  const piece=function*(I,J,at,fold,kind,ring){
+    const id=(i,j)=>(ring?(i+I)%I:clamp(i,0,I-1))*J+clamp(j,0,J-1),A=new Float32Array(I*J*3),B=A.slice(),n=A.slice(),h=new Float32Array(I*J),each=function*(f){for(let i=0;i<I;i++){for(let j=0;j<J;j++)f(i,j,id(i,j));yield}};
     const normals=P=>each((i,j,q)=>{const a=id(i-1,j)*3,b=id(i+1,j)*3,c=id(i,j-1)*3,e=id(i,j+1)*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[e]-P[c],vy=P[e+1]-P[c+1],vz=P[e+2]-P[c+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx,l=sqrt(x*x+y*y+z*z)||1,k=q*3;n[k]=x/l;n[k+1]=y/l;n[k+2]=z/l});
-    each((i,j,q)=>{const p=at(i,j);A[q*3]=p[0];A[q*3+1]=p[1];A[q*3+2]=p[2]});normals(A);
-    each((i,j,q)=>{const k=q*3;h[q]=fold(i,j,A[k],A[k+1]);for(let c=k;c<k+3;c++)B[c]=A[c]+n[c]*h[q]});normals(B);
-    each((i,j,q)=>{const k=q*3,s=kind(i,j,A[k],A[k+1]);if(s)out.push(B[k],B[k+1],B[k+2],n[k],n[k+1],n[k+2],h[q]*4-h[id(i-2,j)]-h[id(i+2,j)]-h[id(i,j-2)]-h[id(i,j+2)],s)})};
+    yield*each((i,j,q)=>{const p=at(i,j);A[q*3]=p[0];A[q*3+1]=p[1];A[q*3+2]=p[2]});yield*normals(A);
+    yield*each((i,j,q)=>{const k=q*3;h[q]=fold(i,j,A[k],A[k+1]);for(let c=k;c<k+3;c++)B[c]=A[c]+n[c]*h[q]});yield*normals(B);
+    yield*each((i,j,q)=>{const k=q*3,s=kind(i,j,A[k],A[k+1]);if(s)out.push(B[k],B[k+1],B[k+2],n[k],n[k+1],n[k+2],h[q]*4-h[id(i-2,j)]-h[id(i+2,j)]-h[id(i,j-2)]-h[id(i,j+2)],s)})};
   for(const f of[1,0]){
     const n=round(len/d),rows=round((CH-HEM)/d),dy=(CH-HEM)/rows,cols=[],live=[];
     for(let i=0;i<=2*n;i++){const e=(i-n)/n*(f?1:-1),[a,b]=walk(abs(e)*len,0),s=e<0?-a:a,x=s*wide(CH),z0=b*deep(CH,f),T=top(Math.min(abs(x),21)),c=[];
       for(let j=0;j<=rows;j++){const y=HEM+j*dy;c.push([s*wide(y),y,(f?b:-b)*deep(y,f)])}
       for(let m=1,y=CH,z=z0,g=0;m<=48;m++){const Y=CH+(T-CH)*sin(m/96*PI),Z=lean(x,z0,Y,f);let s=hypot(Y-y,Z-z);while(g+s>=dy){const k=(dy-g)/s;y+=(Y-y)*k;z+=(Z-z)*k;s-=dy-g;g=0;c.push([x,y,f?z:-z])}g+=s;y=Y;z=Z}
-      cols.push(c);live.push(c.length)}
+      cols.push(c);live.push(c.length);yield}
     const J=Math.max(...live);for(const c of cols){const e=c[c.length-1];while(c.length<J)c.push([e[0],e[1]+.01,e[2]])}
-    piece(2*n+1,J,(i,j)=>cols[i][j],(i,j,x,y)=>folds(x,y,f),(i,j,x,y)=>j>=live[i]||(y>ARM&&abs(x)>hole(y))||(abs(x)<NX&&y>neck(x,f))||(!f&&i%(2*n)===0&&y<ARM)?0:j===2?2:1)}
+    yield*piece(2*n+1,J,(i,j)=>cols[i][j],(i,j,x,y)=>folds(x,y,f),(i,j,x,y)=>j>=live[i]||(y>ARM&&abs(x)>hole(y))||(abs(x)<NX&&y>neck(x,f))||(!f&&i%(2*n)===0&&y<ARM)?0:j===2?2:1)}
   /* sleeves: from the armhole to a round opening, leaving the shoulder smoothly */
   for(const m of[1,-1]){const I=round(50/d),J=round(21/d)+1,turn=i=>-i/I*2*PI*m;
-    piece(I,J,(i,j)=>{const w=turn(i),t=j/(J-1),q=(1-cos(w))/2,y=lerp(ARM,AY,q),x=hole(y),a=lerp(-.95,-.3,q),l=lerp(9,20,q),k=lerp(10,19,q),t2=t*t,t3=t2*t,h0=2*t3-3*t2+1,h1=t3-2*t2+t,h2=3*t2-2*t3,h3=t3-t2;
+    yield*piece(I,J,(i,j)=>{const w=turn(i),t=j/(J-1),q=(1-cos(w))/2,y=lerp(ARM,AY,q),x=hole(y),a=lerp(-.95,-.3,q),l=lerp(9,20,q),k=lerp(10,19,q),t2=t*t,t3=t2*t,h0=2*t3-3*t2+1,h1=t3-2*t2+t,h2=3*t2-2*t3,h3=t3-t2;
         return[m*(h0*x+h1*cos(a)*l+h2*(32.2-cos(w)*5.6)+h3*.76*k),h0*y+h1*sin(a)*l+h2*(6-cos(w)*6.5)-h3*.65*k,h0*edge(x,y,sin(w)>=0)+h2*sin(w)*7.4]},
       (i,j)=>{const w=turn(i),t=j/(J-1),q=(1-cos(w))/2;return ss(0,.16,t)*(1.5*(1-q*.75)*ridge(9.5*t+2.2*q+(m>0?0:1.4)+.8*sin(w))*ss(1.05,.5,t)+.95*ridge(3*w+3.2*t+(m>0?.4:2))*(.4+.6*t)*(1-.4*q))},
       (i,j)=>(j===J-3?2:1)+(m>0?8:4),1)}
   /* the collar stands up off the neckline */
-  {const I=round(60/d);piece(I,4,(i,j)=>{const w=i/I*2*PI,x=NX*sin(w),f=cos(w)>=0,y=neck(x,f),z=edge(x,y,f),k=j*.73,l=hypot(x,z-1.2);return[x-x/l*k*.62,y+k*(f?.72:.8),z-(z-1.2)/l*k*.62]},()=>.35,()=>3,1)}
+  {const I=round(60/d);yield*piece(I,4,(i,j)=>{const w=i/I*2*PI,x=NX*sin(w),f=cos(w)>=0,y=neck(x,f),z=edge(x,y,f),k=j*.73,l=hypot(x,z-1.2);return[x-x/l*k*.62,y+k*(f?.72:.8),z-(z-1.2)/l*k*.62]},()=>.35,()=>3,1)}
   return new Float32Array(out);
 }
 /* 3b. The scene. Dots gather into the shirt as the section arrives, then the scroll turns it once: facing you it senses, from behind it thinks, facing you again it answers. */
 function flip(){
   const pin=$('#hiypPin'),cv=$('#shirt'),rig=$('#rig'),lis=$$('#steps li'),parts=$$('#parts span'),x=cv.getContext('2d');
   const AT=[.1,.52,.94],FROM=[0,.34,.7,1],MORE=600,hash=i=>{const n=Math.sin(i*127.1+3.7)*43758.5453;return n-Math.floor(n)};
-  let P=null,N=0,gap=0,W=0,H=0,dpr=1,cx=0,cy=0,sc=1,V,next,rad,Z=[],who,fresh=true,flat=false;
+  let P=null,N=0,gap=0,want=0,W=0,H=0,dpr=1,cx=0,cy=0,sc=1,V,next,rad,Z=[],who,fresh=true,flat=false;
   /* every colour a dot can have: 16 steps of light by 16 of glow, from earth to oxide */
   const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),ramp=(l,a,b,c)=>l<.5?mix(a,b,l*2):mix(b,c,l*2-1),INK=[];
   for(let g=0;g<16;g++)for(let l=0;l<16;l++)INK.push('rgb('+mix(ramp(l/15,[40,64,76],[127,166,184],[238,243,243]),ramp(l/15,[120,40,18],[240,92,48],[255,158,112]),ss(1.2,13.5,g)).map(Math.round)+')');
@@ -1718,8 +1751,11 @@ function flip(){
   const size=()=>{const r=rig.getBoundingClientRect(),c=cv.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2),w=Math.round(c.width),h=Math.round(c.height);if(!w||!h)return false;
     if(w!==W||h!==H||q!==dpr){W=w;H=h;dpr=q;cv.width=w*q;cv.height=h*q;fresh=true;flat=getComputedStyle(pin.firstElementChild).position!=='sticky'}
     cx=r.left-c.left+r.width/2;cy=r.top-c.top+r.height*.48;sc=Math.min(r.width/80,r.height/79,9);
-    const d=clamp((innerWidth<821?4.5:7)/sc,.95,1.7);if(!P||Math.abs(d/gap-1)>.08){gap=d;P=shirt(d);N=P.length/8;V=new Float32Array((N+MORE)*3);next=new Int32Array(N+MORE);rad=new Float32Array(N+MORE);fresh=true}
-    return true};
+    const d=clamp((innerWidth<821?4.5:7)/sc,.95,1.7);if(!want||Math.abs(d/want-1)>.08)sew(d);
+    return!!P};
+  /* sewing it takes a moment, so it happens in small slices. The old shirt stays up until the new one is done */
+  const sew=d=>{want=d;const job=shirt(d),go=()=>{if(want!==d)return;const t=performance.now();let s;do s=job.next();while(!s.done&&(RM||performance.now()-t<7));if(!s.done)return setTimeout(go);
+    gap=d;P=s.value;N=P.length/8;V=new Float32Array((N+MORE)*3);next=new Int32Array(N+MORE);rad=new Float32Array(N+MORE);fresh=true};go()};
   /* s: angle, tilt, twist, far (0 gathered, 1 scattered), w (how much of each step is on) and c (a clock that rests when nothing moves) */
   const paint=s=>{
     const C=Math.cos(s.ang),S=Math.sin(s.ang),ct=Math.cos(s.tilt),st=Math.sin(s.tilt),[w0,w1,w2]=s.w,c=s.c,cell=gap*sc*1.55,gw=Math.ceil(W/cell),gh=Math.ceil(H/cell),R=gap*sc,far=s.far*s.far;
@@ -1945,7 +1981,7 @@ function genie(){
 /* 9. The drum. Nine cards standing on a ring of dots. It turns once, from my first club role to President, and then it's yours: drag it, press a card, or use the buttons and arrow keys. */
 function cylinder(){
   const wrap=$('#cylWrap'),stage=$('#cylStage'),cyl=$('#cyl');if(RM||!wrap)return;
-  const recs=$$('.rec',cyl),n=recs.length,A=360/n,marks=$$('.floor .m',cyl),say=$('#cylSay'),wide=matchMedia('(min-width:821px)');
+  const recs=$$('.rec',cyl),n=recs.length,A=360/n,marks=$$('.floor .m',cyl),say=$('#cylSay'),wide=matchMedia('screen and (min-width:821px)');
   const plates=recs.map(()=>D.createElement('i'));plates.forEach(b=>{b.className='cback'});cyl.prepend(...plates);
   const FIRST=-A*recs.findIndex(r=>$('.yr',r).textContent.startsWith('2022')),TURN=3.4;
   /* ang is where the drum is, v how fast it turns (degrees a second), to is where it's heading. turn: 0 waiting, up to 1 playing, 2 done */
@@ -1962,12 +1998,12 @@ function cylinder(){
     if(!is){cyl.style.transform='';recs.forEach(r=>r.style.transform='');return}
     Rd=Math.round((recs[0].offsetWidth+26)/2/Math.tan(Math.PI/n));
     recs.forEach((r,i)=>{const turn='rotateY('+i*A+'deg) translateZ(';r.style.transform=turn+Rd+'px)';plates[i].style.transform=turn+(Rd-9)+'px)'});draw()};
-  lay();addEventListener('resize',lay);
+  lay();addEventListener('resize',lay);wide.addEventListener('change',lay);
   /* you moved it: head for the nearest card and say which one it is */
   const head=a=>{turn=2;rest=false;to=Math.round(a/A)*A;const r=recs[at(to)];say.textContent=['.yr','h3','.org'].map(q=>$(q,r).textContent).join(', ')};
   const go=d=>head((turn===2?to:ang)-d*A);
   $('#cylNext').addEventListener('click',()=>go(1));$('#cylPrev').addEventListener('click',()=>go(-1));
-  stage.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&wide.matches){go(d);e.preventDefault()}});
+  stage.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&wide.matches&&!e.altKey&&!e.ctrlKey&&!e.metaKey){go(d);e.preventDefault()}});
   const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting)||!wide.matches)return;o.disconnect();if(!turn)turn=1e-6},{threshold:.55});o.observe(stage);
   /* the spot you grab stays under your finger: grip turns a place on the screen into an angle on the drum. Letting go throws it on to a card. */
   const P=1300,grip=x=>{const a=Math.min(Math.abs(x),.7*Rd);return Math.sign(x)*(Math.asin(a*(P+Rd)/Rd/Math.hypot(P,a))-Math.atan(a/P)+(Math.abs(x)-a)/Rd)*180/Math.PI};
@@ -1998,7 +2034,7 @@ function physics(){
   /* read the list: one row per place, one disc per tool */
   const uses=$$('li',list).map(li=>({name:li.firstElementChild.textContent,href:li.firstElementChild.getAttribute('href'),tools:li.lastElementChild.textContent.split(', '),...li.dataset}));
   const button=(cls,text,box)=>{const e=D.createElement('button');e.type='button';e.className=cls;e.innerHTML='<span></span>';e.firstChild.textContent=text;box.append(e);return e};
-  const bs=[...new Set(uses.flatMap(u=>u.tools))].map(name=>({name,at:uses.filter(u=>u.say!==''&&u.tools.includes(name)),el:button('disc',/\+/.test(name)?name.replace(/ /g,'\u00a0'):name,pit),r:40,x:0,y:0,vx:0,vy:0,tx:0,ty:0,up:0}));
+  const bs=[...new Set(uses.flatMap(u=>u.tools))].map(name=>({name,at:uses.filter(u=>u.say!==''&&u.tools.includes(name)),el:button('disc',/\+/.test(name)?name.replace(/ /g,'\u00a0').replace('++','+\u2060+'):name,pit),r:40,x:0,y:0,vx:0,vy:0,tx:0,ty:0,up:0}));
   for(const u of uses)u.discs=u.tools.map(n=>bs.find(b=>b.name===n));
   for(const b of bs)if(b.at.length&&b.at.every(u=>'now'in u))b.el.classList.add('dots');
   const picks=uses.filter(u=>'pick'in u);
@@ -2028,10 +2064,12 @@ function physics(){
   const size=()=>{
     W=pit.clientWidth;const m=W<620?0:W<900?1:2;gap=m?10:7;
     const R0=[[27,29,33,37,38],[32,36,41,47,52],[33,37,44,50,56]][m],F=[[12,12,12,12,13],[12,12,13,14,15],[13,13,14,15,17]][m];
-    for(const b of bs){const n=Math.min(4,b.at.length),l=b.el.firstChild;b.el.style.setProperty('--f',F[n]+'px');
-      b.r=Math.ceil(Math.max(R0[n],Math.hypot(l.offsetWidth,l.offsetHeight)/2+(m?6:4)));b.w=1600/b.r/b.r;b.el.style.setProperty('--r',b.r+'px')}
+    /* write, then read, then write, so the page is laid out once and not once per disc */
+    for(const b of bs)b.el.style.setProperty('--f',F[Math.min(4,b.at.length)]+'px');
+    for(const b of bs){const l=b.el.firstChild;b.r=Math.ceil(Math.max(R0[Math.min(4,b.at.length)],Math.hypot(l.offsetWidth,l.offsetHeight)/2+(m?6:4)));b.w=1600/b.r/b.r}
+    for(const b of bs)b.el.style.setProperty('--r',b.r+'px');
     if(RM)return;
-    H=Math.ceil(Math.max(m>1?340:0,pile(bs)+30,...picks.map(u=>rows(u.discs)+pile(bs.filter(b=>!u.discs.includes(b)))+10)));pit.style.height=H+2+'px';
+    H=Math.ceil(Math.max(m>1?380:0,pile(bs)+30,...picks.map(u=>rows(u.discs)+pile(bs.filter(b=>!u.discs.includes(b)))+10)));pit.style.height=H+2+'px';
     if(on)aim();
   };
   const aim=()=>rows(on.discs,(q,y)=>{let x=(W-wide(q))/2;for(const b of q){b.tx=x+b.r;b.ty=y;x+=b.r*2+gap}});
@@ -2040,7 +2078,7 @@ function physics(){
   const stop=b=>{for(const o of bs)o.el.tabIndex=o===b?0:-1},find=e=>bs.find(b=>b.el.contains(e.target));
   pit.addEventListener('focusin',e=>{const b=find(e);if(b)stop(b)});
   pit.addEventListener('keydown',e=>{
-    const b=find(e),k=e.key;if(!b||!/^(Arrow|Home|End)/.test(k))return;e.preventDefault();
+    const b=find(e),k=e.key;if(!b||!/^(Arrow|Home|End)/.test(k)||e.altKey||e.ctrlKey||e.metaKey)return;e.preventDefault();
     const a=RM?bs:[...bs].sort((p,q)=>!q.up-!p.up&&(p.up?-1:1)||(p.up?p.ty-q.ty||p.tx-q.tx:p.x-q.x)),n=a.length,s=/Left|Up/.test(k)?-1:1;let to=null,best=1e9;
     if(k==='Home')to=a[0];else if(k==='End')to=a[n-1];
     else if(RM||/Left|Right/.test(k))to=a[(a.indexOf(b)+s+n)%n];
@@ -2220,7 +2258,8 @@ function notes(){
       if(!o)timer=setTimeout(()=>body.setAttribute('hidden','until-found'),quick||RM?0:700);
     };
     body.setAttribute('hidden','until-found');body.addEventListener('beforematch',()=>set(true,true));
-    b.addEventListener('click',()=>set(!open));
+    /* the address remembers the open note, so coming back finds it open, and it can be shared */
+    b.addEventListener('click',()=>{set(!open);try{history.replaceState(null,'',open?'#'+nt.id:location.pathname+location.search)}catch(_){}});
     return{id:'#'+nt.id,set};
   });
   const byHash=()=>{const n=list.find(x=>x.id===location.hash);if(n)n.set(true,true)};
@@ -2240,9 +2279,10 @@ function email(){
       tm=setTimeout(()=>{a.classList.remove('copied','shown');if(live)live.textContent=''},ok?2300:4500);
     };
     a.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey)return;   /* a new tab, if that's what you asked for */
       e.preventDefault();
       const ok=legacy(text);if(e.detail===0){try{a.focus({preventScroll:true})}catch(_){}}   /* give focus back only for keyboard use, so taps and clicks show no focus ring */
-      const to=a.dataset.goto&&$(a.dataset.goto);if(to)to.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+      const to=a.dataset.goto&&$(a.dataset.goto);if(to){to.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});if(!e.detail)$('a',to).focus({preventScroll:true})}   /* from the keyboard, Tab carries on from the address */
       if(ok){show(true);return}
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>show(true),()=>show(false));else show(false);
     });
@@ -2324,7 +2364,7 @@ function reveal(){
 function offline(){
   const box=$('#offline'),SW=navigator.serviceWorker;if(!box||!SW||!/^http/.test(location.protocol))return;
   const band=$('.ofl',box),say=$('.ofl-say',box),kept=$('.ofl-kept',box),show=$('.btn',box),bar=$('.ofl-bar',box),barSay=$('p',bar),barDo=$('button',bar),veil=$('.ofl-veil',box),live=$('[role=status]',box);
-  const wifi=signal($('canvas',box)),online=say.innerHTML,FOR=9;let off=false,demo=0,here=false,tm=0,ping=0,from=0;
+  const wifi=signal($('canvas',box)),online=say.innerHTML,FOR=9;let off=false,demo=0,here=!band.hidden,tm=0,ping=0,from=0;
   const store=(k,v)=>{try{return v?sessionStorage[k]=v:sessionStorage[k]}catch(_){}};
 
   const paint=()=>{R.classList.toggle('off',off||demo);wifi.on=!(off||demo);show.hidden=off;
@@ -2333,18 +2373,19 @@ function offline(){
     bar.classList.toggle('on',!off&&!demo);bar.classList.add('in');if(secs)tm=setTimeout(hush,secs*1000)};
   const hush=()=>{clearTimeout(tm);bar.classList.remove('in','play')};
 
-  /* The band takes its place while it's out of sight, so nothing jumps under the reader. */
-  const arrive=()=>{if(here)return;here=true;
-    const o=new IntersectionObserver(([e])=>{if(e.isIntersecting)return;o.disconnect();band.hidden=false;
-      if(e.boundingClientRect.top<0&&!CSS.supports('overflow-anchor','auto'))scrollBy({top:band.offsetHeight,behavior:'instant'})});o.observe(box)};
+  /* The band takes its place while it's out of sight and the page is still, so nothing jumps under the reader and a link still lands where it should. */
+  const arrive=()=>{if(here)return;here=true;let y=-1;
+    const look=()=>{const r=box.getBoundingClientRect(),still=y===scrollY;y=scrollY;if(!still||(r.top<innerHeight&&r.bottom>0))return setTimeout(look,200);
+      band.hidden=false;if(r.top<0&&!CSS.supports('overflow-anchor','auto'))scrollBy({top:band.offsetHeight,behavior:'instant'})};look()};
 
   /* navigator.onLine can't be trusted, so ask the server for something tiny. The worker lets HEAD requests through. */
-  const check=async first=>{clearTimeout(ping);const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);let gone=false;
+  const check=async first=>{clearTimeout(ping);const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);let gone=false;
     try{await fetch('/favicon-32.png',{method:'HEAD',cache:'no-store',signal:c.signal})}catch(_){gone=true}clearTimeout(t);
     if(gone)ping=setTimeout(check,8000);if(gone===off)return;
     if(gone&&first===true)arrive();off=gone;if(demo){demo=0;hush()}paint();
     const text=off?here?"You're offline right now, and it still works.":"You're offline right now.":"You're back online.";live.textContent=text;const q=band.getBoundingClientRect();if(band.hidden||q.top>innerHeight-120||q.bottom<120)note(text,off?8:4)};
   addEventListener('offline',check);addEventListener('online',check);
+  if(here)caches.match('/').then(r=>{if(!r){here=false;band.hidden=true}}).catch(()=>{});   /* the worker was switched off */
 
   /* Just show me: jump to the top, let Mars take over for a few seconds, then come back to where you were. */
   const hop=(y,then)=>{const go=()=>{scrollTo({top:y(),behavior:'instant'});then()};if(RM)return go();
@@ -2357,19 +2398,19 @@ function offline(){
       note(text,0,'Take me back',end);bar.style.setProperty('--for',FOR+'s');bar.classList.add('play');tm=setTimeout(()=>end(),FOR*1000)})};
   D.addEventListener('keydown',e=>{if(e.key==='Escape')end(true)});
 
-  /* Save this page first. Once that is done the band can say so. The pages it links to come after, one by one, unless the reader is saving data. */
+  /* Save this page first. Once that is done the band can say so. The pages it links to come after, one by one. Nothing extra is downloaded if the reader is saving data. */
   const ask=(to,m)=>new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=e=>ok(e.data);to.postMessage(m,[c.port2])});
   const idle=()=>new Promise(ok=>self.requestIdleCallback?requestIdleCallback(ok,{timeout:2000}):setTimeout(ok,1500));
   const save=async()=>{
-    (await SW.register('/sw.js')).update();const to=(await SW.ready).active,again=!store('kept'),got=[];
+    (await SW.register('/sw.js')).update().catch(()=>{});const to=(await SW.ready).active,again=!store('kept'),got=[];
     /* pictures come in phone and desktop versions. Only save the one this screen uses. */
     const files=x=>(x.srcset||x.src).split(',').map(s=>new URL(s.trim().split(' ')[0],location).href);
     const used=new Set($$('img').flatMap(i=>i.currentSrc||files($$('source',i.closest('picture')||i).find(s=>!s.media||matchMedia(s.media).matches)||i)));
     const skip=$$('picture source,img').flatMap(files).filter(u=>!used.has(u));
-    const tell=()=>kept.textContent='Saved on your device: this page'+(got.length>1?', '+got.slice(0,-1).join(', ')+' and '+got.at(-1):got[0]?' and '+got[0]:'')+'.';
+    const tell=()=>{if(again||!kept.textContent)store('said',kept.textContent='Saved on your device: this page'+(got.length>1?', '+got.slice(0,-1).join(', ')+' and '+got.at(-1):got[0]?' and '+got[0]:'')+'.')};
+    const net=navigator.connection;if(net&&(net.saveData||/2g/.test(net.effectiveType)))return;
     if(!await ask(to,{page:location.pathname,skip,again}))return;
     tell();arrive();
-    const net=navigator.connection;if(net&&(net.saveData||/2g/.test(net.effectiveType)))return;
     const host=new URL($('link[rel=canonical]').href).host,links=[...new Set($$('a[href]').filter(a=>[host,location.host].includes(a.host)&&/.\/$/.test(a.pathname)).flatMap(a=>a.pathname.startsWith('/notes/')?['/notes/',a.pathname]:a.pathname))].filter(p=>p!==location.pathname).sort((a,b)=>(a==='/mars/')-(b==='/mars/'));
     await idle();let notes=0,game=0;const n=links.filter(p=>p.startsWith('/notes/')).length;
     for(const p of links){if(!await ask(to,{page:p,again}))continue;
@@ -2408,6 +2449,8 @@ function signal(cv){
 }
 
 for(const f of[liquid,reveal,run,flip,planet,lens,genie,cylinder,physics,tunnel,notes,email,menu,where,offline]){try{f()}catch(e){console.error(f.name,e)}}
+/* paper gets the page as it is without a script */
+for(const e of['beforeprint','afterprint'])addEventListener(e,()=>R.classList.toggle('js',e==='afterprint'));
 requestAnimationFrame(frame);
 })();
 

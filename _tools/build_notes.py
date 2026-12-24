@@ -61,7 +61,7 @@ def load():
             d = datetime.date.fromisoformat(f.stem)
         except ValueError:
             sys.exit("Nothing was built. %s is not named YYYY-MM-DD.md, fix the name and run again." % f.name)
-        paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", f.read_text(encoding="utf-8").strip()) if p.strip()]
+        paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", f.read_text(encoding="utf-8-sig").strip()) if p.strip()]
         if not paras:
             sys.exit("Nothing was built. %s is empty." % f.name)
         iso, first = d.isoformat(), paras[0]
@@ -146,10 +146,11 @@ a:hover{text-decoration-color:var(--oxide)}
 .mono{font:400 12px/1.5 var(--font-mono);letter-spacing:-.01em;color:var(--ash)}
 .skip{position:fixed;left:12px;top:-60px;z-index:70;padding:11px 16px;background:var(--ink);color:var(--void);border-radius:6px;font-size:14px;text-decoration:none}
 .skip:focus{top:11px}
+@media print{.skip{display:none}}
 .nav{position:sticky;top:0;z-index:5;flex:none;height:var(--nav);background:rgba(12,11,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .nav-in,.frame,.foot{width:100%;max-width:1240px;margin:0 auto;border-inline:1px solid var(--rule)}
 .nav-in{height:100%;padding:0 var(--gutter);display:flex;align-items:center;gap:32px}
-.mark{font:500 16px/1 var(--font-sans);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.mark{font:500 16px/var(--nav) var(--font-sans);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .nav nav{margin-right:auto}
 .nav ul{display:flex;gap:24px}
 .nav ul a{position:relative;display:block;font-size:14px;line-height:var(--nav);color:var(--ash);text-decoration:none}
@@ -160,7 +161,9 @@ a:hover{text-decoration-color:var(--oxide)}
 .btn-primary:hover{background:var(--oxide-bright)}
 .btn-quiet{border-color:var(--border)}
 .btn-quiet:hover{border-color:var(--ink)}
-.nav .btn{height:34px;min-width:122px;justify-content:center;padding:0 12px;font-size:13px}
+@media (pointer:coarse){.btn{height:44px}}
+.nav .btn{position:relative;height:34px;min-width:122px;justify-content:center;padding:0 12px;font-size:13px}
+.nav .btn::before{content:"";position:absolute;inset:-6px 0}
 .frame{position:relative;flex:1}
 .row{position:relative;display:grid;grid-template-columns:var(--when) minmax(0,1fr);align-items:baseline;padding-inline:var(--gutter);border-top:1px solid var(--rule)}
 /* the date, or the way back, stays beside the text while you read */
@@ -217,7 +220,6 @@ h1{font:400 clamp(28px,min(9.4vw,2.4vw + 28px),62px)/1.04 var(--font-sans);lette
 }
 @media (max-width:820px){.text{font-size:17px;line-height:1.65}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.nav{view-transition-name:nav}::view-transition-group(*){animation-duration:.22s}}
 </style>
 </head>
 <body>

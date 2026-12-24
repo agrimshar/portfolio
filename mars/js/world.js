@@ -213,7 +213,7 @@ export class World {
   ray(px, py) { const r = this._ray ||= new T.Raycaster(); r.setFromCamera({ x: px / this.w * 2 - 1, y: 1 - py / this.h * 2 }, this.cam); return r.ray; }
   under(px, py) { // nearest robot or thing under the pointer, else a rock, else the ground
     const ray = this.ray(px, py), g = this.hitGround(ray), lim = g ? g.distanceTo(ray.origin) + 3 : 1e9; let best = null, bd = 1e9; const c = v3();
-    for (const p of this.pick) { const at = p.at(), d = ray.closestPointToPoint(at, c).distanceTo(at), l = c.distanceTo(ray.origin); if (d < p.r && l < lim + p.r && l < bd) { bd = l; best = p; } }
+    for (const p of this.pick) { const at = p.at(), d = ray.closestPointToPoint(at, c).distanceTo(at), l = c.distanceTo(ray.origin); if (d < p.r && (l < lim + p.r || this.xray && p.relay) && l < bd) { bd = l; best = p; } }
     let rock = null; if (!best && g) { let m = 1.1; for (const o of this.rocks) if (o.s.x > .3) { const d = Math.hypot(o.x - g.x, o.z - g.z) / o.s.x; if (d < m) { m = d; rock = o; } } }
     return { thing: best, rock, ground: g };
   }

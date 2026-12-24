@@ -122,13 +122,18 @@ header .name:hover svg{transform:translateX(-4px)}
 .tool b{position:absolute;right:9px;top:8px;color:#7a665b}
 .tool[aria-pressed=true]{background:var(--oxide);box-shadow:0 0 0 #a8391a;transform:translateY(4px)}
 .tool[aria-pressed=true] i{color:var(--void)}
-.find{position:absolute;right:var(--edge);top:calc(max(14px,env(safe-area-inset-top)) + 54px);width:min(330px,calc(100% - 28px));background:var(--bone);border-radius:18px;padding:18px 20px 20px}
+.find{position:absolute;z-index:1;right:var(--edge);top:calc(max(14px,env(safe-area-inset-top)) + 54px);width:min(330px,calc(100% - 28px));background:var(--bone);border-radius:18px;padding:18px 20px 20px}
 .find h3{font-size:20px;line-height:1.2;font-weight:500;letter-spacing:-.02em;padding-right:34px}
 .find p{margin-top:8px;font-size:16px;line-height:1.45;color:#4b352b}
 .mark{position:absolute;left:0;top:0;width:0;height:0}.mark:focus-visible{outline:none}.mark:focus-visible span{outline:3px solid var(--bone);outline-offset:2px}.mark:hover span{background:#33231b}
 .mark span{position:absolute;bottom:20px;left:0;translate:-50% 0;background:var(--void);color:var(--bone);border-radius:9px;padding:7px 12px;font-size:15px;font-weight:500;white-space:nowrap}
 .mark i{position:absolute;left:-9px;top:-18px;width:18px;height:18px;rotate:var(--turn,0rad);background:var(--void);clip-path:polygon(8% 20%,92% 20%,50% 100%)}
 .tip{position:absolute;left:0;top:0;background:var(--void);color:var(--bone);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:500;white-space:nowrap}
+@media (pointer:coarse){.mark span{display:flex;align-items:center;min-height:44px;padding:0 14px}}
+/* on the dark map the black labels turn bone, and the clock gets an edge */
+.mapping .mark span,.mapping .mark i,.mapping .tip{background:var(--bone);color:var(--ink)}
+.mapping .mark:hover span{background:#fff}
+.mapping .tag.dark{box-shadow:inset 0 0 0 1.500px #4a433d}
 
 /* ---- why */
 .why{background:var(--void);color:var(--bone);padding:clamp(72px,12vh,140px) var(--pad)}
@@ -290,7 +295,7 @@ footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weig
   .intro{top:76px}.by{margin-top:-8px;font-size:clamp(13px,3.65vw,15px)}.intro h1{font-size:min(14.4vw,60px)}
   .other ul{grid-template-columns:minmax(0,1fr)}.other a{padding:16px 0 18px}.other b{margin-top:10px}
   .tag.dark span{display:none}.tag.dark:has(b:empty) span{display:inline}
-  .bar{grid-template-columns:auto 1fr auto;gap:8px}.tags{gap:0}.tags button{padding:0 7px}.tag.dark{justify-self:end}
+  .bar{grid-template-columns:auto 1fr auto;gap:8px}.tags{gap:0}.tags button{width:44px;padding:0;justify-content:center}.tag.dark{justify-self:end;padding:0 8px}
   #tally{display:none}
   .dock{padding:14px 16px 14px 54px;border-radius:16px}.dock>i{left:14px;top:13px;width:29px}
   .find{left:var(--edge);right:auto;width:auto;max-width:calc(100% - var(--edge)*2)}
@@ -298,6 +303,10 @@ footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weig
   .switches{gap:8px}.switches button{flex:1;height:58px;padding:0 10px;gap:6px;justify-content:center;font-size:17px}.switches i{width:26px}
   .trip .earth{width:44px;height:44px;margin-top:-22px}.trip .l{left:2px}
 }
+/* on the narrowest phones the clock gets a line of its own, and so does "Earth answered" */
+@media (max-width:385px){.tag.dark{grid-area:2/1/auto/-1}.bar:has(.tag.dark:not([hidden]))~.find{top:calc(max(14px,env(safe-area-inset-top)) + 106px)}}
+@media (max-width:620px){.tag.dark:has(b:empty){grid-area:2/1/auto/-1}.bar:has(.tag.dark:not([hidden]) b:empty)~.find{top:calc(max(14px,env(safe-area-inset-top)) + 106px)}}
 @media (max-width:350px){.by{margin-bottom:8px}.intro .btn{padding:0 15px}}
 @media (max-height:560px) and (orientation:landscape){.hero{min-height:340px}.foot{grid-template-columns:minmax(0,1fr) auto}.dock{grid-row:1}.tools{grid-column:2;grid-row:1;flex-direction:column;gap:8px}.dock p{line-height:1.3}.intro{top:60px}.intro h1{font-size:12vh}.dock p{font-size:16px}.dock{padding-block:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (forced-colors:active){.btn,.tool,.switches button{border:1px solid}.trip i,.is h3::before,.isnt h3::before,.other *::before{forced-color-adjust:none}}
