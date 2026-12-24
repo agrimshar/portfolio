@@ -235,9 +235,9 @@ export class World {
   moveCam(dt) {
     const v = this.view, w = this.want, u = this.vel, f = this.off, c = this.cam, go = v3();
     if (this.follow) { w.at.copy(this.follow()); if (this.was && dt) { go.subVectors(w.at, this.was).divideScalar(dt); if (go.length() > 40) go.set(0, 0, 0); this.run.lerp(go, 1 - Math.exp(-5 * dt)); } (this.was ||= v3()).copy(w.at); } if (w.yawOf) w.yaw = w.yawOf();
-    // a new view starts gently. Once it's there the camera keeps up with the robot more closely, but lets it bob.
+    // a new view starts gently. Once it's there the camera keeps up with the robot more closely, but lets it bob. Zoomed in, it has to follow a climb faster.
     this.since += dt; this.idle = (this.idle || 0) + dt; const on = this.follow ? smooth(0, 1.6, this.since) : 0, P = this.pace, k = lerp(P, 4.4, on), lead = .27 * on;
-    spring(v.at, u.at, 'x', w.at.x + this.run.x * lead, k, dt); spring(v.at, u.at, 'z', w.at.z + this.run.z * lead, k, dt); spring(v.at, u.at, 'y', w.at.y, lerp(P, 2.4, on), dt);
+    spring(v.at, u.at, 'x', w.at.x + this.run.x * lead, k, dt); spring(v.at, u.at, 'z', w.at.z + this.run.z * lead, k, dt); spring(v.at, u.at, 'y', w.at.y, lerp(P, 2.4 + 25 * clamp(Math.abs(w.at.y - v.at.y) / w.dist - .06, 0, .24), on), dt);
     spring(v, u, 'yaw', w.hand ? w.yaw : v.yaw + wrap(w.yaw - v.yaw), w.hand ? lerp(18, 2.2, smooth(.4, .8, this.idle)) : lerp(P, 2.2, on), dt); spring(v, u, 'pitch', w.pitch, w.hand ? 18 : P, dt); v.zoom = Math.log(v.dist); spring(v, u, 'zoom', Math.log(w.dist), w.zoomed ? 9 : P, dt); v.dist = Math.exp(v.zoom);
     for (const n of ['sx', 'sy', 'fov']) spring(v, u, n, w[n], P, dt); v.slim ??= this.slim(); spring(v, u, 'slim', this.slim(), 6, dt); v.free = damp(v.free || 0, this.follow || w.hand ? 1 : 0, 2, dt);
     this.dodge(dt); for (const n in f) spring(f, this.offV, n, this.offTo[n], n === 'yaw' ? 2.2 : 3, dt);
