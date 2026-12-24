@@ -2,7 +2,7 @@
 // Nothing in here knows about missions or menus: it just reports what happened through on().
 import * as T from './vendor/three.module.min.js';
 import { U, M, Light, makeSky } from './look.js';
-import { BASE, ICE, REACH, DUNES, PIT, MESAS, SADDLE_Z, ground, normal, slope, inSight } from './land.js';
+import { BASE, ICE, REACH, DUNES, PIT, MESAS, SADDLE_Z, ground, height, normal, slope, inSight } from './land.js';
 import { route, idx, cx, cz, tooHigh, tooSteep, SIDE } from './plan.js';
 import { makeGround, makeDots, Knowledge } from './terrain.js';
 import { makeScout, makeRelay, makeRover, makeBase, makeHelicopter, makeOldRover, stone, shard, sprinkle } from './models.js';
@@ -14,6 +14,10 @@ const v3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), UP = v3(0, 1, 0), co
 export const RANGE = 27, SIGHT = 10.5;
 /** Two radios hear each other if they're close enough and no rock is in the way. */
 export const hears = (a, b) => a.distanceTo(b) < RANGE && inSight(a.x, a.y, a.z, b.x, b.y, b.z, 2);
+// The camera. A spring that never overshoots, and the ways it may get round rock: to the side, closer in, or up to STEEP radians above.
+const spring = (o, v, k, to, w, dt) => { const e = Math.exp(-w * dt), d = o[k] - to, n = (v[k] + w * d) * dt; v[k] = (v[k] - w * n) * e; o[k] = to + (d + n) * e; };
+const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), rock = (x, z) => Math.abs(x) < 63 && Math.abs(z) < 63 ? ground(x, z) : height(x, z);
+const SIDES = [0, .22, -.22, .45, -.45, .7, -.7, 1, -1, 1.4, -1.4], CLOSER = [.46, .62, .8, 1], STEEP = .74;
 const C = { signal: col('#bdeaff'), casing: col('#7a2f16'), bone: col('#fff6ea'), oxide: col('#ff6a3c'), road: col('#fff1dc'), dim: col('#e9b592'), ink: col('#4a1d0e') };
 
 export class World {
@@ -28,7 +32,8 @@ export class World {
     this.pick = []; this.placeRocks(); this.placeBase(); this.placeRobots(); this.placeFinds();
     this.dots = makeDots(this.know, this.surface, this.quality); s.add(this.dots);
     this.makeCursor();
-    this.view = { at: v3(BASE.x, 2, BASE.z), yaw: .6, pitch: .4, dist: 40, sx: 0, sy: 0, fov: 30 }; this.want = { ...this.view, at: this.view.at.clone() }; this.follow = null; this.ease = 2.4;
+    this.view = { at: v3(BASE.x, 2, BASE.z), yaw: .6, pitch: .4, dist: 40, sx: 0, sy: 0, fov: 30 }; this.want = { ...this.view, at: this.view.at.clone() }; this.follow = null; this.pace = 3.6; this.facing = .6;
+    this.vel = { at: v3(), yaw: 0, pitch: 0, zoom: 0, sx: 0, sy: 0, fov: 0, slim: 0 }; this.off = { yaw: 0, pitch: 0, zoom: 0 }; this.offV = { ...this.off }; this.offTo = { ...this.off }; this.since = 0; this.plan = { a: 0, z: 1, p: 0, to: 0, wait: 0, calm: 0, held: 0 }; this.run = v3();
     this.know.look(BASE.x, BASE.z, 16); this.know.share(1e6); this.size(); this.watch(canvas);
   }
   /** The browser can take the graphics context away. three.js puts its own things back, but the reflections were drawn by hand. */
@@ -194,18 +199,57 @@ export class World {
   }
 
   // ------------------------------------------------------------ camera
-  look(o, snap) { snap ||= this.still; /* less motion: cut to the next view, don't fly there */ const w = this.want; w.yawOf = o.yawOf || null; if ('at' in o) { this.follow = typeof o.at === 'function' ? o.at : null; if (!this.follow) w.at.copy(o.at); } for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) if (k in o) w[k] = o[k]; this.ease = o.ease ?? 2.4; if (snap) { if (this.follow) w.at.copy(this.follow()); if (w.yawOf) w.yaw = w.yawOf(); for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) this.view[k] = w[k]; this.view.at.copy(w.at); this.lift = null; } }
+  // `want` is the view somebody asked for and `view` is where the springs have got to. `off` is the little extra that keeps rock out of the way.
+  look(o, snap) {
+    const w = this.want; w.yawOf = o.yawOf || null; w.hand = w.zoomed = false; if ('at' in o) { this.follow = typeof o.at === 'function' ? o.at : null; if (!this.follow) w.at.copy(o.at); } for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) if (k in o) w[k] = o[k]; if (w.yawOf) w.yaw = w.yawOf();
+    const v = this.view, to = this.follow ? this.follow() : w.at, far = Math.hypot(to.x - v.at.x, to.z - v.at.z) + Math.abs(w.dist - v.dist); this.pace = Math.min(1.5 * (o.ease ?? 2.4), 5 / Math.abs(wrap(w.yaw - v.yaw)), 230 / far); this.since = 0; // a long way round takes longer
+    this.was = null; this.run.set(0, 0, 0); Object.assign(this.plan, { a: 0, p: 0, wait: 0, held: 0 }); if (snap || this.still) this.cut(); // less motion: cut to the next view, don't fly there
+  }
+  /** be there now */
+  cut() { const v = this.view, w = this.want, u = this.vel, f = this.off; if (this.follow) w.at.copy(this.follow()); if (w.yawOf) w.yaw = w.yawOf(); this.clear(0); if (!w.yawOf) { w.yaw += this.plan.a; this.plan.a = 0; } v.at.copy(w.at); for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) v[k] = w[k]; v.slim = this.slim(); v.free = this.follow ? 1 : 0; u.at.set(0, 0, 0); for (const k of ['yaw', 'pitch', 'zoom', 'sx', 'sy', 'fov', 'slim']) u[k] = 0; for (const k in f) { f[k] = this.offTo[k]; this.offV[k] = 0; } }
+  /** The player turns the camera. It starts from exactly what's on the screen, and from then on the angle is theirs. */
+  turn(dx, dy) { const v = this.view, w = this.want, f = this.off, u = this.vel; if (!w.hand) { w.hand = true; w.yawOf = null; w.yaw = v.yaw += f.yaw; w.pitch = v.pitch = this.tilt(); f.yaw = f.pitch = u.yaw = u.pitch = this.offV.yaw = this.offV.pitch = this.plan.a = 0; } w.yaw -= dx * .0052; w.pitch = clamp(w.pitch + dy * .004, Math.min(.1, w.pitch), Math.max(1, w.pitch)); this.plan.p = this.plan.wait = 0; }
+  zoom(k) { const w = this.want; if (!w.zoomed) { w.zoomed = true; w.dist = this.view.dist; } w.dist = clamp(w.dist * k, 16, 110); }
+  /** narrow screens stand further back */
+  slim() { return clamp((1.15 - this.cam.aspect) / .7); }
+  tilt() { const p = this.view.pitch; return Math.min(p + this.off.pitch, Math.max(p, STEEP)); }
+  /** Rock between the camera and what it follows? Find the smallest change that sees past it, now and for the next second of the trip. */
+  clear(dt) {
+    const w = this.want, g = this.plan, to = this.offTo; if (w.fixed || !this.follow && !w.hand) { to.yaw = to.pitch = to.zoom = g.a = 0; g.z = 1; return; }
+    g.held += dt; if ((g.wait -= dt) <= 0) {
+      g.wait = .1; const at = w.at, up = clamp(at.y - rock(at.x, at.z), 1.2, 5), far = w.dist * (1 + this.slim() * .72) * Math.cos(w.pitch), cap = Math.max(STEEP, w.pitch), spots = [0, .5, 1].map(t => { const x = at.x + this.run.x * t, z = at.z + this.run.z * t; return v3(x, t ? rock(x, z) + up : at.y, z); }); let best = null, now = null;
+      for (const a of w.hand ? [0] : g.a ? [g.a, ...SIDES] : SIDES) {
+        const x = Math.sin(w.yaw + a), z = Math.cos(w.yaw + a); let top = -1, i = 0;
+        for (let d = 1.5; i < CLOSER.length; d += .9 + d * .05) {
+          for (const p of spots) top = Math.max(top, (rock(p.x + x * d, p.z + z * d) + Math.min(1.5, d * .3) - p.y) / d);
+          for (; i < CLOSER.length && d >= far * CLOSER[i]; i++) { const need = Math.atan(top) + .03, p = clamp(need, w.pitch, cap), o = { a, z: CLOSER[i], p, cost: Math.abs(a) + (1 - CLOSER[i]) * .9 + p - w.pitch + Math.max(0, need - cap) * 8 }; if (!best || o.cost < best.cost) best = o; if (a === g.a && o.z === g.z) now = o; }
+        }
+      }
+      if (now && (best.cost > now.cost - .12 || g.held < .7 && now.cost < 1)) best = now; else g.held = 0; // stay put unless it's clearly better, so nothing flickers
+      g.z = best.z; g.to = best.p; g.a = best.a;
+    }
+    if (!w.yawOf && g.a) { const a = Math.sign(g.a) * Math.min(Math.abs(g.a), .7 * dt); w.yaw += a; g.a -= a; if (Math.abs(g.a) < .001) g.a = 0; } // there's no need to swing back afterwards
+    if (g.to >= g.p) { g.p = g.to; g.calm = 2.5; } else if ((g.calm -= dt) < 0) g.p = Math.max(g.to, g.p - .05 * dt); // up when it has to, down slowly
+    to.yaw = w.yawOf ? g.a : 0; to.pitch = Math.max(0, g.p - w.pitch); to.zoom = Math.log(g.z);
+  }
   moveCam(dt) {
-    const v = this.view, w = this.want, k = 1 - Math.exp(-this.ease * dt); if (this.follow) w.at.copy(this.follow()); if (w.yawOf) { const y = w.yawOf() - v.yaw; w.yaw = v.yaw + Math.atan2(Math.sin(y), Math.cos(y)); } v.at.lerp(w.at, k); for (const n of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) v[n] += (w[n] - v[n]) * k;
-    const c = this.cam, narrow = clamp((1.15 - c.aspect) / .7), dist = v.dist * (1 + narrow * .72); let need = v.pitch;
-    if (!w.fixed) for (; need < 1.35; need += .06) { const H = Math.cos(need) * dist; const X = v.at.x + Math.sin(v.yaw) * H, Z = v.at.z + Math.cos(v.yaw) * H, Y = v.at.y + Math.sin(need) * dist - 1.2, a = Math.cos(v.yaw) * 4.5, b = -Math.sin(v.yaw) * 4.5; if (inSight(v.at.x, v.at.y + .4, v.at.z, X, Y, Z) && inSight(v.at.x + a, v.at.y + 1.5, v.at.z + b, X + a, Y, Z + b) && inSight(v.at.x - a, v.at.y + 1.5, v.at.z - b, X - a, Y, Z - b)) break; }
-    this.lift = dt && this.lift != null ? damp(this.lift, need - v.pitch, need - v.pitch > this.lift ? 5 : 1.6, dt) : need - v.pitch; const pitch = v.pitch + this.lift, h = Math.cos(pitch) * dist; c.position.set(v.at.x + Math.sin(v.yaw) * h, v.at.y + Math.sin(pitch) * dist, v.at.z + Math.cos(v.yaw) * h); const g = Math.hypot(c.position.x, c.position.z) < 62 ? ground(c.position.x, c.position.z) + 2.2 : 3; if (c.position.y < g) c.position.y = g; c.lookAt(v.at);
+    const v = this.view, w = this.want, u = this.vel, f = this.off, c = this.cam, go = v3();
+    if (this.follow) { w.at.copy(this.follow()); if (this.was && dt) { go.subVectors(w.at, this.was).divideScalar(dt); if (go.length() > 40) go.set(0, 0, 0); this.run.lerp(go, 1 - Math.exp(-5 * dt)); } (this.was ||= v3()).copy(w.at); } if (w.yawOf) w.yaw = w.yawOf();
+    // a new view starts gently. Once it's there the camera keeps up with the robot more closely, but lets it bob.
+    this.since += dt; const on = this.follow ? smooth(0, 1.6, this.since) : 0, P = this.pace, k = lerp(P, 4.4, on), lead = .27 * on;
+    spring(v.at, u.at, 'x', w.at.x + this.run.x * lead, k, dt); spring(v.at, u.at, 'z', w.at.z + this.run.z * lead, k, dt); spring(v.at, u.at, 'y', w.at.y, lerp(P, 2.4, on), dt);
+    spring(v, u, 'yaw', w.hand ? w.yaw : v.yaw + wrap(w.yaw - v.yaw), w.hand ? 18 : lerp(P, 2.2, on), dt); spring(v, u, 'pitch', w.pitch, w.hand ? 18 : P, dt); v.zoom = Math.log(v.dist); spring(v, u, 'zoom', Math.log(w.dist), w.zoomed ? 9 : P, dt); v.dist = Math.exp(v.zoom);
+    for (const n of ['sx', 'sy', 'fov']) spring(v, u, n, w[n], P, dt); v.slim ??= this.slim(); spring(v, u, 'slim', this.slim(), 6, dt); v.free = damp(v.free || 0, this.follow || w.hand ? 1 : 0, 2, dt);
+    this.clear(dt); for (const n in f) spring(f, this.offV, n, this.offTo[n], n === 'yaw' ? 2.2 : 3, dt);
+    const yaw = this.facing = v.yaw + f.yaw, pitch = this.tilt(), dist = v.dist * Math.exp(f.zoom) * (1 + v.slim * .72), h = Math.cos(pitch) * dist; c.position.set(v.at.x + Math.sin(yaw) * h, v.at.y + Math.sin(pitch) * dist, v.at.z + Math.cos(yaw) * h);
+    // never under the ground. The still views were set up by hand, and may stand in the crater's rim, which can't be seen from behind.
+    const { x, z } = c.position, r = rock(x, z) + 2.2, g = lerp(Math.hypot(x, z) < 62 ? r : 3, r, v.free), d = c.position.y - g; if (d < 1.5) c.position.y = g + (d > -1.5 ? (d + 1.5) ** 2 / 6 : 0); c.lookAt(v.at);
     if (c.fov !== v.fov) c.fov = v.fov; if (v.sx || v.sy) c.setViewOffset(this.w, this.h, -v.sx * this.w, -v.sy * this.h, this.w, this.h); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld(); this.sky.position.copy(c.position); this.motes.u.uAt.value.copy(v.at); this.light.follow(v.at, clamp(v.dist * 1.05, 30, 78));
     const px = this.h * this.dpr / (2 * Math.tan(c.fov * Math.PI / 360)); this.dots.material.uniforms.uPx.value = this.puffs.px.value = this.motes.u.uPx.value = this.devil.u.uPx.value = px;
   }
   /** Never more pixels than anyone would notice. `scale` is what main.js turns down on slow graphics. */
   size() { const e = this.r.domElement, w = e.clientWidth || innerWidth, h = e.clientHeight || innerHeight, small = this.quality < 1, mem = navigator.deviceMemory, weak = small && mem && (mem < 4 || navigator.hardwareConcurrency <= 4); this.w = w; this.h = h;
-    this.dpr = Math.max(.7, Math.min(devicePixelRatio || 1, weak ? 1.4 : small ? 1.75 : 2, Math.sqrt(7e6 / (w * h))) * this.scale); this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.lines.view.value.set(w * this.dpr, h * this.dpr); this.lines.k = this.dpr; }
+    this.dpr = Math.max(.7, Math.min(devicePixelRatio || 1, weak ? 1.4 : small ? 1.75 : 2, Math.sqrt(7e6 / (w * h))) * this.scale); this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.lines.view.value.set(w * this.dpr, h * this.dpr); this.lines.k = this.dpr; this.say('size'); }
   /** `shade` is how many seconds a shadow map may be reused for. 0 in the game, a little more behind the start screen. */
   render() { if (this.lost) return; if (this.shaded == null || this.t - this.shaded >= this.shade) { this.shaded = this.t; this.r.shadowMap.needsUpdate = true; } this.r.render(this.scene, this.cam); }
 
