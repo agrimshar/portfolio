@@ -2032,7 +2032,7 @@ function genie(){
 /* 9. The drum. Nine cards standing on a ring of dots. It turns once, from my first club role to President, and then it's yours: drag it, press a card, or use the buttons and arrow keys. */
 function cylinder(){
   const wrap=$('#cylWrap'),stage=$('#cylStage'),cyl=$('#cyl');if(RM||!wrap)return;
-  const recs=$$('.rec',cyl),n=recs.length,A=360/n,marks=$$('.floor .m',cyl),say=$('#cylSay'),wide=matchMedia('screen and (min-width:821px)');
+  const recs=$$('.rec',cyl),n=recs.length,A=360/n,marks=$$('.floor .m',cyl),say=$('#cylSay'),wide=matchMedia('screen and (min-width:821px) and (min-height:561px)');   /* a phone on its side can't fit a card and the buttons, so it keeps the list */
   const plates=recs.map(()=>D.createElement('i'));plates.forEach(b=>{b.className='cback'});cyl.prepend(...plates);
   const FIRST=-A*recs.findIndex(r=>$('.yr',r).textContent.startsWith('2022')),TURN=3.4;
   /* ang is where the drum is, v how fast it turns (degrees a second), to is where it's heading. turn: 0 waiting, up to 1 playing, 2 done */
