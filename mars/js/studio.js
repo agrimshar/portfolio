@@ -70,7 +70,7 @@ class MeshView extends View {
     for (const n of this.n) { n.wob = Math.max(0, n.wob - dt * 1.4); const w = Math.sin(n.wob * 22) * n.wob * n.wob; n.o.body.scale.set(1 + w * .1, 1 - w * .15, 1 + w * .1); n.o.body.rotation.z = damp(n.o.body.rotation.z, n.up ? 0 : n.lean, 7, dt); }
     this.L = L; this.hot = new Set(hot.flat()); const k1 = this.last, cut = !hot.length; this.who = cut && k1.up ? this.n.find(n => !n.up) : k1 || this.n[0]; if (this.ptr) this.cv.style.cursor = !this.drag && this.pick(this.spots) ? 'pointer' : '';
     this.msg = cut ? 'Cut off. Press to fix it' : !k1 ? 'Press a relay to break it' : k1.up ? 'Working again' : this.used ? 'Went around it' : 'Didn\'t need that one';
-    const y = clamp(this.yaw, -.7, .7), n = Math.max(1, 1.64 / (this.w / this.h || 1.64)), d = 21.5 * n, a = Math.sin(y), c = Math.cos(y); this.cam.position.set(a * d * .82 + c * .15, d * .5 + .5, c * d * .82 - a * .15); this.cam.lookAt(c * .15, 1.7, -a * .15);
+    const y = this.yaw = clamp(this.yaw, -.7, .7), n = Math.max(1, 1.64 / (this.w / this.h || 1.64)), d = 21.5 * n, a = Math.sin(y), c = Math.cos(y); this.cam.position.set(a * d * .82 + c * .15, d * .5 + .5, c * d * .82 - a * .15); this.cam.lookAt(c * .15, 1.7, -a * .15);
   }
 }
 
