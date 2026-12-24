@@ -1368,11 +1368,16 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
   .fab.open .fab-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .fab-scrim{position:fixed;inset:0;z-index:60;background:rgba(12,11,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
   .fab.open .fab-scrim{opacity:1;pointer-events:auto}
-  .fab-menu{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:61;width:min(250px,calc(100vw - 32px));max-height:calc(100svh - 110px);overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.65);transform-origin:calc(100% - 28px) calc(100% + 40px);transform:scale(.15);opacity:0;visibility:hidden;pointer-events:none;transition:transform .18s ease-in,opacity .14s,visibility 0s .18s}
+  .fab-menu{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:61;width:min(250px,calc(100vw - 32px));max-height:calc(100svh - 94px);overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.65);transform-origin:calc(100% - 28px) calc(100% + 40px);transform:scale(.15);opacity:0;visibility:hidden;pointer-events:none;transition:transform .18s ease-in,opacity .14s,visibility 0s .18s}
   .fab.open .fab-menu{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .16s,visibility 0s}
   .fab-menu a{display:block;padding:12px 14px;border-radius:var(--radius-md);font-size:17px;line-height:1.2;color:var(--ink);text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .12s,transform .12s}
   .fab.open .fab-menu a{opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i,0)*26ms + 70ms)}
   .fab-menu a:active{background:var(--raised)}
+}
+/* on its side, a phone has no height for ten links in a row: two columns beside the button instead */
+@media (min-width:500px) and (max-width:820px) and (max-height:560px){
+  .fab-menu{right:84px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 100px));max-height:calc(100svh - 32px);transform-origin:calc(100% + 40px) calc(100% - 28px)}
+  .fab-menu ul{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:1fr}
 }
 /* high contrast themes drop backgrounds and shadows, so shape and state get a border or a system colour */
 @media (forced-colors:active){
