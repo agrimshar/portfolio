@@ -40,9 +40,9 @@ canvas{display:block;touch-action:pan-y}
 .btn:disabled{background:rgba(42,18,10,.14);color:rgba(42,18,10,.72);box-shadow:none;cursor:default}
 .plain{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;font-weight:500}
 .plain:hover{text-decoration-thickness:2px}
-/* a still of each 3D view, shown only when the live one can't be drawn */
+/* a still of each 3D view, shown when the live one can't be drawn, or until it's here if you scroll down first */
 .still{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-canvas[hidden]+.still{display:block}
+canvas[hidden]+.still,.early canvas:not([width])+.still{display:block}
 canvas[hidden]~.state{display:none}
 .stage canvas:focus-visible{outline-offset:-6px}
 
@@ -145,7 +145,7 @@ header .name:hover svg{transform:translateX(-4px)}
 .me{margin-top:-.2em;font-size:clamp(20px,2vw,28px);line-height:1.4;letter-spacing:-.015em;max-width:27em;text-wrap:balance}
 .me a{text-decoration-color:var(--oxide-bright);text-decoration-thickness:2px}
 .me a:hover{color:var(--oxide-bright)}
-.named{grid-column:2;max-width:38em;font-size:17px;line-height:1.5;color:var(--ash)}
+.named{grid-column:2;max-width:38em;font-size:17px;line-height:1.5;color:var(--ash);text-wrap:balance}
 
 /* ---- the plan. Three parts side by side, and the rows of all three line up. */
 .trio{--g:36px;display:grid;grid-template-columns:calc(var(--c) + var(--pad) + var(--g)) calc(var(--c) + var(--g)*2) minmax(0,1fr);--c:calc((100% - var(--pad)*2 - var(--g)*4)/3);grid-template-rows:repeat(5,auto)}
@@ -156,6 +156,7 @@ header .name:hover svg{transform:translateX(-4px)}
 /* every view is a whole number of pixels wide, so the drawing stays sharp */
 .stage{position:relative}
 .trio .stage{aspect-ratio:1.28;max-height:clamp(280px,92vh,420px);width:calc(100% + var(--g)*2);width:round(down,calc(100% + var(--g)*2),1px);margin-inline:calc(var(--g)*-1)}
+.sky .still,.blue .still{object-fit:cover} /* so the shadow runs to the edge of its band, as it does in the live view */
 .stage canvas{width:100%;height:100%;cursor:grab}
 .stage canvas:active{cursor:grabbing}
 .night .stage{--m:linear-gradient(#000 86%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 90%,transparent);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect} /* the dots and the drone fade out instead of being cut */
@@ -201,7 +202,7 @@ header .name:hover svg{transform:translateX(-4px)}
 /* ---- progress, footer */
 .progress{background:var(--oxide);color:var(--void);padding:clamp(72px,11vh,132px) var(--pad);overflow-x:clip}
 .progress .lede{margin-top:24px}
-.together .lede,.progress .lede{text-wrap:balance}
+.together .lede,.progress .lede,.kit p{text-wrap:balance}
 .way{position:relative;margin-top:clamp(-150px,48px - 11.3vw,-20px)}
 .land,.strip{display:block;width:100%;overflow:visible}
 .strip{display:none}
@@ -248,7 +249,7 @@ footer .row a.mono{color:var(--bone);min-height:44px;display:inline-flex;align-i
 .other b+span{margin-top:8px;font-size:16px;line-height:1.4;color:var(--ash);text-wrap:balance}
 footer>p{margin:24px 0 30px;font-size:clamp(18px,1.700vw,22px);max-width:27em;color:var(--ash);text-wrap:balance}
 footer .links{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:clamp(36px,6vh,64px)}
-footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weight:400}
+footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weight:400;text-underline-offset:4px}
 
 /* ---- the kit */
 .kit{background:var(--bone)}

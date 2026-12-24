@@ -10,7 +10,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 $$('.switches button').forEach(b => b.firstElementChild.innerHTML = GLYPH[b.dataset.k]);
 $('#map i').innerHTML = GLYPH.vision; $('#drop i').innerHTML = GLYPH.mesh; $('#sound').innerHTML = GLYPH.sound; $('#exit').innerHTML = $('#find button').innerHTML = GLYPH.close;
 $('#sound').setAttribute('aria-pressed', sound.on); $('#sound').onclick = e => { const v = !sound.on; sound.set(v); e.currentTarget.setAttribute('aria-pressed', v); if (v) sound.tap(); };
-$('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#mail').textContent); b.textContent = 'Email copied'; } catch { getSelection().selectAllChildren($('#mail')); b.textContent = 'Email selected'; } setTimeout(() => b.textContent = 'Copy my email', 2200); };
+$('#copy').onclick = async e => { const b = e.currentTarget; b.style.minWidth = b.offsetWidth + 'px'; try { await navigator.clipboard.writeText($('#mail').textContent); b.textContent = 'Email copied'; } catch { getSelection().selectAllChildren($('#mail')); b.textContent = 'Email selected'; } setTimeout(() => b.textContent = 'Copy my email', 2200); };
 
 // ---- the dot that is really travelling at the speed of light
 { const d = lightDelay(), t0 = Date.now(), trip = $('#trip'), p = $('#light'), one = spell(d); let last = '';
@@ -57,11 +57,15 @@ function pacer() {
 
 async function boot() {
   if (!can3D()) return flat('This browser can\'t draw the 3D world, so here\'s a picture of it. The game needs WebGL to run.');
+  // scroll down before the 3D is here and a still fills in. It's only fetched if you do. The first live frame gives the canvas a width, and that hides the still.
+  const early = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('early'))); $$('.stage').forEach(s => early.observe(s));
   let mods; try { mods = await Promise.all([import('./world.js'), import('./game.js'), import('./vendor/three.module.min.js'), import('./land.js'), import('./studio.js')]); } catch (e) { console.error(e); return flat('The 3D part of this page didn\'t load. It might just be the connection.', true); }
   const [{ World }, { Game }, T, { BASE }, { Studio }] = mods;
   world = new World($('#world'), { still }); game = new Game(world); heroAt = new T.Vector3(BASE.x + 3, 5, BASE.z - 1); hero();
   // the models further down the page are extra. If they fail, the game still works.
-  try { studio = new Studio({ still }); } catch (e) { console.error(e); $$('canvas[data-view]').forEach(c => c.hidden = true); }
+  try { studio = new Studio({ still }); $$('.switches [aria-pressed=false]').forEach(b => studio.view('toy').toggle(b.dataset.k)); } catch (e) { console.error(e); $$('canvas[data-view]').forEach(c => c.hidden = true); }
+
+  early.disconnect();
 
   // behind the start screen hardly anything moves, so shadows are redrawn a few times a second. With reduced motion it's one still frame.
   const idle = world.quality < 1 ? .14 : .07; let seen = true, stale = true; world.shade = idle;

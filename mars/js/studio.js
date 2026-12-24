@@ -22,7 +22,7 @@ class View {
     }
   }
   floor(y, o = .22, c = '#5a1f0c') { const m = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: o, color: c })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; this.s.add(m); }
-  step(dt) { this.t += dt; if (!this.drag) { this.yaw += this.vy * dt; this.vy *= Math.exp(-dt * 4); } this.update(dt); this.w = this.cv.clientWidth; this.h = this.cv.clientHeight; this.cam.aspect = this.w / this.h; }
+  step(dt) { this.t += dt; this.w = this.cv.clientWidth; this.h = this.cv.clientHeight; if (!this.drag) { this.yaw += this.vy * dt; this.vy *= Math.exp(-dt * 4); } this.update(dt); this.cam.aspect = this.w / this.h; }
   pick(list) { const r = new T.Raycaster(); r.setFromCamera(new T.Vector2(...this.ptr), this.cam); let b = null, bd = 1e9; for (const [o, p, R] of list) { const d = r.ray.distanceToPoint(p); if (d < R && d < bd) { bd = d; b = o; } } return b; }
 }
 
@@ -70,7 +70,7 @@ class MeshView extends View {
     for (const n of this.n) { n.wob = Math.max(0, n.wob - dt * 1.4); const w = Math.sin(n.wob * 22) * n.wob * n.wob; n.o.body.scale.set(1 + w * .1, 1 - w * .15, 1 + w * .1); n.o.body.rotation.z = damp(n.o.body.rotation.z, n.up ? 0 : n.lean, 7, dt); }
     this.L = L; this.hot = new Set(hot.flat()); const k1 = this.last, cut = !hot.length; this.who = cut && k1.up ? this.n.find(n => !n.up) : k1 || this.n[0]; if (this.ptr) this.cv.style.cursor = !this.drag && this.pick(this.spots) ? 'pointer' : '';
     this.msg = cut ? 'Cut off. Press to fix it' : !k1 ? 'Press a relay to break it' : k1.up ? 'Working again' : this.used ? 'Went around it' : 'Didn\'t need that one';
-    const y = clamp(this.yaw, -.7, .7), n = Math.max(1, 1.64 / (this.w / this.h || 1.64)), d = 21.5 * n, a = Math.sin(y), c = Math.cos(y); this.cam.position.set(a * d * .82 + c * .15, d * .5 + .5, c * d * .82 - a * .15); this.cam.lookAt(c * .15, 1.7, -a * .15);
+    const y = this.yaw = clamp(this.yaw, -.7, .7), n = Math.max(1, 1.64 / (this.w / this.h || 1.64)), d = 21.5 * n, a = Math.sin(y), c = Math.cos(y); this.cam.position.set(a * d * .82 + c * .15, d * .5 + .5, c * d * .82 - a * .15); this.cam.lookAt(c * .15, 1.7, -a * .15);
   }
 }
 
@@ -85,9 +85,11 @@ class VisionView extends View {
   update(dt) {
     const t = this.t, want = v3(Math.sin(t * .37) * 6.6, 0, Math.cos(t * .53) * 5.4); if (this.ptr && !this.drag) { const r = new T.Raycaster(); r.setFromCamera(new T.Vector2(...this.ptr), this.cam); const q = r.ray.intersectPlane(new T.Plane(v3(0, 1, 0), -.6), v3()); if (q) { this.pts.worldToLocal(q); if (q.length() < 10.5) want.copy(q); } }
     const l = this.look; l.x = damp(l.x, want.x, 2.2, dt); l.z = damp(l.z, want.z, 2.2, dt); const K = this.K, P = this.P, R = 2.1; for (let i = 0; i < K.length; i++) { const d = Math.max(Math.abs(P[i * 3] - l.x), Math.abs(P[i * 3 + 2] - l.z)); if (d < R) K[i] = Math.min(2, K[i] + dt * 5); else if (K[i] > 1) K[i] = Math.max(1, K[i] - dt * .9); } this.g.attributes.k.needsUpdate = true;
-    const y = this.yaw + (this.st.still ? 0 : Math.sin(t * .1) * .12); this.pts.rotation.y = y; const top = this.h3(l.x, l.z), p = v3(l.x, Math.max(5.6, top + 2.6) + Math.sin(t * 1.5) * .1, l.z); const rot = q => q.applyAxisAngle(v3(0, 1, 0), y); this.lines.view.value.set(this.st.W, this.st.H); this.lines.begin(); const eye = rot(p.clone()).add(v3(0, -.1, 0)), C = []; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) C.push(rot(v3(l.x + a * R, this.h3(l.x + a * R, l.z + b * R) + .08, l.z + b * R))); C.forEach((c, i) => { this.lines.seg(eye, c, { c: col('#bfe9fb'), a: .5, w: 1.4 * this.st.d }); this.lines.seg(c, C[(i + 1) % 4], { c: col('#bfe9fb'), a: .85, w: 1.8 * this.st.d }); }); this.lines.end();
-    const s = this.o; s.g.position.copy(rot(p)); s.g.rotation.y = y + Math.atan2(l.x - want.x, l.z - want.z) * .0 + .6; s.body.rotation.x = clamp((want.z - l.z) * .04, -.3, .3); s.body.rotation.z = clamp((l.x - want.x) * .04, -.3, .3); spinRotors(s, dt, this.st.still ? 0 : 26);
-    const n = Math.max(1, 1.5 / (this.w / this.h || 1.5)), d = 25 * n; this.cam.position.set(0, d * .6, d * .8); this.cam.lookAt(0, 1.7, 0); this.u.uPx.value = this.st.H / (2 * Math.tan(14 * Math.PI / 180));
+    const n = Math.max(1, 1.5 / (this.w / this.h || 1.5)), d = 25 * n, y = this.yaw + (this.st.still ? 0 : Math.sin(t * .1) * .12); this.pts.rotation.y = y; const top = this.h3(l.x, l.z), p = v3(l.x, Math.max(5.6, top + 2.6) + Math.sin(t * 1.5) * .1, l.z); const rot = q => q.applyAxisAngle(v3(0, 1, 0), y); rot(p);
+    p.z = Math.max(p.z, d * .8 - (d * .6 - 1.1 - p.y) / Math.tan(Math.atan((d * .6 - 1.7) / (d * .8)) - .235)); // over the tall hill it comes towards you, or it would fly out of the top of the picture
+    this.lines.view.value.set(this.st.W, this.st.H); this.lines.begin(); const eye = p.clone().add(v3(0, -.1, 0)), C = []; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) C.push(rot(v3(l.x + a * R, this.h3(l.x + a * R, l.z + b * R) + .08, l.z + b * R))); C.forEach((c, i) => { this.lines.seg(eye, c, { c: col('#bfe9fb'), a: .5, w: 1.4 * this.st.d }); this.lines.seg(c, C[(i + 1) % 4], { c: col('#bfe9fb'), a: .85, w: 1.8 * this.st.d }); }); this.lines.end();
+    const s = this.o; s.g.position.copy(p); s.g.rotation.y = y + Math.atan2(l.x - want.x, l.z - want.z) * .0 + .6; s.body.rotation.x = clamp((want.z - l.z) * .04, -.3, .3); s.body.rotation.z = clamp((l.x - want.x) * .04, -.3, .3); spinRotors(s, dt, this.st.still ? 0 : 26);
+    this.cam.position.set(0, d * .6, d * .8); this.cam.lookAt(0, 1.7, 0); this.u.uPx.value = this.st.H / (2 * Math.tan(14 * Math.PI / 180));
   }
 }
 

@@ -2,7 +2,7 @@
 // The page already holds the finished picture. This plays how it got there, once, when you reach it.
 const sec = document.querySelector('#progress'), $ = (s, e = sec) => e.querySelector(s), $$ = (s, e = sec) => [...e.querySelectorAll(s)];
 const R = 21.5, AXLES = [-54, 0, 54], clamp = v => Math.max(0, Math.min(1, v)), set = (e, k, v) => e.setAttribute(k, v);
-const seen = new Set(), acts = []; let now = null, last = 0, asked = 0;
+const seen = new Set(), off = new Set(), acts = []; let now = null, last = 0, asked = 0;
 
 /** The rover crosses one picture, and the ground behind it turns solid. */
 function drive(svg) {
@@ -37,7 +37,7 @@ const appear = e => { let t; return { see: e.closest('svg'), wait() { e.classLis
 
 function loop(time) {
   asked = 0; const dt = Math.min(.05, Math.max(.001, (time - last) / 1000)); last = time;
-  if (now?.step(dt)) { now.end(); now = null; }
+  if (now && (off.has(now.see) || now.step(dt))) { now.end(); now = null; } // once you've scrolled past, it's done, so the next picture never waits for one you can't see
   if (!now) { const i = acts.findIndex(a => seen.has(a.see)); sec.classList.toggle('idle', i < 0); if (i < 0) return; now = acts.splice(i, 1)[0]; now.start(); }
   asked = requestAnimationFrame(loop);
 }
@@ -49,6 +49,6 @@ if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const p of pics) { if ($('.rover', p)) acts.push(drive(p)); $$('.art', p).forEach(e => acts.push(appear(e))); }
   // set the scene just before it comes into view, so the finished picture is there until then
   let ready = false; new IntersectionObserver(([e]) => { sec.classList.toggle('near', e.isIntersecting); if (e.isIntersecting && !ready) { ready = true; acts.forEach(a => a.wait()); } }, { rootMargin: '160px' }).observe(sec);
-  const eye = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); if (seen.size) wake(); }, { threshold: .6 }); pics.forEach(p => eye.observe(p));
+  const eye = new IntersectionObserver(es => { for (const { target: p, intersectionRatio: r } of es) { r < .6 ? seen.delete(p) : seen.add(p); r ? off.delete(p) : off.add(p); } if (seen.size) wake(); }, { threshold: [0, .6] }); pics.forEach(p => eye.observe(p));
   matchMedia('print').addEventListener('change', e => e.matches && finish()); addEventListener('beforeprint', finish);
 }
