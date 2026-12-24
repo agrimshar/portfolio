@@ -247,7 +247,7 @@ footer .row a.mono{color:var(--bone);min-height:44px;display:inline-flex;align-i
 .other b+span{margin-top:8px;font-size:16px;line-height:1.4;color:var(--ash);text-wrap:balance}
 footer>p{margin:24px 0 30px;font-size:clamp(18px,1.700vw,22px);max-width:27em;color:var(--ash);text-wrap:balance}
 footer .links{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:clamp(36px,6vh,64px)}
-footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weight:400}
+footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weight:400;text-underline-offset:4px}
 
 /* ---- the kit */
 .kit{background:var(--bone)}
