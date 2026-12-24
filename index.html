@@ -228,6 +228,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--oxide);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .nav ul a[aria-current]::after{transform:none}
+@media (pointer:coarse){.nav ul a::before{content:"";position:absolute;inset:0 -8px}}   /* a short name is as easy to tap as a long one */
 .nav{transition:border-color .6s}
 .off .nav{border-color:var(--oxide)}
 .nav .btn{height:34px;padding:0 12px;font-size:13px}
