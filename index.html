@@ -317,21 +317,21 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 
 <style>
 /* Projects: the finished ones are three full-frame bands on one grid. Go Out runs across three columns, the other two hinge at 5/12 and 7/12. */
-#projects{padding-bottom:var(--space-8)}
+#projects{padding-bottom:var(--space-7)}
 #finished{padding-block:0}
 .key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:var(--space-5);font-size:18px;line-height:1.5}
-.key span{position:relative;padding-left:26px}
-.key span::before{content:"";position:absolute;left:0;top:.36em;width:14px;height:14px;border-radius:3px;background:var(--earth)}
-.key span+span::before{border-radius:0;background:radial-gradient(circle closest-side,var(--oxide-bright) 78%,transparent) 0 0/5px 5px}
+.key span{position:relative;padding-left:32px}
+.key span::before{content:"";position:absolute;left:0;top:calc(.75em - 10px);width:20px;height:20px;border-radius:4px;background:var(--earth)}
+.key span+span::before{border-radius:0;background:radial-gradient(circle closest-side,var(--oxide-bright) 70%,transparent 82%) 0 0/5px 5px}
 .band{position:relative;margin-inline:calc(var(--gutter)*-1)}
 .band+.band{border-top:1px solid var(--rule)}
 .band .go{margin-top:28px}
 .band .say,.band .res{text-wrap:pretty}
-/* Go Out: his app's own dark red behind three real screens. They sit on steps, run off the bottom edge and drift a little as you scroll. */
+/* Go Out: the app's own dark red behind three real screens. They sit on steps, run off the bottom edge and drift a little as you scroll. */
 .goout{background:#1e070e;overflow:clip}
-.goout .top{display:grid;grid-template-columns:5fr 7fr;padding-top:var(--space-8)}
+.goout .top{display:grid;grid-template-columns:5fr 7fr;align-items:baseline;padding-top:var(--space-8)}
 .goout .top>*{padding-inline:var(--gutter)}
-.goout .say{margin-top:34px}
+.goout .say{margin-top:0}
 .goout .res{text-wrap:balance}
 .goout .say,.goout .stack,.goout .name span{color:#aa9f99}
 .screens{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4%;aspect-ratio:1240/560;min-height:0;margin-top:var(--space-7);padding-inline:var(--gutter)}
@@ -353,7 +353,8 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .half .map{order:-1;padding:0;border:0;position:relative;overflow:hidden;background:#c9bd99}
 .half .map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;filter:brightness(.84) saturate(.82)}
 /* the run: one track through five steps. The picture stretches to fit, the strokes don't. */
-.run{--w:300px;--r:107px;--lead:56px;overflow:hidden;display:grid;align-content:center}
+.run{--w:300px;--r:98px;--lead:56px;overflow:hidden;display:grid;align-content:center}
+.half>.run{padding-block:var(--space-7)}
 .run .plot{position:relative}
 .run ol{padding-left:calc(var(--w) + var(--lead))}
 .run li{height:var(--r);display:flex;flex-direction:column;justify-content:center}
@@ -377,8 +378,8 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .run .again{justify-self:start;margin:var(--space-4) 0 0 calc(var(--w) + var(--lead));visibility:hidden}
 .run .again.on{visibility:visible}
 html:not(.js) .run .again,.rm .run .again{display:none}
-@media (max-width:1100px){.screens{aspect-ratio:1240/540}.screens figure:nth-child(1){margin-top:-32%}.run{--w:200px;--lead:32px;--r:104px}.run .cur span{left:4px;top:19px;transform:translateX(-50%)}.half .res,.half .say{font-size:16px}}
-@media (max-width:1000px){.half,.half.flip-lr{grid-template-columns:1fr 1fr}.half>*{padding:var(--space-7) var(--space-5)}.half>:first-child,.goout .top>*{padding-inline:var(--gutter)}.screens img{border-radius:26px}.screens figure:nth-child(1){margin-top:-42%}.half .map img{object-position:66% 50%}.run{--w:130px;--lead:24px}.run .cur.mute span{display:none}}
+@media (max-width:1100px){.screens{aspect-ratio:1240/540}.screens figure:nth-child(1){margin-top:-32%}.run{--w:200px;--lead:32px;--r:96px}.run .cur span{left:4px;top:19px;transform:translateX(-50%)}.half .res,.half .say{font-size:16px}}
+@media (max-width:1000px){.half,.half.flip-lr{grid-template-columns:1fr 1fr}.half>*{padding:var(--space-7) var(--space-5)}.half>:first-child,.goout .top>*{padding-inline:var(--gutter)}.screens img{border-radius:26px}.screens figure:nth-child(1){margin-top:-42%}.half .map img{object-position:66% 50%}.run{--w:130px;--lead:24px;--r:88px}.run .cur.mute span{display:none}}
 @media (max-width:719px){
   .goout .top,.half,.half.flip-lr{grid-template-columns:1fr}
   .goout .top{padding-top:var(--space-7)}.goout .say{margin-top:var(--space-5)}
@@ -389,7 +390,7 @@ html:not(.js) .run .again,.rm .run .again{display:none}
   .half>*{padding:var(--space-7) var(--gutter)}
   .half>*+*{border-left:0;border-top:1px solid var(--rule)}
   .half .map{order:0;aspect-ratio:1.12;padding:0}
-  .run{--w:128px;--r:92px;--lead:20px;padding-block:var(--space-6) var(--space-7)}
+  .run{--w:128px;--r:92px;--lead:20px}.half>.run{padding-block:var(--space-6) var(--space-7)}
   .run li b{font-size:24px}.run li span{font-size:15px}
   .run .again{margin-left:0}
   .half .res,.half .say{font-size:17px}
@@ -497,8 +498,8 @@ html:not(.js) .run .again,.rm .run .again{display:none}
 /* on a very tall screen the scene stops at 1080px, like the hero and Mars, and stays in the middle */
 @media (min-width:821px) and (min-height:1081px){.js:not(.rm) .flip .pin>.stage{top:calc(50svh - 540px);height:1080px}}
 .flip-copy{align-self:center;padding-block:var(--space-5)}
-.flip .h2{font-size:clamp(34px,min(4.4vw,7vh),52px);margin-top:14px}
-.flip .lede{font-size:17px;margin-top:20px;max-width:33em}
+.flip .name span{font-size:clamp(23px,min(2.2vw,3.7vh),31px);line-height:1.16;letter-spacing:-.025em;color:var(--ink);max-width:none}
+.flip .lede{font-size:17px;margin-top:20px;max-width:33em;text-wrap:pretty}
 .steps{margin-top:28px;border-bottom:1px solid var(--rule)}
 /* the line over the open step fills as you scroll through it */
 .steps li{background:linear-gradient(var(--oxide-bright),var(--oxide-bright)) 0 0/calc(var(--k,0)*100%) 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 0/100% 1px no-repeat}
@@ -518,10 +519,9 @@ button.step:hover b,.step[aria-current] b{color:var(--ink)}
 .parts{display:grid}
 .parts span{grid-area:1/1;text-wrap:balance;align-self:end;color:var(--ink);opacity:0;transition:opacity .3s}
 .parts .on{opacity:1}
-.drawn{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ash)}
 /* no motion or no script: a still shirt, every step open, every part listed */
 .rm .parts span,html:not(.js) .parts span{grid-area:auto;opacity:1}
-.rm .parts,html:not(.js) .parts{gap:5px}.rm .drawn,html:not(.js) .drawn{margin-top:10px}
+.rm .parts,html:not(.js) .parts{gap:5px}
 .rm .step,html:not(.js) .step{color:#cfc9c1}.rm .step b,html:not(.js) .step b{color:var(--ink)}
 .rm .flip .stage,html:not(.js) .flip .stage{padding-block:var(--space-8)}
 .rm .rig,html:not(.js) .rig{min-height:440px}
@@ -531,7 +531,7 @@ html:not(.js) #shirt{display:none}
 .flip-note a{font-size:15px;white-space:nowrap}
 @media (min-width:821px) and (max-height:700px){
   .js:not(.rm) .flip-copy{padding-block:0}
-  .js:not(.rm) .flip .h2{font-size:clamp(34px,min(4.4vw,6.6vh),52px);margin-top:8px}
+  .js:not(.rm) .flip .name{font-size:clamp(38px,min(4.4vw,7vh),60px)}.js:not(.rm) .flip .name span{margin-top:10px}
   .js:not(.rm) .flip .lede{margin-top:12px;font-size:16px;line-height:1.5}
   .js:not(.rm) .steps{margin-top:16px}.js:not(.rm) .step{padding-block:9px}.js:not(.rm) .step span{font-size:14px}
   .js:not(.rm) .fig-t{margin-top:12px}
@@ -544,16 +544,15 @@ html:not(.js) #shirt{display:none}
   #shirt{left:calc(-1*var(--gutter));top:-6px;width:calc(100% + 2*var(--gutter));height:calc(100% + 12px)}
   .fig-t{grid-row:3;text-align:left;margin-top:0}
   .steps{grid-row:4}
-  .flip .h2{margin-top:10px;font-size:clamp(34px,5.4vw,44px)}.flip .lede{margin-top:10px;font-size:16px;line-height:1.5}
+  .flip .name span{margin-top:10px;font-size:clamp(23px,3.6vw,30px)}.flip .lede{margin-top:12px;font-size:16px;line-height:1.5;text-wrap:balance}
   .parts{min-height:18px}
-  .drawn{margin-top:2px;font-size:13px}
   /* three steps side by side, the line on top shows which one is open */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--space-5);margin-top:14px;border-bottom:0;position:relative}
   .step{display:block;padding:11px 0}
   .step span{display:block;margin-top:4px;font-size:14px;line-height:1.45}
-  .flip-note{grid-template-columns:1fr;gap:10px;padding-block:28px 30px}
-  .flip-note q{font-size:20px}
-  .flip-note a{justify-self:start;padding-block:11px;margin-block:-4px}
+  .flip-note{grid-template-columns:auto 1fr;gap:6px var(--space-5);padding-block:30px 24px}
+  .flip-note q{grid-column:1/-1;order:-1;font-size:20px}
+  .flip-note a{justify-self:start;padding-block:11px}
 }
 @media (max-width:640px){
   /* on a phone they become tabs, and only the open one shows its text */
@@ -568,8 +567,8 @@ html:not(.js) #shirt{display:none}
 /* what a phone shows with its address bar open */
 @media (max-width:640px) and (max-height:760px){
   .js:not(.rm) .flip .stage{padding-top:calc(var(--nav) + 10px);padding-bottom:10px}
-  .js:not(.rm) .flip .h2{margin-top:6px;font-size:min(30px,7.8vw)}
-  .js:not(.rm) .flip .lede{margin-top:7px;font-size:14px;line-height:1.42}
+  .js:not(.rm) .flip .name{font-size:34px}.js:not(.rm) .flip .name span{margin-top:7px;font-size:min(21px,5.6vw)}
+  .js:not(.rm) .flip .lede{margin-top:8px;font-size:14px;line-height:1.42}
   .js:not(.rm) .rig{min-height:80px;margin-block:2px 6px}
   .js:not(.rm) .steps{margin-top:8px;padding-bottom:84px}
   .js:not(.rm) .step span{top:43px;line-height:1.4}
@@ -590,8 +589,8 @@ html:not(.js) #shirt{display:none}
     <div class="stage">
       <div class="flip-copy">
         <div class="flip-head">
-          <h2 class="h2">I nearly died hiking in Switzerland, so I'm building a shirt.</h2>
-          <p class="lede">HIYP (say "hip") is a shirt with AI built in that helps you survive with no signal. It's my capstone project. I pitched it, found three teammates, and now we're building it.</p>
+          <h2 class="name">HIYP <span>I nearly died hiking in Switzerland, so I'm building a shirt.</span></h2>
+          <p class="lede">HIYP (say "hip") has AI built in and helps you survive with no signal. It's my capstone project. I pitched it, found three teammates, and now we're building it.</p>
         </div>
         <ol class="steps" id="steps">
           <li><div class="step"><b>Sense</b> <span>An ESP32-S3 reads your heart rate, your blood oxygen, and the temperature, pressure and humidity around you. It has a microphone too.</span></div></li>
@@ -602,7 +601,7 @@ html:not(.js) #shirt{display:none}
       <div class="fig">
         <div class="rig" id="rig"><canvas id="shirt" role="img" aria-label="A T-shirt drawn in dots"></canvas><noscript><img src="/img/hiyp-shirt.webp" width="800" height="816" alt="A T-shirt drawn in dots" loading="lazy"></noscript></div>
         <div class="fig-t">
-          <p class="parts mono" id="parts"><span class="on">MAX30102 pulse and SpO2, BME280 air, INMP441 microphone</span> <span>Radxa Rock 5B+, on-device model, no internet needed</span> <span>answers out loud</span></p>
+          <p class="parts mono" id="parts"><span class="on">MAX30102 for pulse and SpO2, BME280&nbsp;for&nbsp;the&nbsp;air, INMP441&nbsp;microphone</span> <span>Radxa&nbsp;Rock&nbsp;5B+ runs&nbsp;the&nbsp;model, no&nbsp;internet&nbsp;needed</span> <span>It answers out loud</span></p>
         </div>
       </div>
     </div>
@@ -676,7 +675,7 @@ html:not(.js) #shirt{display:none}
 <section class="sec tick" id="finished" aria-label="Finished projects">
   <article class="band half flip-lr" id="wartime">
     <div>
-      <h3 class="name">The Wartime Report <span>A news site that AI agents write</span></h3>
+      <h2 class="name">The Wartime Report <span>A news site that AI agents write</span></h2>
       <p class="say">A daily report on the 2026 Iran war, researched and drafted by AI agents. It only goes out if it links its sources, the links work, and it isn't a repeat of the day before.</p>
       <p class="res">It peaked at 3,500 visitors, and I cut the context usage and API costs by 50%.</p>
       <p class="go"><a class="btn btn-quiet" href="https://thewartimereport.com" target="_blank" rel="noopener">Read today's report</a></p>
@@ -687,8 +686,8 @@ html:not(.js) #shirt{display:none}
 
   <article class="band half" id="ai">
     <div>
-      <h3 class="name">A coding agent my whole team used <span>Turn a ticket into a pull request</span></h3>
-      <p class="say">Eight Claude Code skills that turn a Jira ticket into a pull request that's ready for review. MCP looks up the context, subagents split up the work, and hooks check it.</p>
+      <h2 class="name">A coding agent my whole team used <span>Turn a ticket into a pull request</span></h2>
+      <p class="say">Eight Claude Code skills that turn a Jira ticket into a pull request, ready for review. MCP looks up the context, subagents split the work, and hooks&nbsp;check&nbsp;it.</p>
       <p class="res">All 12 engineers on my team started using it, and our sprint velocity went up 20% in the first month.</p>
       <p class="say also">I taught the team how to use it, gave a talk at U&nbsp;of&nbsp;T about how I built it, and made an MCP server that connects Claude Code to Databricks.</p>
     </div>
@@ -711,7 +710,7 @@ html:not(.js) #shirt{display:none}
           <li><b>Ticket</b><span>comes in from Jira</span></li>
           <li><b>Context</b><span>looked up over MCP</span></li>
           <li><b>Build</b><span>split between subagents</span></li>
-          <li><b>Check</b><span>hooks check it</span></li>
+          <li><b>Check</b><span>done by hooks</span></li>
           <li><b>Pull request</b><span>ready for a person to review</span></li>
         </ol>
       </div>
@@ -722,7 +721,7 @@ html:not(.js) #shirt{display:none}
   <article class="band goout" id="go-out">
     <div class="top">
       <div>
-        <h3 class="name">Go Out <span>See how busy a place is before you go</span></h3>
+        <h2 class="name">Go Out <span>See how busy a place is before you go</span></h2>
       </div>
       <div>
         <p class="say">An iOS app for finding places to go out. See how busy places are on a live heatmap, see what your friends are up to, and RSVP. It was my idea, and I built the whole thing.</p>
@@ -781,7 +780,7 @@ html:not(.js) #shirt{display:none}
 </style>
 <section class="sec tick" id="experience">
   <h2 class="h2">Experience</h2>
-  <p class="lede">I've done two data engineering jobs while finishing my degree.</p>
+  <p class="lede">I've had two data engineering jobs while finishing my degree.</p>
   <div class="xp">
     <div class="months real" aria-hidden="true">
       <!-- x is months since January 2023. The degree starts before that, so its dots come in from the left. -->
@@ -794,31 +793,31 @@ html:not(.js) #shirt{display:none}
     <article class="job-row">
       <div><h3>Data Engineer, <span>Flipp</span></h3><p class="mono">Data Enablement Team, Toronto. <span>May 2025 to Sep 2026.</span></p></div>
       <ul>
-        <li><b aria-hidden="true">$16k</b><p>Led the Databricks runtime migration and moved streams to nightly batch. This saved $16k a month in compute and cut runtimes&nbsp;by&nbsp;33%.</p></li>
-        <li><b aria-hidden="true">2 PB+</b><p>Built batch and Kafka streaming pipelines that process 2 PB+ a month, used for analytics, billing and AI across 6,000+ businesses.</p></li>
-        <li><b aria-hidden="true">100+</b><p>Designed a Delta Lake model (bronze, silver, gold) with 100+ tables, used by 8+&nbsp;teams and 20+ dashboards.</p></li>
-        <li><b aria-hidden="true">5</b><p>Rebuilt the geocodes pipeline and its Airflow DAG so it runs daily, which supported the expansion into 5 new countries.</p></li>
+        <li><b aria-hidden="true">$16k</b><p>I led the Databricks runtime migration and moved streams to nightly batch. That saved $16k a month in compute and cut runtimes&nbsp;by&nbsp;33%.</p></li>
+        <li><b aria-hidden="true">2 PB+</b><p>I built batch and Kafka streaming pipelines that process 2 PB+ a month. They're used for analytics, billing and AI across 6,000+ businesses.</p></li>
+        <li><b aria-hidden="true">100+</b><p>I designed a Delta Lake model (bronze, silver, gold) with 100+ tables. It's used by 8+&nbsp;teams and 20+ dashboards.</p></li>
+        <li><b aria-hidden="true">5</b><p>I rebuilt the geocodes pipeline and its Airflow DAG so it runs daily. That helped us expand into 5 new countries.</p></li>
       </ul>
     </article>
     <article class="job-row">
       <div><h3>Data Engineering Intern, <span>Westlake Pipe and Fittings</span></h3><p class="mono">Internal Platforms, Toronto. <span>Jan to Aug 2024.</span></p></div>
       <ul>
-        <li><b aria-hidden="true">85%</b><p>Built an SOP training system for 300+ employees, which cut onboarding&nbsp;time by&nbsp;85%.</p></li>
-        <li><p>Wrote the Python ETL jobs behind it. They pull messy SOP data out of CSVs and PDFs every day and load it into MySQL.</p></li>
+        <li><b aria-hidden="true">85%</b><p>I built an SOP training system for 300+ employees. It cut onboarding&nbsp;time by&nbsp;85%.</p></li>
+        <li><p>I wrote the Python ETL jobs behind it. They pull messy SOP data out of CSVs and PDFs every day and load it into MySQL.</p></li>
       </ul>
     </article>
     <article class="job-row">
       <div><h3>BASc, <span>Computer Engineering</span></h3><p class="mono">University of Toronto. <span>2022 to April 2027.</span></p></div>
       <ul>
-        <li><p>President of the ECE Club, after four straight years of club roles.</p></li>
-        <li><p>Did the PEY Co-op, and took courses in databases, distributed computing, operating systems, computer security and networks.</p></li>
+        <li><p>I'm president of the ECE Club, after four straight years of club roles.</p></li>
+        <li><p>I did the PEY Co-op, and took courses in databases, distributed computing, operating systems, computer security and networks.</p></li>
       </ul>
     </article>
   </div>
 </section>
 
 <style>
-/* More projects. First a chart, then eight small ones strung on one line that runs from edge to edge: solid where a thing is finished, dots where he's still building it. */
+/* More projects. First a chart, then eight small ones strung on one line that runs from edge to edge: solid where a thing is finished, dots where it's still being built. */
 .more-lead{display:grid;grid-template-columns:5fr 7fr;margin:var(--space-8) calc(var(--gutter)*-1) 0;border-block:1px solid var(--rule)}
 .more-lead>*{padding:var(--space-8) var(--gutter)}
 .more-lead .name{font-size:clamp(32px,3vw,42px);line-height:1.08;letter-spacing:-.035em}
@@ -852,7 +851,7 @@ html:not(.js) #shirt{display:none}
 .more-list .over{fill:var(--void)}
 .more-list .hit{fill:var(--ink);stroke:var(--ink)}
 .more-list .strip{stroke:var(--void);stroke-width:4}
-.more-list h3{margin-top:10px;font:500 20px/1.25 var(--font-sans);letter-spacing:-.025em}
+.more-list h3{margin-top:16px;font:500 20px/1.25 var(--font-sans);letter-spacing:-.025em}
 .more-list p{margin-top:var(--space-2);font-size:15px;line-height:1.5;color:var(--ash);text-wrap:pretty}
 .more-list .res{color:var(--ink)}
 .more-list .stack{margin-top:var(--space-3);font-size:12px;line-height:1.6;color:var(--dust)}
@@ -898,7 +897,7 @@ html:not(.js) #shirt{display:none}
   <article class="more-lead">
     <div>
       <h3 class="name">Is Toronto losing its green?</h3>
-      <p class="say">I turned 200 satellite images of the Toronto area into a table of how green each part of it was over time. I wanted to see where we lost green, but 2026 was actually the greenest summer of the five. That surprised me.</p>
+      <p class="say">I turned 200 satellite images of the Toronto area into a table that shows how green each part was over time. I wanted to see where we lost green, but 2026 was actually the greenest of the five summers. That surprised me.</p>
       <p class="go"><a class="btn btn-quiet" href="https://github.com/agrimshar/s2-warehouse" target="_blank" rel="noopener">See the code</a></p>
       <p class="stack">PySpark, Delta Lake, dbt, DuckDB, Airflow&nbsp;3, S3, H3</p>
     </div>
@@ -979,13 +978,16 @@ html:not(.js) #shirt{display:none}
 .yr{font:400 32px/1.1 var(--font-sans);letter-spacing:-.04em;color:var(--earth)}
 .yr.now{color:var(--oxide-bright)}
 .yr span{font:400 12px/1.3 var(--font-mono);letter-spacing:-.01em}
+/* the awards have no year, so they get a drawing in the same line as the small projects */
+.yr.aw{grid-row:1/3;align-self:start;line-height:0}
+.yr svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rec h3{font:500 18px/1.3 var(--font-sans);letter-spacing:-.02em;text-wrap:balance}
 .rec .did{grid-area:1/3/3;font-size:15px;line-height:1.5;color:#cfc9c1;text-wrap:pretty}
-.rec .org{grid-column:2;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ash)}
+.rec .org{grid-column:2;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ash);text-wrap:balance}
 .cyl-ctl,.floor,.cback{display:none}
 @media (max-width:820px){
   .rec{grid-template-columns:92px minmax(0,1fr);column-gap:var(--space-4)}
-  .yr{grid-row:1/4;align-self:start;font-size:28px}.yr span{display:block;margin-top:5px}.yr.aw{font-size:20px;line-height:1.3}
+  .yr{grid-row:1/4;align-self:start;font-size:28px}.yr span{display:block;margin-top:5px}.yr.aw{grid-row:1/4}
   .rec .did,.rec .org{grid-area:auto/2;margin-top:6px}
 }
 /* the drum */
@@ -1000,6 +1002,7 @@ html:not(.js) #shirt{display:none}
 .is3d .cback{display:block;padding:26px;background:radial-gradient(circle,#574e46 1.6px,transparent 2.2px) 50% 0/14px 14px content-box,#161311;box-shadow:inset 0 0 0 8px #37312c}
 .is3d .yr{font-size:76px;line-height:.9;letter-spacing:-.06em;margin-left:-4px}
 .is3d .yr span{display:block;margin:12px 0 0 5px;font-size:13px}
+.is3d .yr svg{width:84px;height:84px;stroke-width:2.4}
 .is3d .rec h3{margin-top:auto;font-size:21px;line-height:1.2}
 .is3d .rec .did{margin-top:10px;font-size:15px}
 .is3d .rec .org{margin-top:14px}
@@ -1017,19 +1020,19 @@ html:not(.js) #shirt{display:none}
 </style>
 <section class="sec tick" id="record">
   <h2 class="h2">Clubs, talks and awards</h2>
-  <p class="lede">Four straight years of club roles, and now I run the ECE Club.</p>
+  <p class="lede">I've had club roles for four straight years, and now I run the ECE Club.</p>
   <div class="cyl-wrap" id="cylWrap">
     <div class="cyl-stage" id="cylStage">
       <div class="cyl" id="cyl">
         <article class="rec"><p class="yr now">2026 <span>to now</span></p><h3>President</h3><p class="did">I run the club. I'm also leading our dinner dance on February&nbsp;12, 2027.</p><p class="org">U of T ECE Club</p></article>
-        <article class="rec"><p class="yr">2026</p><h3>Speaker</h3><p class="did">A seminar talk on how I use AI and how I built my Claude&nbsp;Code skills.</p><p class="org">University of Toronto</p></article>
-        <article class="rec"><p class="yr">2024 <span>to 2026</span></p><h3>Finance Director</h3><p class="did">Took care of the club's budget, fundraising, sponsors and reporting.</p><p class="org">U of T ECE Club</p></article>
-        <article class="rec"><p class="yr">2024</p><h3>Google Cybersecurity Certificate</h3><p class="did">Covered NIST, OWASP, Splunk, Wireshark, Linux, SQL and Python.</p><p class="org">Google, via Coursera</p></article>
-        <article class="rec"><p class="yr">2023 <span>to 2024</span></p><h3>Facilities Manager</h3><p class="did">Booked rooms, kept track of equipment and inventory, and worked with university staff.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><p class="yr">2026</p><h3>Speaker</h3><p class="did">I gave a seminar talk on how I use AI and how I built my Claude&nbsp;Code skills.</p><p class="org">University of Toronto</p></article>
+        <article class="rec"><p class="yr">2024 <span>to 2026</span></p><h3>Finance Director</h3><p class="did">I took care of the club's budget, fundraising, sponsors and reporting.</p><p class="org">U of T ECE Club</p></article>
+        <article class="rec"><p class="yr">2024</p><h3>Google Cybersecurity Certificate</h3><p class="did">It covered NIST, OWASP, Splunk, Wireshark, Linux, SQL and Python.</p><p class="org">Google, via Coursera</p></article>
+        <article class="rec"><p class="yr">2023 <span>to 2024</span></p><h3>Facilities Manager</h3><p class="did">I booked rooms, kept track of equipment and inventory, and worked with university staff.</p><p class="org">U of T ECE Club</p></article>
         <article class="rec"><p class="yr">2022 <span>to 2023</span></p><h3>First Year Class Rep</h3><p class="did">I was the link between my class and the faculty.</p><p class="org">U of T ECE</p></article>
-        <article class="rec"><p class="yr aw">Award</p><h3>Lieutenant Governor's Community Volunteer Award</h3><p class="org">Ontario</p></article>
-        <article class="rec"><p class="yr aw">Award</p><h3>PureFacts PureScholars Award</h3><p class="org">In Electrical and Computer Engineering</p></article>
-        <article class="rec"><p class="yr aw">Award</p><h3>Rogers Edward Admission Scholarship</h3><p class="org">University of Toronto admission award</p></article>
+        <article class="rec"><p class="yr aw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55C15 43 7 33 7 22.5a13 13 0 0 1 25-5 13 13 0 0 1 25 5C57 33 49 43 32 55z"/></svg></p><h3>Lieutenant Governor's Community Volunteer Award</h3><p class="org">Ontario</p></article>
+        <article class="rec"><p class="yr aw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 5l8.5 18.5M46 5l-8.5 18.5M26 5l6 13M38 5l-6 13M50 41a18 18 0 1 1-36 0 18 18 0 0 1 36 0M32 31.5l2.9 6 6.600.9-4.800 4.600 1.200 6.5-5.9-3.200-5.9 3.200 1.200-6.5-4.800-4.600 6.600-.9z"/></svg></p><h3>PureFacts PureScholars Award</h3><p class="org">In Electrical and Computer Engineering</p></article>
+        <article class="rec"><p class="yr aw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 13L61 26 32 39 3 26zM15 32v13c0 4.5 7.5 8 17 8s17-3.5 17-8V32M55 29v17"/></svg></p><h3>Rogers Edward Admission Scholarship</h3><p class="org">University of Toronto admission award</p></article>
         <svg class="floor" viewBox="-700 -700 1400 1400" aria-hidden="true"><circle r="612" stroke-width="5" stroke-dasharray="0 26.704"/><circle r="640" stroke-width="3.5" stroke-dasharray="0 27.926"/><path class="m now" d="M0 576h0"/><path class="m" d="M370.2 441.2h0"/><path class="m" d="M567.2 100.0h0"/><path class="m" d="M498.8 -288.0h0"/><path class="m" d="M197.0 -541.3h0"/><path class="m" d="M-197.0 -541.3h0"/><path class="m" d="M-498.8 -288.0h0"/><path class="m" d="M-567.2 100.0h0"/><path class="m" d="M-370.2 441.2h0"/></svg>
       </div>
     </div>
@@ -1278,9 +1281,9 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
 .links .cp-stack{display:grid;justify-items:start}
 .links>*>svg{position:absolute;right:var(--gutter);top:24px;width:18px;height:18px;fill:none;stroke:var(--dust);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .links>:hover>svg{stroke:var(--oxide-bright)}.links>a:hover>svg{transform:translate(2px,-2px)}
-/* his name in dots, blue for what's done and orange for what isn't yet. It is a finished picture (img/name-dots.svg). With script the same dots gather once and move out of the way of the pointer. */
-.signoff{position:relative;margin-inline:calc(var(--gutter)*-1);padding:clamp(26px,4vh,48px) var(--gutter)}
-.signoff img{display:block;width:100%;max-width:1140px;height:auto;margin-top:clamp(20px,3.4vh,32px)}
+/* my name in dots, blue for what's done and orange for what isn't yet. It is a finished picture (img/name-dots.svg). With script the same dots gather once and move out of the way of the pointer. */
+.signoff{position:relative;margin-inline:calc(var(--gutter)*-1);padding:clamp(32px,5vh,56px) var(--gutter)}
+.signoff img{display:block;width:100%;max-width:1140px;height:auto}
 .signoff canvas{position:absolute;left:0;bottom:0;width:100%;height:0}
 .signoff.live img{visibility:hidden}
 @media (max-width:820px){.contact{padding-top:64px}.links{grid-template-columns:1fr}.links>*{border-left:0;padding-block:18px;display:flex;align-items:baseline;gap:var(--space-3)}.links>*+*{border-top:1px solid var(--rule)}.links .mono{margin:0 32px 0 auto}.links .cp-stack{justify-items:end}.links>*>svg{top:21px}.write .btn{height:44px}.write>a{padding-block:4px}}
@@ -1804,7 +1807,7 @@ function flip(){
   });
 }
 
-/* Mars, drawn in dots. They ride in as a flat ring of dust, settle into a planet when you reach it, and lift out of the way of the cursor.
+/* Mars, drawn in dots. They ride in as a flat ring of dust, settle into a planet on the way in, while the line about solid and dots is still on screen above it, and lift out of the way of the cursor.
    The dark and bright regions sit about where the real ones are. The side behind the text is the night side, so the words stay easy to read. */
 function planet(){
   const sec=$('#mars'),cv=$('#planet'),text=$('#program'),wide=matchMedia('(min-width:1000px)'),dpr=Math.min(devicePixelRatio||1,2);
@@ -1899,7 +1902,7 @@ void main(){
   if(RM){addEventListener('resize',()=>{if(ready)render(0)});return}
   add(sec,(t,dt)=>{
     if(!ready)return;
-    const r=cv.getBoundingClientRect(),c=(r.top+r.height/2)/innerHeight,want=wide.matches?clamp((1.1-c)/.48):clamp((.95-c)/.45),far=(want-form)*(1-Math.exp(-dt*5));
+    const r=cv.getBoundingClientRect(),c=(r.top+r.height/2)/innerHeight,want=wide.matches?clamp((1.35-c)/.5):clamp((1.15-c)/.45),far=(want-form)*(1-Math.exp(-dt*5));
     form+=clamp(far,-dt*.9,dt*.9);render(dt);
   });
 }
@@ -1974,7 +1977,7 @@ function cylinder(){
     recs.forEach((r,i)=>{const turn='rotateY('+i*A+'deg) translateZ(';r.style.transform=turn+Rd+'px)';plates[i].style.transform=turn+(Rd-9)+'px)'});draw()};
   lay();addEventListener('resize',lay);wide.addEventListener('change',lay);
   /* you moved it: head for the nearest card and say which one it is */
-  const head=a=>{turn=2;rest=false;to=Math.round(a/A)*A;const r=recs[at(to)];say.textContent=['.yr','h3','.org'].map(q=>$(q,r).textContent).join(', ')};
+  const head=a=>{turn=2;rest=false;to=Math.round(a/A)*A;const r=recs[at(to)];say.textContent=['.yr','h3','.org'].map(q=>$(q,r).textContent).filter(Boolean).join(', ')};
   const go=d=>head((turn===2?to:ang)-d*A);
   $('#cylNext').addEventListener('click',()=>go(1));$('#cylPrev').addEventListener('click',()=>go(-1));
   stage.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&wide.matches&&!e.altKey&&!e.ctrlKey&&!e.metaKey){go(d);e.preventDefault()}});
@@ -2263,7 +2266,7 @@ function email(){
   });
   signoff();
 }
-/* The last picture on the page: his name in dots. The dots are read from the picture itself, one pixel each. They lie around as dust, gather once when you arrive (the blue ones first, the orange ones are still building), and after that they make room for the pointer. */
+/* The last picture on the page: my name in dots. The dots are read from the picture itself, one pixel each. They lie around as dust, gather once when you arrive (the blue ones first, the orange ones are still building), and after that they make room for the pointer. */
 function signoff(){
   const box=$('#signoff'),img=box&&$('img',box);if(RM||!img)return;
   const cv=D.createElement('canvas'),ctx=cv.getContext('2d');cv.setAttribute('aria-hidden','true');
@@ -2323,7 +2326,7 @@ function menu(){
 /* The nav underlines the section you are in. */
 function where(){
   const links=new Map($$('.nav nav a').map(a=>[a.hash.slice(1),a])),order=$$('main>section[id]'),group={game:'mars',finished:'projects',more:'',record:'',skills:'',archive:'',contact:''};let on=null;
-  const set=()=>{let id='';for(const s of order){if(s.getBoundingClientRect().top<=innerHeight*.4)id=s.id;else break}
+  const set=()=>{let id='';for(const s of order){if(s.getBoundingClientRect().top<=Math.min(innerHeight*.4,360))id=s.id;else break}   /* Projects is short, so a tall window must not skip it */
     id=id in group?group[id]:id;const a=links.get(id)||null;if(a===on)return;if(on)on.removeAttribute('aria-current');if(a)a.setAttribute('aria-current','true');on=a};
   let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;set()})},{passive:true});set();
 }
