@@ -145,7 +145,7 @@ header .name:hover svg{transform:translateX(-4px)}
 .trip span{position:absolute;bottom:-8px;font-size:15px;color:var(--ash)}.trip .l{left:12px}.trip .r{right:2px}
 .said{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,6vw,96px);margin-top:clamp(28px,5vh,52px)}
 .light{font-size:17px;line-height:1.5;color:var(--ash);max-width:26em;text-wrap:balance}
-.me{margin-top:-.2em;font-size:clamp(20px,2vw,28px);line-height:1.4;letter-spacing:-.015em;max-width:27em;text-wrap:pretty}
+.me{margin-top:-.2em;font-size:clamp(20px,2vw,28px);line-height:1.4;letter-spacing:-.015em;max-width:27em;text-wrap:balance}
 .me a{text-decoration-color:var(--oxide-bright);text-decoration-thickness:2px}
 .me a:hover{color:var(--oxide-bright)}
 .named{grid-column:2;max-width:38em;font-size:17px;line-height:1.5;color:var(--ash)}
@@ -158,7 +158,7 @@ header .name:hover svg{transform:translateX(-4px)}
 .band .lede{margin-top:20px;font-size:clamp(19px,1.5vw,22px);text-wrap:balance}
 /* every view is a whole number of pixels wide, so the drawing stays sharp */
 .stage{position:relative}
-.trio .stage{aspect-ratio:1.28;max-height:420px;width:calc(100% + var(--g)*2);width:round(down,calc(100% + var(--g)*2),1px);margin-inline:calc(var(--g)*-1)}
+.trio .stage{aspect-ratio:1.28;max-height:clamp(280px,92vh,420px);width:calc(100% + var(--g)*2);width:round(down,calc(100% + var(--g)*2),1px);margin-inline:calc(var(--g)*-1)}
 .stage canvas{width:100%;height:100%;cursor:grab}
 .stage canvas:active{cursor:grabbing}
 .night .stage{--m:linear-gradient(#000 86%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 90%,transparent);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect} /* the dots and the drone fade out instead of being cut */
@@ -280,7 +280,7 @@ footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weig
 @media (max-width:700px){
   .band,.band:first-child,.band:last-child{padding:56px var(--pad)}
   .band{grid-template:none/minmax(0,1fr)}
-  .trio .stage{width:calc(100% + var(--pad)*2);margin:0 calc(var(--pad)*-1);max-height:400px}
+  .trio .stage{width:calc(100% + var(--pad)*2);margin:0 calc(var(--pad)*-1)}
   .band dl{grid-template:none/minmax(0,1fr);margin-top:4px}
   .honest ul{grid-template-columns:minmax(0,1fr)}
 }
