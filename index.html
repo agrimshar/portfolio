@@ -258,7 +258,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .hero-say{align-self:center;padding:var(--space-6) 0 clamp(32px,7svh,72px)}
 .hero h1{font:400 clamp(52px,7.6vw,108px)/.94 var(--font-sans);letter-spacing:-.05em;margin-left:-.05em;white-space:nowrap}
 .hero .line{margin-top:.6em;font-size:clamp(26px,3vw,42px);line-height:1.14;letter-spacing:-.03em;color:var(--ash);max-width:14em;text-wrap:balance}
-.hero .lede{max-width:min(31em,44vw);text-wrap:pretty}
+.hero .lede{max-width:min(34em,45vw);text-wrap:balance}
 .hero-cta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
 .boot .hero .line{animation:bootU 1s cubic-bezier(.16,1,.3,1) .68s both}
 #art{position:relative;margin:28px calc(24px - var(--gutter)) 28px 0;min-width:0}
@@ -283,7 +283,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
   .hero-say{padding:clamp(20px,4svh,56px) 0 0}
   .hero h1{font-size:min(14.5vw,116px)}
   .hero .line{margin-top:.45em;font-size:clamp(23px,6.4vw,42px)}
-  .hero .lede{max-width:31em;margin-top:var(--space-3);font-size:16px;line-height:1.5}
+  .hero .lede{max-width:34em;margin-top:var(--space-3);font-size:16px;line-height:1.5}
   .hero-cta{margin-top:18px}.hero-cta .btn{height:44px}
   #art{margin:18px 0 14px}
   .ideas{grid-template-columns:minmax(0,1fr)}
@@ -1493,7 +1493,7 @@ void main(){
   /* the dye shows the other planet. Once Mars has flooded in, that's Earth */
   float d=smoothstep(.12,.5,texture(T,c).x)*D,m=abs(fl-d),soft=abs(fl*.55-smoothstep(.04,.75,texture(T,f/res).x)*D);
   vec4 e=texelFetch(E,ivec2(cell),0),ms=texelFetch(M,ivec2(cell),0);
-  float k=(1.-gone.x*room(0,p))*(1.-gone.y*room(1,p)),re=mix(e.a,e.a*.35,m)*k,rm=ms.a*mix(.35,1.,m)*k;
+  float k=(1.-gone.x*room(0,p))*(1.-gone.y*room(1,p)),re=mix(e.a,e.a*.35,m)*k,rm=ms.a*mix(.35,1.,m)*(ms.a>.41?1.:k);   // the sun is the brightest and stays whole
   vec3 col=mix(vec3(.047,.043,.039),vec3(.105,.045,.03),soft);
   col+=e.rgb*(1.-smoothstep(re-.1,re,l))*.85*(1.-m)*step(.01,re)+ms.rgb*(1.-smoothstep(rm-.1,rm,l))*m*step(.01,rm);
   o=vec4(col,1.);
@@ -1540,7 +1540,7 @@ void main(){
   function photo(src){
     const o={t:null},put=im=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
       for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);o.t=t;still()};
-    (files[src]=files[src]||new Promise((y,n)=>{const im=new Image();im.onload=()=>y(im);im.onerror=n;im.src=src})).then(put).catch(()=>{});return o;
+    (files[src]=files[src]||new Promise((y,n)=>{const im=new Image();im.onload=()=>y(im);im.onerror=n;im.src=src})).then(put).catch(()=>{if(o===atlas)fail()});return o;   // no pictures? Then the still
   }
   function mk(w,h){
     const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
@@ -1613,15 +1613,15 @@ void main(){
     gl.disable(gl.BLEND);
   }
 
-  /* which idea is up. They go round for good, TURN seconds each, and up is the clock that the line on the strip shows. Pointing at one or tabbing to it holds that one: once it has opened (FULL) the clock waits, and it goes on when you leave */
-  const TURN=4.6,FULL=2;
-  let want=-1,up=TURN-1.1,over=-1,key=-1,px=0,py=0,flood=0,lens=0;for(const o of PIC)o.a=o.e=0;
+  /* which idea is up. They go round for good, TURN seconds each, and up is the clock that the line on the strip shows. Pointing at one or tabbing to it holds that one: once it has opened (FULL) the clock waits, and it goes on when you leave. A mouse that only lies there lets go after REST seconds */
+  const TURN=4.6,FULL=2,REST=4;
+  let want=-1,up=TURN-1.1,over=-1,key=-1,idle=0,px=0,py=0,flood=0,lens=0;for(const o of PIC)o.a=o.e=0;
   const line=()=>links[want].style.setProperty('--p',RM?1:Math.min(1,up/TURN).toFixed(4));
   const pick=i=>{want=i;up=0;line();links.forEach((c,j)=>c.classList.toggle('on',j===i));still()};
   const held=()=>over<0?key:over,show=()=>{const i=held();if(i>=0&&i!==want)pick(i)};
   links.forEach((c,i)=>{
     /* only a pointer that really moved counts. When you click, read and scroll back, the page moves under a mouse that lies still, and that must not hold it */
-    c.addEventListener('pointermove',e=>{const m=e.screenX!==px||e.screenY!==py;px=e.screenX;py=e.screenY;if(m&&e.pointerType!=='touch'){over=i;show()}});
+    c.addEventListener('pointermove',e=>{const m=e.screenX!==px||e.screenY!==py;px=e.screenX;py=e.screenY;if(m&&e.pointerType!=='touch'){over=i;idle=0;show()}});
     c.addEventListener('pointerleave',()=>{over=-1;show()});
     c.addEventListener('focus',()=>{if(c.matches(':focus-visible')){key=i;over=-1;show()}});
     c.addEventListener('blur',()=>{key=-1});
@@ -1630,6 +1630,7 @@ void main(){
   /* the picture is a link too. Just after a change that's still the one you see */
   art.addEventListener('click',()=>{if(ok&&want>=0)links[PIC.reduce((b,o,i)=>o.a>PIC[b].a?i:b,want)].click()});
   function ideas(dt){
+    if(over>=0&&(idle+=dt)>REST)over=-1;
     if(atlas.t&&(held()<0||up<FULL)&&(up+=dt)>=TURN)pick((want+1)%PIC.length);
     if(want>=0)line();
     const busy=PIC.some((o,i)=>i!==want&&o.a>.55);
