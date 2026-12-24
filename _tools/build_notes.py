@@ -99,7 +99,7 @@ def home_rows(notes):
     out.append('      <p class="notes-all"><a href="/notes/">Read them all on one page</a> <span class="mono">%s</span></p>' % minutes(notes))
     return "\n".join(out)
 
-# ---- the note pages. One shell, two kinds of page inside it, no script.
+# ---- the note pages. One shell, two kinds of page inside it. They work without script.
 
 SHELL = '''<!DOCTYPE html>
 <html lang="en">
@@ -129,13 +129,13 @@ SHELL = '''<!DOCTYPE html>
 @font-face{font-family:"Host Grotesk";src:url(/fonts/host-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"Martian Mono";src:url(/fonts/martian-mono.woff2) format("woff2");font-weight:300 600;font-display:swap}
 /* the same tokens, menu and columns as the home page: dates on the left, words on the right */
-:root{--void:#0c0b0a;--surface:#141210;--rule:#2a2622;--border:#6e655c;--ink:#f3efe9;--read:#d6d0c8;--ash:#9a938b;--oxide:#e4572e;--oxide-bright:#ff7a4d;
+:root{--void:#0c0b0a;--rule:#2a2622;--border:#6e655c;--ink:#f3efe9;--read:#d6d0c8;--ash:#9a938b;--oxide:#e4572e;--oxide-bright:#ff7a4d;
   --font-sans:"Host Grotesk","Helvetica Neue",Arial,sans-serif;--font-mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --when:324px;--gutter:48px;--nav:56px;color-scheme:dark}
 @media (max-width:1100px){:root{--when:236px}}
 @media (max-width:820px){:root{--gutter:20px}}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--void);-webkit-text-size-adjust:100%}
+html{background:var(--void);overflow-y:scroll;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--void);color:var(--ink);font:400 16px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,p,ul{margin:0;padding:0;font-weight:400}
 ul{list-style:none}
@@ -168,33 +168,36 @@ a:hover{text-decoration-color:var(--oxide)}
 .row{position:relative;display:grid;grid-template-columns:var(--when) minmax(0,1fr);align-items:baseline;padding-inline:var(--gutter);border-top:1px solid var(--rule)}
 /* the date, or the way back, stays beside the text while you read */
 .when{position:sticky;top:calc(var(--nav) + 28px);align-self:start;font-size:18px;line-height:30.6px;letter-spacing:-.01em;color:var(--ash)}
-.when a{text-decoration:none}
-.when a:hover{color:var(--ink)}
-.back{display:inline-flex;align-items:center;gap:10px}
+.when a{color:var(--ink);text-decoration-color:var(--border)}
+.when a:hover{text-decoration-color:var(--oxide)}
 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.back:hover svg{transform:translateX(-3px)}
 .text{max-width:35em;font-size:18px;line-height:1.7;color:var(--read)}
 .text p{text-wrap:pretty;overflow-wrap:break-word}
 .text p+p{margin-top:1.05em}
 h1{font:400 clamp(28px,min(9.4vw,2.4vw + 28px),62px)/1.04 var(--font-sans);letter-spacing:-.04em;text-wrap:balance}
-.one{border-top:0;padding-block:clamp(56px,8vw,104px) clamp(64px,8vw,112px)}
-.one .when{align-self:baseline}
-.one h1{margin-bottom:clamp(28px,3.4vw,46px);color:var(--ink)}
+.one{grid-template-columns:var(--when) minmax(0,630px);border-top:0;padding-block:clamp(56px,8vw,104px) clamp(56px,6vw,80px)}
+.one .when{grid-row:1/4;align-self:baseline}
+.one h1{grid-area:1/2;font-size:min(5vw,54px)}
+.one .text{grid-area:2/2;margin-top:clamp(28px,3.4vw,46px)}
+/* previous and next: two arrow buttons on the date's line, always in the same spot, and a row under the text that says where they lead */
+.flip{grid-area:1/2;place-self:center end;display:flex;gap:8px}
+.flip>*{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--border);border-radius:6px;transition:border-color .15s}
+.flip a:hover{border-color:var(--ink)}
+.flip span{border-color:var(--rule);color:#4a443e}
+.turn{grid-area:3/2;display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:clamp(44px,5vw,64px);padding-top:16px;border-top:1px solid var(--rule)}
+.turn a{padding-block:6px;font-size:20px;line-height:1.4;letter-spacing:-.015em}
+.turn [rel]{text-decoration:none}
+.turn [rel] span{display:flex;align-items:center;gap:10px}
+.turn time{display:block;margin-top:2px;font-size:15px;letter-spacing:0;color:var(--ash)}
+.turn [rel=next]{margin-left:auto;text-align:right}.turn [rel=next] span{justify-content:flex-end}
+.turn .up{display:none}
+[rel=prev]>span>svg{margin-left:-3px}[rel=next]>span>svg{margin-right:-3px}
+[rel]:hover>svg,[rel]:hover>span>svg{color:var(--oxide-bright)}
+[rel=prev]:hover svg{transform:translateX(-3px)}[rel=next]:hover svg{transform:translateX(3px)}
 .all-head{padding:clamp(56px,8vw,104px) var(--gutter) clamp(40px,5vw,64px)}
 .all-head p{margin-top:24px;max-width:34em;font-size:18px;line-height:1.6;color:var(--ash)}
 @media (min-width:821px){.all-head p{text-wrap:pretty}}
 .all{padding-block:44px 64px}
-.all .when a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--border)}
-.all .when a:hover{text-decoration-color:var(--oxide)}
-/* the notes before and after this one, set like the rows on the home page */
-.near{grid-template-columns:var(--when) minmax(0,1fr) auto;padding-block:26px;text-decoration:none;transition:background .15s}
-.near:hover{background:var(--surface)}
-.near time{font-size:18px;line-height:1.3;letter-spacing:-.01em;color:var(--ash);transition:color .2s}
-.near:hover time{color:var(--ink)}
-.near b{padding-right:32px;font-weight:400;font-size:clamp(20px,1.8vw,25px);line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
-.near .mono{display:inline-flex;align-items:center;gap:10px}
-.near:hover svg{color:var(--oxide-bright);transform:translateX(3px)}
-.near:focus-visible{outline-offset:-3px}
 .me{padding-block:48px 56px}
 .me div{grid-column:2}
 .me p{max-width:27em;font-size:clamp(19px,1.7vw,22px);line-height:1.45;letter-spacing:-.012em;text-wrap:pretty}
@@ -207,18 +210,24 @@ h1{font:400 clamp(28px,min(9.4vw,2.4vw + 28px),62px)/1.04 var(--font-sans);lette
   .nav nav{display:none}.nav-in{justify-content:space-between}
   .row{grid-template-columns:minmax(0,1fr)}
   .me div{grid-column:1}
-  .one{padding-block:20px 56px}
-  .one h1{margin-top:12px}
+  .one{grid-template-columns:minmax(0,595px);padding-block:20px 40px}
+  .one .when{grid-area:1/1;align-self:center}
+  .one h1{grid-area:2/1;margin-top:12px;font-size:min(8.8vw,2.4vw + 28px)}
+  .one .text{grid-area:3/1}
+  .flip{grid-area:2/1;margin-top:12px}.flip>*{width:44px;height:44px}
+  .turn{grid-area:4/1;padding-top:12px}
+  .turn time{font-size:clamp(13px,3.9vw,15px)}
+  .turn .up{display:flex;align-items:center;flex-basis:100%;min-height:44px;margin-top:12px;font-size:16px;text-decoration-color:var(--border)}
   .when{position:static}
   .when a{min-height:44px;display:inline-flex;align-items:center}
   .one .when{font-size:16px}
   .all{padding-block:22px 44px}
   .all .when{position:sticky;top:var(--nav);z-index:1;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);background:linear-gradient(var(--void) 78%,transparent);padding-bottom:12px;line-height:1.3}
-  .near{grid-template-columns:minmax(0,1fr) auto;padding-block:20px 22px}.near time{font-size:16px}.near b{grid-area:2/1;margin-top:6px;padding-right:0}
   .btn{height:44px}
   .foot{flex-direction:column}.foot a{padding-block:13px;margin-block:-9px 0;align-self:flex-start}
 }
 @media (max-width:820px){.text{font-size:17px;line-height:1.65}}
+@media (max-width:560px){.flip{grid-area:1/1;margin-top:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -239,13 +248,27 @@ h1{font:400 clamp(28px,min(9.4vw,2.4vw + 28px),62px)/1.04 var(--font-sans);lette
   </div></section>
 </main>
 <footer class="foot mono"><span>Agrim Sharma. Toronto, Earth.</span><a href="/">agrimshar.com</a></footer>
-</body>
+%%KEYS%%</body>
 </html>
 '''
 
 NOTE_HEAD = '''<meta property="article:published_time" content="%%ISO%%">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BlogPosting","headline":"Note, %%LABEL%%","datePublished":"%%ISO%%","dateModified":"%%ISO%%","url":"%%URL%%","mainEntityOfPage":"%%URL%%","inLanguage":"en","author":{"@type":"Person","@id":"https://agrimshar.com/#person","name":"Agrim Sharma","url":"https://agrimshar.com/"},"isPartOf":{"@id":"https://agrimshar.com/#website"},"image":"https://agrimshar.com/og-2.png"}
+</script>
+'''
+
+# The next note is loaded ahead of time where the browser can do that, so it opens at once.
+AHEAD = '''<script type="speculationrules">{"prerender":[{"urls":[%s]}]}</script>
+'''
+
+KEYS = '''<script>
+/* The left and right arrow keys go to the previous and next note too. They are left alone while you type, with another key held, and when the page can scroll sideways. */
+addEventListener('keydown',e=>{
+  const rel={ArrowLeft:'prev',ArrowRight:'next'}[e.key],a=rel&&document.querySelector('a[rel='+rel+']'),R=document.documentElement;
+  if(!a||e.repeat||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.('input,textarea,select,[contenteditable]')||R.scrollWidth>R.clientWidth||self.visualViewport?.scale>1.01)return;
+  a.click();
+});
 </script>
 '''
 
@@ -275,19 +298,25 @@ def home_menu(home):
     return "\n".join('    <li><a href="/#%s"%s>%s</a></li>' % (i, ' aria-current="true"' if i == "notes" else "", t) for i, t in links)
 
 def note_page(n, newer, older, menu):
-    near = lambda x, word: '''  <a class="row tick near" href="/notes/%s/"><time datetime="%s">%s</time> <b>%s</b> <span class="mono">%s%s</span></a>\n''' % (x["iso"], x["iso"], x["label"], E(x["tease"]), word, RIGHT) if x else ""
-    nav = near(newer, "Newer") + near(older, "Older")
+    ways = [(older, "prev", "Previous", LEFT), (newer, "next", "Next", RIGHT)]
+    link = lambda x, rel, word, inside: '<a href="/notes/%s/" rel="%s" aria-label="%s note, %s">%s</a>' % (x["iso"], rel, word, x["label"], inside)
+    flip = turn = ahead = ""
+    if newer or older:
+        # up by the date, an arrow with nowhere to go is only drawn faintly, so the other one never moves
+        flip = '    <nav class="flip" aria-label="Flip through the notes">%s</nav>\n' % "".join(
+            link(x, rel, word, arrow) if x else '<span aria-hidden="true">%s</span>' % arrow for x, rel, word, arrow in ways)
+        turn = '    <nav class="turn" aria-label="Previous and next note">\n%s      <a class="up" href="/notes/">All notes</a>\n    </nav>\n' % "".join(
+            "      %s\n" % link(x, rel, word, '<span>%s</span><time datetime="%s">%s</time>' % (arrow + word if rel == "prev" else word + arrow, x["iso"], x["label"])) for x, rel, word, arrow in ways if x)
+        ahead = AHEAD % ",".join('"/notes/%s/"' % x["iso"] for x, *_ in ways if x)
     main = '''  <article class="row one">
-    <p class="when"><a class="back" href="/notes/">%s All notes</a></p>
-    <div class="text">
-      <h1><time datetime="%s">%s</time></h1>
+    <p class="when"><a href="/notes/">All notes</a></p>
+    <h1><time datetime="%s">%s</time></h1>
+%s    <div class="text">
 %s
     </div>
-  </article>''' % (LEFT, n["iso"], n["label"], paragraphs(n, "      "))
-    if nav:
-        main += '\n  <nav aria-label="More notes">\n%s  </nav>' % nav
+%s  </article>''' % (n["iso"], n["label"], flip, paragraphs(n, "      "), turn)
     return fill(SHELL, TITLE=n["label"] + ", a note by Agrim Sharma", DESC=A(describe(n)), TYPE="article",
-                HEAD=NOTE_HEAD, URL=n["url"], ISO=n["iso"], LABEL=n["label"], NAV=menu, MAIN=main)
+                HEAD=NOTE_HEAD + ahead, URL=n["url"], ISO=n["iso"], LABEL=n["label"], NAV=menu, KEYS=KEYS if ahead else "", MAIN=main)
 
 def index_page(notes, menu):
     main = '''  <header class="all-head">
@@ -301,7 +330,7 @@ def index_page(notes, menu):
     </div>
   </article>''' % (n["iso"], n["iso"], n["iso"], n["label"], paragraphs(n, "      ")) for n in notes)
     return fill(SHELL, TITLE="Notes by Agrim Sharma", DESC="Dated notes by Agrim Sharma on local AI models, building with AI, and what he is making.",
-                TYPE="website", HEAD="", URL=SITE + "/notes/", NAV=menu, MAIN=main)
+                TYPE="website", HEAD="", KEYS="", URL=SITE + "/notes/", NAV=menu, MAIN=main)
 
 # ---- writing it all out
 
