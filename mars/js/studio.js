@@ -22,7 +22,7 @@ class View {
     }
   }
   floor(y, o = .22, c = '#5a1f0c') { const m = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: o, color: c })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; this.s.add(m); }
-  step(dt) { this.t += dt; if (!this.drag) { this.yaw += this.vy * dt; this.vy *= Math.exp(-dt * 4); } this.update(dt); this.w = this.cv.clientWidth; this.h = this.cv.clientHeight; this.cam.aspect = this.w / this.h; }
+  step(dt) { this.t += dt; this.w = this.cv.clientWidth; this.h = this.cv.clientHeight; if (!this.drag) { this.yaw += this.vy * dt; this.vy *= Math.exp(-dt * 4); } this.update(dt); this.cam.aspect = this.w / this.h; }
   pick(list) { const r = new T.Raycaster(); r.setFromCamera(new T.Vector2(...this.ptr), this.cam); let b = null, bd = 1e9; for (const [o, p, R] of list) { const d = r.ray.distanceToPoint(p); if (d < R && d < bd) { bd = d; b = o; } } return b; }
 }
 
