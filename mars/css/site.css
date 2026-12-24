@@ -24,6 +24,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 .why :focus-visible,.night :focus-visible,footer :focus-visible,.hud :focus-visible,.lit .hero :focus-visible,.lit header :focus-visible{outline-color:var(--bone)}
 .hud .dock :focus-visible,.hud .find :focus-visible{outline-color:var(--ink)}
+.hud .tags :focus-visible{outline-color:var(--ink);outline-offset:-4px}
 .dock p:focus{outline:none}
 canvas{display:block;touch-action:pan-y}
 .mono{font:400 13px/1.4 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
