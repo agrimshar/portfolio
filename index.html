@@ -1611,15 +1611,15 @@ void main(){
     gl.disable(gl.BLEND);
   }
 
-  /* which idea is up. They go round for good, TURN seconds each, and up is the clock that the line on the strip shows. Pointing at one or tabbing to it holds that one: once it has opened (FULL) the clock waits, and it goes on when you leave */
-  const TURN=4.6,FULL=2;
-  let want=-1,up=TURN-1.1,over=-1,key=-1,px=0,py=0,flood=0,lens=0;for(const o of PIC)o.a=o.e=0;
+  /* which idea is up. They go round for good, TURN seconds each, and up is the clock that the line on the strip shows. Pointing at one or tabbing to it holds that one: once it has opened (FULL) the clock waits, and it goes on when you leave. A mouse that only lies there lets go after REST seconds */
+  const TURN=4.6,FULL=2,REST=4;
+  let want=-1,up=TURN-1.1,over=-1,key=-1,idle=0,px=0,py=0,flood=0,lens=0;for(const o of PIC)o.a=o.e=0;
   const line=()=>links[want].style.setProperty('--p',RM?1:Math.min(1,up/TURN).toFixed(4));
   const pick=i=>{want=i;up=0;line();links.forEach((c,j)=>c.classList.toggle('on',j===i));still()};
   const held=()=>over<0?key:over,show=()=>{const i=held();if(i>=0&&i!==want)pick(i)};
   links.forEach((c,i)=>{
     /* only a pointer that really moved counts. When you click, read and scroll back, the page moves under a mouse that lies still, and that must not hold it */
-    c.addEventListener('pointermove',e=>{const m=e.screenX!==px||e.screenY!==py;px=e.screenX;py=e.screenY;if(m&&e.pointerType!=='touch'){over=i;show()}});
+    c.addEventListener('pointermove',e=>{const m=e.screenX!==px||e.screenY!==py;px=e.screenX;py=e.screenY;if(m&&e.pointerType!=='touch'){over=i;idle=0;show()}});
     c.addEventListener('pointerleave',()=>{over=-1;show()});
     c.addEventListener('focus',()=>{if(c.matches(':focus-visible')){key=i;over=-1;show()}});
     c.addEventListener('blur',()=>{key=-1});
@@ -1628,6 +1628,7 @@ void main(){
   /* the picture is a link too. Just after a change that's still the one you see */
   art.addEventListener('click',()=>{if(ok&&want>=0)links[PIC.reduce((b,o,i)=>o.a>PIC[b].a?i:b,want)].click()});
   function ideas(dt){
+    if(over>=0&&(idle+=dt)>REST)over=-1;
     if(atlas.t&&(held()<0||up<FULL)&&(up+=dt)>=TURN)pick((want+1)%PIC.length);
     if(want>=0)line();
     const busy=PIC.some((o,i)=>i!==want&&o.a>.55);
