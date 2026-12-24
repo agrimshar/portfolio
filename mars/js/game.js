@@ -149,7 +149,9 @@ export class Game {
       .on('touch', (k, f) => { if (!this.playing) return; if (k === 'scout') sound.flip(); if (k === 'rover') sound.honk(); if (k === 'base') sound.fix(); if (k === 'find') { if (f.found) { this.card(f.id); if (f.id === 'devil' && !w.devil.pop) { w.devil.pop = 1; sound.hiss({ len: .9, f: 500, to: 3000 }); } } else { sound.send(); w.send(f.x, f.z); } } });
   }
   count() { this.found = this.w.finds.filter(f => f.found).length; const e = $('#tally'); e.hidden = false; e.textContent = `Found ${this.found} of 6`; }
-  card(id) { const c = this.el.card; clearTimeout(this.cardT); if (!id) { c.hidden = true; return; } const [h, p] = FACTS[id]; c.querySelector('h3').textContent = h; c.querySelector('p').textContent = p; c.hidden = false; if (!this.w.still) c.animate([{ opacity: 0, transform: 'translateY(-10px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); this.cardT = setTimeout(() => c.hidden = true, 16000); }
+  card(id) { const c = this.el.card; clearTimeout(this.cardT); if (!id) { c.hidden = true; return this.aside(); } const [h, p] = FACTS[id]; c.querySelector('h3').textContent = h; c.querySelector('p').textContent = p; c.hidden = false; if (!this.w.still) c.animate([{ opacity: 0, transform: 'translateY(-10px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); this.cardT = setTimeout(() => this.card(null), 16000); this.aside(); }
+  /** on a small phone the fact would cover Scout, so while it's open the view moves down */
+  aside() { const w = this.w; if (this.tall() && w.follow === this.eyes) w.want.sy = Math.max(0, this.space().sy); }
 
   /** the graphics went away. Usually they're back in a moment, so say so and hold still. */
   dark(v) { clearTimeout(this.darkT); if (!this.playing) return; const say = t => { this.el.say.textContent = t; }; if (!v) return say(this.base); say('The picture dropped out. It should be back in a second.'); this.darkT = setTimeout(() => this.w.lost && say('Your browser stopped drawing the 3D. Reloading the page usually fixes it.'), 6000); }
