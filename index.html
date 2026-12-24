@@ -2396,21 +2396,22 @@ function offline(){
   const start=()=>idle().then(save).catch(()=>{});if(SW.controller)SW.addEventListener('controllerchange',start,{once:true});if(D.readyState==='complete')start();else addEventListener('load',start);
 }
 
-/* The wifi signal, drawn in dots around one solid dot, which is this device. Waves go out while you're connected, then it rests. When the connection drops, the arcs go quiet from the outside in and the solid dot stays. */
+/* The wifi signal, all of it in dots on one grid. The small bright cluster at the bottom is this device. Waves go out while you're connected, then it rests. When the connection drops, the arcs go quiet from the outside in and the cluster stays. */
 function signal(cv){
-  const c=cv.getContext('2d'),N=4,lit=Array(N).fill(1),me={on:true};let w=0,h=0,dpr=0,X,Y,S,G,dots=[],T=0,seen=-9,was=true,flip=-9,waves=[],dirty=true;
+  const c=cv.getContext('2d'),N=4,lit=Array(N).fill(1),me={on:true};let w=0,h=0,dpr=0,X,Y,S,G,dots=[],core=[],T=0,seen=-9,was=true,flip=-9,waves=[],dirty=true;
   const tint=[...Array(17)].map((_,i)=>'rgb('+[[64,127],[58,166],[52,184]].map(([a,b])=>Math.round(lerp(a,b,i/16)))+')');
-  /* where every dot sits, which arc it belongs to and how strongly. Worked out once per size. */
+  /* where every dot sits, which arc it belongs to and how strongly. Worked out once per size. The arcs are a whole number of dots apart, as big as fits with space all around. */
   const lay=()=>{const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!W||(W===w&&H===h&&d===dpr))return;w=W;h=H;dpr=d;cv.width=w*d;cv.height=h*d;dirty=true;
-    const wide=w>440;G=wide?9:7;X=(Math.round(w*(wide?.6:.5)/G)+.5)*G;Y=h-(wide?5.5:4.5)*G;S=(Y+G*2)/(N+.35);dots=[];
-    for(let y=G/2;y<h;y+=G)for(let x=G/2;x<w;x+=G){const d=Math.hypot(x-X,y-Y);if(d<G*2)continue;
-      const i=clamp(Math.round(d/S)-1,0,N-1),e=(d-S*(i+1))/(S*.235),fan=1-ss(.62,.98,Math.abs(Math.atan2(x-X,Y-y)));
-      dots.push({x,y,d,i,v:Math.exp(-e*e)*fan*(1-i*.13),edge:(wide?ss(0,w*.4,x):1)*ss(0,G*3,h-y)})}};
+    const side=w<cv.parentNode.clientWidth-1,mid=side?.56:.5;G=side&&w>500?9:7;const rows=(side?h:h+16)/G,n=Math.max(3,Math.floor(Math.min((rows-10)/4.35,(w*(1-mid)/G-3)/3.3)));
+    S=n*G;X=(Math.floor(w*mid/G)+.5)*G;Y=(Math.round((rows+n*4.35-2)/2)+.5)*G;dots=[];core=[];
+    for(let y=G/2;y<h;y+=G)for(let x=G/2;x<w;x+=G){const d=Math.hypot(x-X,y-Y);if(d<G*3.2){if(d<G*2.3)core.push([x,y]);continue}
+      const i=clamp(Math.round((d-G*2)/S)-1,0,N-1),e=(d-G*2-S*(i+1))/(S*.29),fan=1-ss(.62,.98,Math.abs(Math.atan2(x-X,Y-y)));
+      dots.push({x,y,d,i,v:Math.exp(-e*e)*fan*(1-i*.13),edge:(side?ss(0,w*.4,x):1)*ss(0,G*3,h-y)})}};
   const draw=()=>{c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
     for(const o of dots){let p=0;for(const s of waves){const q=(T-s)*S*1.9,e=(o.d-q)/(S*.34);if(e*e<6)p=Math.max(p,Math.exp(-e*e)*(1-ss(S*2,S*6,q)))}
       const v=o.v*lit[o.i],k=clamp(v*(.84+.3*p)+p*.16*o.edge),a=Math.max(o.edge*.8,ss(0,.3,v));if(a<.03)continue;
       c.globalAlpha=a;c.fillStyle=tint[Math.round(clamp(k*1.5)*16)];if(k<.06){const z=1.5+k*3;c.fillRect(o.x-z/2,o.y-z/2,z,z);continue}c.beginPath();c.arc(o.x,o.y,lerp(.8,G*.48,k),0,7);c.fill()}
-    c.globalAlpha=1;c.fillStyle='#7fa6b8';c.beginPath();c.arc(X,Y,G*1.25,0,7);c.fill()};
+    c.globalAlpha=1;c.fillStyle='#c3dce7';for(const[x,y]of core){c.beginPath();c.arc(x,y,G*.4,0,7);c.fill()}};
   if(RM){const still=()=>{lay();if(w){lit.fill(was?1:0);draw()}};new ResizeObserver(still).observe(cv);return{set on(v){was=v;still()}}}
   add(cv,(t,dt)=>{lay();if(!w)return;
     if(t-seen>.3)for(let i=0;i<3;i++)waves.push(t+.3+i*1.4);seen=T=t;
