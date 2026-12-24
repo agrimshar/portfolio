@@ -204,10 +204,12 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 /* on paper: dark ink, no menu, no scenes. The script steps aside before printing, so this is the plain page */
 @media print{
   :root{--void:#fff;--surface:#fff;--raised:#fff;--ink:#111;--ash:#444;--dust:#555;--rule:#ccc;--border:#999;--oxide:#b8401c;--oxide-bright:#b8401c;--earth:#3d687b;color-scheme:light}
-  .nav,.skip,.fab,#offline,#liquid,#art,.rig,.mars-sky,#warp,#picks,#pit,#pitSay,.write .cp,.signoff{display:none!important}
-  .hero{min-height:0!important}#used{display:grid!important}
+  .nav,.skip,.fab,#boot,#offline,#liquid,#art,.rig,.mars-sky,#warp,#picks,#pit,#pitSay,.write .cp,.signoff{display:none!important}
+  .hero{min-height:0!important}#used{display:grid!important}.boot *{animation:none!important}
   .note-in{content-visibility:visible!important}.note-in,.step,.rec .did,.goout p,.goout .name span{color:#333!important}
   .btn-primary{color:var(--ink);border-color:var(--border)}.plate{transform:none!important;opacity:1!important}
+  .trip .ln,.trip .at,.trip .drone{transform:none!important;opacity:1!important}.trip .lit{display:none}
+  .goout{background:none!important}
   .job-row li,.rec,.more-list li,.plate,.lens,.map,.screens{break-inside:avoid}h2,h3{break-after:avoid}
 }
 </style>
@@ -1376,7 +1378,7 @@ html:not(.js) .write .cp,html:not(.js) .links button svg{display:none}html:not(.
 }
 /* high contrast themes drop backgrounds and shadows, so shape and state get a border or a system colour */
 @media (forced-colors:active){
-  .key span::before,.note-x::before,.note-x::after,.nav ul a::after{forced-color-adjust:none}
+  .key span::before,.trip .ln,.note-x::before,.note-x::after,.nav ul a::after{forced-color-adjust:none}
   .fab-btn,.disc{border:1px solid}.fab-btn span{background:ButtonText}
   .picks .btn[aria-pressed=true],.disc.on,.disc[aria-current]{forced-color-adjust:none;background:Highlight;color:HighlightText}
 }

@@ -29,7 +29,7 @@ function drive(svg) {
       for (const e of things) if (X > (e.dataset.at || -30)) e.classList.remove('wait');
       road.style.opacity = x ? 1 - u : ''; return t > cruise + stop + (x ? .7 : 0);
     },
-    end() { lean = 0; put(x ? +x : 900); things.forEach(e => e.classList.remove('wait')); if (!x) set(solid, 'width', full); svg.classList.remove('play'); }
+    end() { if (!P) return; lean = 0; put(x ? +x : 900); things.forEach(e => e.classList.remove('wait')); if (!x) set(solid, 'width', full); svg.classList.remove('play'); }
   };
 }
 /** What comes next appears one thing at a time. The dots grow in place. */
