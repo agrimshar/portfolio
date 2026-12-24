@@ -10,7 +10,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 $$('.switches button').forEach(b => b.firstElementChild.innerHTML = GLYPH[b.dataset.k]);
 $('#map i').innerHTML = GLYPH.vision; $('#drop i').innerHTML = GLYPH.mesh; $('#sound').innerHTML = GLYPH.sound; $('#exit').innerHTML = $('#find button').innerHTML = GLYPH.close;
 $('#sound').setAttribute('aria-pressed', sound.on); $('#sound').onclick = e => { const v = !sound.on; sound.set(v); e.currentTarget.setAttribute('aria-pressed', v); if (v) sound.tap(); };
-$('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#mail').textContent); b.textContent = 'Email copied'; } catch { getSelection().selectAllChildren($('#mail')); b.textContent = 'Email selected'; } setTimeout(() => b.textContent = 'Copy my email', 2200); };
+$('#copy').onclick = async e => { const b = e.currentTarget; b.style.minWidth = b.offsetWidth + 'px'; try { await navigator.clipboard.writeText($('#mail').textContent); b.textContent = 'Email copied'; } catch { getSelection().selectAllChildren($('#mail')); b.textContent = 'Email selected'; } setTimeout(() => b.textContent = 'Copy my email', 2200); };
 
 // ---- the dot that is really travelling at the speed of light
 { const d = lightDelay(), t0 = Date.now(), trip = $('#trip'), p = $('#light'), one = spell(d); let last = '';
