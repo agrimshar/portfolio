@@ -332,7 +332,7 @@ def index_page(notes, menu):
 %s
     </div>
   </article>''' % (n["iso"], n["iso"], n["iso"], n["label"], paragraphs(n, "      ")) for n in notes)
-    return fill(SHELL, TITLE="Notes by Agrim Sharma", DESC="Dated notes by Agrim Sharma on local AI models, building with AI, and what he is making.",
+    return fill(SHELL, TITLE="Notes by Agrim Sharma", DESC="My notes on local AI models, building with AI, and what I'm making.",
                 TYPE="website", HEAD="", KEYS="", URL=SITE + "/notes/", NAV=menu, MAIN=main)
 
 # ---- writing it all out
