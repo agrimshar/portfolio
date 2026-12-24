@@ -264,19 +264,18 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 #art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .js .hero:not(.nogl) #art{cursor:pointer}.js .hero:not(.nogl) #art img{display:none}
 .hero.nogl #liquid{display:none}
-/* the strip: the name, then the idea. The line on top fills while the hero runs through them by itself */
+/* the strip: the name, then the idea. The line on top is the clock: it fills while that picture is up */
 .ideas{position:relative;display:grid;grid-template-columns:calc((100% - 28px)/5 + 28px) repeat(4,1fr)}
 .ideas::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--void);border-top:1px solid var(--rule)}
-.ideas a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;padding:18px 16px 20px 20px;border-left:1px solid var(--rule);text-decoration:none}
+.ideas a{position:relative;min-width:0;padding:20px 16px 22px 20px;border-left:1px solid var(--rule);font-size:14px;line-height:1.45;color:var(--ash);text-decoration:none;text-wrap:balance;transition:color .3s}
 .ideas a:first-of-type{padding-left:var(--gutter);border-left:0}
-.ideas b{font:400 16px/1.3 var(--font-sans);letter-spacing:-.01em;color:var(--ash);text-wrap:balance;transition:color .3s}
-.ideas a::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--earth);transform:scaleX(0);transform-origin:0 50%}
+.ideas b{display:block;margin-bottom:5px;font:400 clamp(15px,1.75vw,20px)/1.25 var(--font-sans);letter-spacing:-.02em;color:var(--ink)}
+.ideas a::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--earth);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:0;transition:opacity .4s}
 .ideas a:nth-of-type(-n+2)::before{background:var(--oxide)}
-.ideas .on::before{transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.ideas.tour .on::before{transition:transform 2.4s linear}
-.ideas .on b,.ideas a:hover b{color:var(--ink)}
+.hero:not(.nogl) .ideas .on::before{opacity:1;transition:none}
+.hero:not(.nogl) .ideas .on,.ideas a:hover{color:var(--ink)}
 .ideas a:focus-visible{outline-offset:-4px;z-index:1}
-@media (max-width:1100px) and (min-width:821px){.ideas b{font-size:15px}.ideas a{padding-inline:14px 10px}}
+@media (max-width:1100px) and (min-width:821px){.ideas a{padding-inline:12px 8px}}
 @media (max-width:820px){
   .hero-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr)}
   .hero-say{padding:clamp(20px,4svh,56px) 0 0}
@@ -287,10 +286,12 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
   #art{margin:18px 0 14px}
   .ideas{grid-template-columns:minmax(0,1fr)}
   /* room on the right for the menu button, so it never sits on a line of text */
-  .ideas a,.ideas a:first-of-type{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;padding:4px 84px 4px 20px;border-left:0}
+  .ideas a,.ideas a:first-of-type{display:grid;grid-template-columns:190px 1fr;align-items:center;min-height:46px;padding:4px 84px 4px 20px;border-left:0}
   .ideas a+a{border-top:1px solid var(--rule)}
-  .ideas b{font-size:15px;line-height:1.2;order:1}
+  .ideas b{margin:0;font-size:17px}
 }
+/* a phone only has room for the names, so the one that's up is the bright one */
+@media (max-width:599px){.ideas a span{display:none}.js .hero:not(.nogl) .ideas a:not(.on) b{color:var(--ash)}.ideas b{transition:color .3s}}
 </style>
 <section class="hero" aria-label="Introduction">
   <div class="hero-in">
@@ -304,7 +305,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
         <a class="btn btn-quiet" href="#contact">Get in touch</a>
       </div>
     </div>
-    <div id="art" aria-hidden="true"><img src="/img/hero-still.webp" alt="" width="490" height="1010" loading="lazy"></div>
+    <div id="art" aria-hidden="true"><img src="/img/hero-still.webp" alt="" width="1032" height="564" loading="lazy"></div>
   </div>
   <nav class="ideas" id="ideas" aria-label="Five of my ideas">
     <a href="#mars"><b>Enyo</b><span>Robots that look after themselves on Mars</span></a>
@@ -1397,7 +1398,7 @@ function glProg(gl,vs,fs){
    The land: a real fluid solve on the GPU (advect, project, advect dye). The dye decides where Mars shows through Earth.
    The ideas: five pictures made of dots that drift in from all around. The finished ones then open into the real thing. */
 function liquid(){
-  const sec=$('.hero'),cv=$('#liquid'),art=$('#art'),strip=$('#ideas'),links=$$('a',strip);
+  const sec=$('.hero'),cv=$('#liquid'),art=$('#art'),links=$$('#ideas a');
   /* where each picture sits in hero-ideas.webp: dots across and down, x, y, width, height. win is the part that opens: x, y, width, height, corner, all in dots. crop is the part of the real picture you see */
   const PIC=[
     {n:[86,47],at:[727,12,194,106],warm:1,pale:.8},
@@ -1436,11 +1437,11 @@ void main(){
       o=vec4(mix(e,ma,mars)*fall,(.26+.14*t)*smoothstep(0.,.03,hg-c.y));return;
     }
   }
-  /* sun and stars, only in the part of the sky that has no words in it */
-  if(mars>.5&&f.x>box.x&&f.y<box.y+box.w+tall*.04){
+  /* sun and stars. The stars only where the sky has no words in it */
+  if(mars>.5&&f.x>box.x){
     vec2 sun=floor((box.xy+box.zw-tall*vec2(.05,.03))/G);
     if(length(cell-sun)<max(2.,floor(tall*.042/G+.5))+.3)o=vec4(1.,.84,.66,.42);
-    else if(h2(cell)>.987)o=vec4(.62,.46,.4,.16);
+    else if(f.y<box.y+box.w+tall*.04&&h2(cell)>.987)o=vec4(.62,.46,.4,.16);
   }
 }`;
   const REN=F3+`uniform sampler2D T,E,M,I;uniform vec2 res,gone;uniform float G,F,D;uniform vec4 to[2],at[2];
@@ -1536,7 +1537,7 @@ void main(){
     }catch(e){console.error(e);ok=false;fail()}
     /* each picture as big as it fits. If its dots would get too fine, use fewer of them. On small screens the phone is bigger and stands behind the hill */
     const min=(wide?4.4:3.5)*dpr;
-    for(const o of PIC){const[a,b]=o.n,q=Math.min(aw/a,ah/b*(!wide&&b>a?1.5:1),6.6*dpr),s=Math.min(1,q/min),nx=Math.round(a*s),ny=Math.round(b*s),pt=q/s,bw=nx*pt,bh=ny*pt;
+    for(const o of PIC){const[a,b]=o.n,q=Math.min(aw/a,ah/b*(!wide&&b>a*2?1.5:1),6.6*dpr),s=Math.min(1,q/min),nx=Math.round(a*s),ny=Math.round(b*s),pt=q/s,bw=nx*pt,bh=ny*pt;
       o.g=[nx,ny];o.P=pt;o.box=[Math.round(box[0]+(aw-bw)/2),Math.round(box[1]+Math.min(ah-bh,(ah-bh)/2)),bw,bh];o.lod=Math.max(0,Math.log2(o.at[2]/nx)-.4);o.s=[nx/a,ny/b]}
     const max=Math.max(...PIC.map(o=>o.g[0]*o.g[1]));if(max>N){N=max;gl.bindBuffer(gl.ARRAY_BUFFER,ids);gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from({length:N},(_,i)=>i),gl.STATIC_DRAW)}
   }
@@ -1572,16 +1573,25 @@ void main(){
     gl.disable(gl.BLEND);
   }
 
-  /* which idea is up. When the page opens they go by once on their own, 2.4 s each, then it rests on Go Out. Anything you do ends that */
-  let want=-1,flood=0,lens=0,auto=6,wait=1.1;for(const o of PIC)o.a=o.e=0;
-  const pick=i=>{want=i;links.forEach((c,j)=>c.classList.toggle('on',j===i));still()};
-  const stop=()=>{if(auto>5)return;auto=6;strip.classList.remove('tour');if(want<0)pick(0)};
-  if(R.classList.contains('boot'))auto=0;
-  links.forEach((c,i)=>{for(const e of['pointerenter','focus'])c.addEventListener(e,()=>{stop();pick(i)})});
-  for(const e of['scroll','keydown'])addEventListener(e,stop,{passive:true});
-  art.addEventListener('click',()=>links[want]&&links[want].click());
+  /* which idea is up. They go round for good, TURN seconds each, and up is the clock that the line on the strip shows. Pointing at one or tabbing to it holds that one: once it has opened (FULL) the clock waits, and it goes on when you leave */
+  const TURN=4.6,FULL=2;
+  let want=-1,up=TURN-1.1,over=-1,key=-1,px=0,py=0,flood=0,lens=0;for(const o of PIC)o.a=o.e=0;
+  const line=()=>links[want].style.setProperty('--p',RM?1:Math.min(1,up/TURN).toFixed(4));
+  const pick=i=>{want=i;up=0;line();links.forEach((c,j)=>c.classList.toggle('on',j===i));still()};
+  const held=()=>over<0?key:over,show=()=>{const i=held();if(i>=0&&i!==want)pick(i)};
+  links.forEach((c,i)=>{
+    /* only a pointer that really moved counts. When you click, read and scroll back, the page moves under a mouse that lies still, and that must not hold it */
+    c.addEventListener('pointermove',e=>{const m=e.screenX!==px||e.screenY!==py;px=e.screenX;py=e.screenY;if(m&&e.pointerType!=='touch'){over=i;show()}});
+    c.addEventListener('pointerleave',()=>{over=-1;show()});
+    c.addEventListener('focus',()=>{if(c.matches(':focus-visible')){key=i;over=-1;show()}});
+    c.addEventListener('blur',()=>{key=-1});
+    c.addEventListener('click',()=>{over=key=-1;if(i!==want)pick(i)});
+  });
+  /* the picture is a link too. Just after a change that's still the one you see */
+  art.addEventListener('click',()=>{if(ok&&want>=0)links[PIC.reduce((b,o,i)=>o.a>PIC[b].a?i:b,want)].click()});
   function ideas(dt){
-    if(auto<6&&atlas.t&&(wait-=dt)<0){if(auto===5){stop();pick(0)}else{strip.classList.add('tour');pick(auto++);wait=2.4}}
+    if(atlas.t&&(held()<0||up<FULL)&&(up+=dt)>=TURN)pick((want+1)%PIC.length);
+    if(want>=0)line();
     const busy=PIC.some((o,i)=>i!==want&&o.a>.55);
     PIC.forEach((o,i)=>{const on=i===want;
       if(!on)o.a=Math.max(0,o.a-dt/.55);else if(!busy)o.a=Math.min(1,o.a+dt/1.05);
@@ -1620,7 +1630,7 @@ void main(){
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;fail()});
   cv.addEventListener('webglcontextrestored',()=>{try{build();dirty=true;sec.classList.remove('nogl');still()}catch(e){console.error(e)}});
   try{build()}catch(e){console.error(e);return fail()}
-  if(auto)pick(0);
+  if(!R.classList.contains('boot'))pick(0);
   if(RM){new MutationObserver(still).observe(R,{attributes:true,attributeFilter:['class']});return}
   /* the fluid steps at most once every 10 ms. A 120 Hz screen skips every other frame, so it spreads the same as at 60 and costs half as much */
   let due=0;
