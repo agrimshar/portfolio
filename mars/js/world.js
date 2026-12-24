@@ -207,8 +207,8 @@ export class World {
   }
   /** be there now */
   cut() { const v = this.view, w = this.want, u = this.vel, f = this.off; if (this.follow) w.at.copy(this.follow()); if (w.yawOf) w.yaw = w.yawOf(); this.dodge(0); if (!w.yawOf) { w.yaw += this.plan.a; this.plan.a = 0; } v.at.copy(w.at); for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) v[k] = w[k]; v.slim = this.slim(); v.free = this.follow ? 1 : 0; u.at.set(0, 0, 0); for (const k of ['yaw', 'pitch', 'zoom', 'sx', 'sy', 'fov', 'slim']) u[k] = 0; for (const k in f) { f[k] = this.offTo[k]; this.offV[k] = 0; } }
-  /** The player turns the camera. It starts from exactly what's on the screen, and from then on the angle is theirs. */
-  turn(dx, dy) { const v = this.view, w = this.want, f = this.off, u = this.vel; if (!w.hand) { w.hand = true; w.yawOf = null; w.yaw = v.yaw += f.yaw; w.pitch = v.pitch = this.tilt(); f.yaw = f.pitch = u.yaw = u.pitch = this.offV.yaw = this.offV.pitch = this.plan.a = 0; } w.yaw -= dx * .0052; w.pitch = clamp(w.pitch + dy * .004, Math.min(.1, w.pitch), Math.max(1, w.pitch)); this.plan.p = this.plan.wait = 0; }
+  /** The player turns the camera. It starts from exactly what's on the screen, and from then on the angle is theirs, unless rock hides the robot there after they let go. */
+  turn(dx, dy) { const v = this.view, w = this.want, f = this.off, u = this.vel; if (!w.hand) { w.hand = true; w.yawOf = null; w.yaw = v.yaw += f.yaw; w.pitch = v.pitch = this.tilt(); f.yaw = f.pitch = u.yaw = u.pitch = this.offV.yaw = this.offV.pitch = this.plan.a = 0; } w.yaw -= dx * .0052; w.pitch = clamp(w.pitch + dy * .004, Math.min(.1, w.pitch), Math.max(1, w.pitch)); this.plan.p = this.plan.wait = this.plan.a = this.idle = 0; }
   zoom(k) { const w = this.want; if (!w.zoomed) { w.zoomed = true; w.dist = this.view.dist; } w.dist = clamp(w.dist * k, 16, w.far); }
   /** narrow screens stand further back */
   slim() { return clamp((1.15 - this.cam.aspect) / .7); }
@@ -218,11 +218,11 @@ export class World {
     const w = this.want, g = this.plan, to = this.offTo; if (w.fixed || !this.follow && !w.hand) { to.yaw = to.pitch = to.zoom = g.a = 0; g.z = 1; return; }
     g.held += dt; if ((g.wait -= dt) <= 0) {
       g.wait = .1; const at = w.at, up = clamp(at.y - rock(at.x, at.z), 1.2, 5), far = w.dist * (1 + this.slim() * .72) * Math.cos(w.pitch), cap = Math.max(STEEP, w.pitch), spots = [0, .5, 1].map(t => { const x = at.x + this.run.x * t, z = at.z + this.run.z * t; return v3(x, t ? rock(x, z) + up : at.y, z); }); let best = null, now = null;
-      for (const a of w.hand ? [0] : g.a ? [g.a, ...SIDES] : SIDES) {
+      for (const a of !this.follow || w.hand && this.idle < .8 ? [0] : g.a ? [g.a, ...SIDES] : SIDES) {
         const x = Math.sin(w.yaw + a), z = Math.cos(w.yaw + a); let top = -1, i = 0;
         for (let d = 1.5; i < CLOSER.length; d += .9 + d * .05) {
           for (const p of spots) top = Math.max(top, (rock(p.x + x * d, p.z + z * d) + Math.min(1.5, d * .3) - p.y) / d);
-          for (; i < CLOSER.length && d >= far * CLOSER[i]; i++) { const need = Math.atan(top) + .03, p = clamp(need, w.pitch, cap), o = { a, z: CLOSER[i], p, cost: Math.abs(a) + (1 - CLOSER[i]) * .9 + p - w.pitch + Math.max(0, need - cap) * 8 }; if (!best || o.cost < best.cost) best = o; if (a === g.a && o.z === g.z) now = o; }
+          for (; i < CLOSER.length && d >= far * CLOSER[i]; i++) { const need = Math.atan(top) + .03, p = clamp(need, w.pitch, cap), o = { a, z: CLOSER[i], p, cost: Math.abs(a) + (w.hand && a ? 1 : 0) + (1 - CLOSER[i]) * .9 + p - w.pitch + Math.max(0, need - cap) * 8 }; if (!best || o.cost < best.cost) best = o; if (a === g.a && o.z === g.z) now = o; }
         }
       }
       if (now && (best.cost > now.cost - .12 || g.held < .7 && now.cost < 1)) best = now; else g.held = 0; // stay put unless it's clearly better, so nothing flickers
@@ -236,9 +236,9 @@ export class World {
     const v = this.view, w = this.want, u = this.vel, f = this.off, c = this.cam, go = v3();
     if (this.follow) { w.at.copy(this.follow()); if (this.was && dt) { go.subVectors(w.at, this.was).divideScalar(dt); if (go.length() > 40) go.set(0, 0, 0); this.run.lerp(go, 1 - Math.exp(-5 * dt)); } (this.was ||= v3()).copy(w.at); } if (w.yawOf) w.yaw = w.yawOf();
     // a new view starts gently. Once it's there the camera keeps up with the robot more closely, but lets it bob.
-    this.since += dt; const on = this.follow ? smooth(0, 1.6, this.since) : 0, P = this.pace, k = lerp(P, 4.4, on), lead = .27 * on;
+    this.since += dt; this.idle = (this.idle || 0) + dt; const on = this.follow ? smooth(0, 1.6, this.since) : 0, P = this.pace, k = lerp(P, 4.4, on), lead = .27 * on;
     spring(v.at, u.at, 'x', w.at.x + this.run.x * lead, k, dt); spring(v.at, u.at, 'z', w.at.z + this.run.z * lead, k, dt); spring(v.at, u.at, 'y', w.at.y, lerp(P, 2.4, on), dt);
-    spring(v, u, 'yaw', w.hand ? w.yaw : v.yaw + wrap(w.yaw - v.yaw), w.hand ? 18 : lerp(P, 2.2, on), dt); spring(v, u, 'pitch', w.pitch, w.hand ? 18 : P, dt); v.zoom = Math.log(v.dist); spring(v, u, 'zoom', Math.log(w.dist), w.zoomed ? 9 : P, dt); v.dist = Math.exp(v.zoom);
+    spring(v, u, 'yaw', w.hand ? w.yaw : v.yaw + wrap(w.yaw - v.yaw), w.hand ? lerp(18, 2.2, smooth(.4, .8, this.idle)) : lerp(P, 2.2, on), dt); spring(v, u, 'pitch', w.pitch, w.hand ? 18 : P, dt); v.zoom = Math.log(v.dist); spring(v, u, 'zoom', Math.log(w.dist), w.zoomed ? 9 : P, dt); v.dist = Math.exp(v.zoom);
     for (const n of ['sx', 'sy', 'fov']) spring(v, u, n, w[n], P, dt); v.slim ??= this.slim(); spring(v, u, 'slim', this.slim(), 6, dt); v.free = damp(v.free || 0, this.follow || w.hand ? 1 : 0, 2, dt);
     this.dodge(dt); for (const n in f) spring(f, this.offV, n, this.offTo[n], n === 'yaw' ? 2.2 : 3, dt);
     const yaw = this.facing = v.yaw + f.yaw, pitch = this.tilt(), dist = v.dist * Math.exp(f.zoom) * (1 + v.slim * .72), h = Math.cos(pitch) * dist; c.position.set(v.at.x + Math.sin(yaw) * h, v.at.y + Math.sin(pitch) * dist, v.at.z + Math.cos(yaw) * h);
