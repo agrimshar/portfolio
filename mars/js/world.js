@@ -201,7 +201,7 @@ export class World {
   // ------------------------------------------------------------ camera
   // `want` is the view somebody asked for and `view` is where the springs have got to. `off` is the little extra that keeps rock out of the way.
   look(o, snap) {
-    const w = this.want; w.yawOf = o.yawOf || null; w.hand = w.zoomed = false; if ('at' in o) { this.follow = typeof o.at === 'function' ? o.at : null; if (!this.follow) w.at.copy(o.at); } for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) if (k in o) w[k] = o[k]; if (w.yawOf) w.yaw = w.yawOf();
+    const w = this.want; w.yawOf = o.yawOf || null; w.hand = w.zoomed = false; if ('at' in o) { this.follow = typeof o.at === 'function' ? o.at : null; if (!this.follow) w.at.copy(o.at); } for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) if (k in o) w[k] = o[k]; w.far = this.follow ? 110 : w.dist * 1.25; if (w.yawOf) w.yaw = w.yawOf(); // a view that stands still keeps what it shows in the picture
     const v = this.view, to = this.follow ? this.follow() : w.at, far = Math.hypot(to.x - v.at.x, to.z - v.at.z) + Math.abs(w.dist - v.dist); this.pace = Math.min(1.5 * (o.ease ?? 2.4), 5 / Math.abs(wrap(w.yaw - v.yaw)), 230 / far); this.since = 0; // a long way round takes longer
     this.was = null; this.run.set(0, 0, 0); Object.assign(this.plan, { a: 0, p: 0, wait: 0, held: 0 }); if (snap || this.still) this.cut(); // less motion: cut to the next view, don't fly there
   }
@@ -209,7 +209,7 @@ export class World {
   cut() { const v = this.view, w = this.want, u = this.vel, f = this.off; if (this.follow) w.at.copy(this.follow()); if (w.yawOf) w.yaw = w.yawOf(); this.dodge(0); if (!w.yawOf) { w.yaw += this.plan.a; this.plan.a = 0; } v.at.copy(w.at); for (const k of ['yaw', 'pitch', 'dist', 'sx', 'sy', 'fov']) v[k] = w[k]; v.slim = this.slim(); v.free = this.follow ? 1 : 0; u.at.set(0, 0, 0); for (const k of ['yaw', 'pitch', 'zoom', 'sx', 'sy', 'fov', 'slim']) u[k] = 0; for (const k in f) { f[k] = this.offTo[k]; this.offV[k] = 0; } }
   /** The player turns the camera. It starts from exactly what's on the screen, and from then on the angle is theirs. */
   turn(dx, dy) { const v = this.view, w = this.want, f = this.off, u = this.vel; if (!w.hand) { w.hand = true; w.yawOf = null; w.yaw = v.yaw += f.yaw; w.pitch = v.pitch = this.tilt(); f.yaw = f.pitch = u.yaw = u.pitch = this.offV.yaw = this.offV.pitch = this.plan.a = 0; } w.yaw -= dx * .0052; w.pitch = clamp(w.pitch + dy * .004, Math.min(.1, w.pitch), Math.max(1, w.pitch)); this.plan.p = this.plan.wait = 0; }
-  zoom(k) { const w = this.want; if (!w.zoomed) { w.zoomed = true; w.dist = this.view.dist; } w.dist = clamp(w.dist * k, 16, 110); }
+  zoom(k) { const w = this.want; if (!w.zoomed) { w.zoomed = true; w.dist = this.view.dist; } w.dist = clamp(w.dist * k, 16, w.far); }
   /** narrow screens stand further back */
   slim() { return clamp((1.15 - this.cam.aspect) / .7); }
   tilt() { const p = this.view.pitch; return Math.min(p + this.off.pitch, Math.max(p, STEEP)); }
