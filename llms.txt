@@ -19,8 +19,8 @@ The site is one page at https://agrimshar.com/, plus the game at https://agrimsh
 ## Still building
 
 - [HIYP](https://agrimshar.com/#hiyp): His capstone project, 2026 to 2027, pronounced "hip". A shirt with AI built into it that helps you survive when you have no signal. He had the idea after he nearly died hiking in Switzerland, pitched it, and found three teammates. The model runs on the device, so it needs no internet.
-- [Kryares](https://agrimshar.com/#mars): His newest project, started in December 2026. Robots that look after themselves on Mars, where the closest data center is 3 to 22 light-minutes away. Most of it is still on paper: Scout (a drone that explores by itself), Mesh (a network with no central server) and Vision (maps made from what the robots see). He is building Jamlog, a pipeline for drone flight logs.
-- [The Kryares game](https://agrimshar.com/mars/): Playable in the browser. You land on Mars with a drone, a few radios and a rover, ask Earth for help, then try to find ice and bring it home before the answer gets back.
+- [Enyo](https://agrimshar.com/#mars): His newest project, started in December 2026. Robots that look after themselves on Mars, where the closest data center is 3 to 22 light-minutes away. Most of it is still on paper: Scout (a drone that explores by itself), Mesh (a network with no central server) and Vision (maps made from what the robots see). He is building Jamlog, a pipeline for drone flight logs.
+- [The Enyo game](https://agrimshar.com/mars/): Playable in the browser. You land on Mars with a drone, a few radios and a rover, ask Earth for help, then try to find ice and bring it home before the answer gets back.
 
 ## More projects
 
