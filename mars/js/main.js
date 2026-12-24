@@ -61,7 +61,7 @@ async function boot() {
   const [{ World }, { Game }, T, { BASE }, { Studio }] = mods;
   world = new World($('#world'), { still }); game = new Game(world); heroAt = new T.Vector3(BASE.x + 3, 5, BASE.z - 1); hero();
   // the models further down the page are extra. If they fail, the game still works.
-  try { studio = new Studio({ still }); } catch (e) { console.error(e); $$('canvas[data-view]').forEach(c => c.hidden = true); }
+  try { studio = new Studio({ still }); $$('.switches [aria-pressed=false]').forEach(b => studio.view('toy').toggle(b.dataset.k)); } catch (e) { console.error(e); $$('canvas[data-view]').forEach(c => c.hidden = true); }
 
   // behind the start screen hardly anything moves, so shadows are redrawn a few times a second. With reduced motion it's one still frame.
   const idle = world.quality < 1 ? .14 : .07; let seen = true, stale = true; world.shade = idle;
