@@ -325,6 +325,6 @@ footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weig
 @media (max-width:385px){.tag.dark{grid-area:2/1/auto/-1}.bar:has(.tag.dark:not([hidden]))~.find{top:calc(max(14px,env(safe-area-inset-top)) + 106px)}}
 @media (max-width:620px){.tag.dark:has(b:empty){grid-area:2/1/auto/-1}.bar:has(.tag.dark:not([hidden]) b:empty)~.find{top:calc(max(14px,env(safe-area-inset-top)) + 106px)}}
 @media (max-width:350px){.intro .btn{padding:0 15px}}
-@media (max-height:560px) and (orientation:landscape){.hero{min-height:340px}.foot{grid-template-columns:minmax(0,1fr) auto}.dock{grid-row:1}.tools{grid-column:2;grid-row:1;flex-direction:column;gap:8px}.dock p{line-height:1.3}.intro{top:60px}.intro h1{font-size:12vh}.dock p{font-size:16px}.dock{padding-block:12px}}
+@media (max-height:560px) and (orientation:landscape){.hero{min-height:340px}.foot{grid-template-columns:minmax(0,1fr) auto}.dock{grid-row:1}.tools{grid-column:2;grid-row:1;flex-direction:column;gap:8px}.dock p{line-height:1.3}.intro{top:60px}.intro h1{font-size:12vh}.dock p{font-size:16px}.dock{padding-block:12px}.dock>i{top:11px;width:28px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (forced-colors:active){.btn,.tool,.switches button{border:1px solid}.trip i,.honest svg{forced-color-adjust:none}}
