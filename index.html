@@ -141,6 +141,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
 .btn-quiet{border-color:var(--border);color:var(--ink);background:transparent}
 .btn-quiet:hover{border-color:var(--ink)}
 @media (pointer:coarse){.btn,#finished .btn{height:44px}}
+@media (pointer:coarse) and (min-width:821px){.flip-note a,.note-link a,.notes-all a,.foot a{padding-block:13px;margin-block:-13px}}   /* room for a thumb, without moving anything */
 /* the big projects share one template: name with the idea under it, one paragraph, one result, links, stack */
 .name{font:400 clamp(38px,4.4vw,60px)/1 var(--font-sans);letter-spacing:-.04em;text-wrap:balance}
 .name a{text-decoration:none}
