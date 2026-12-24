@@ -211,7 +211,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
   .note-in{content-visibility:visible!important}.note-in,.step,.rec .did,.goout p,.goout .name span{color:#333!important}
   .btn-primary{color:var(--ink);border-color:var(--border)}.plate{transform:none!important;opacity:1!important}
   .trip .ln,.trip .at,.trip .drone{transform:none!important;opacity:1!important}.trip .lit{display:none}
-  .goout{background:none!important}
+  .goout,.lens-tag{background:none!important}
   .job-row li,.rec,.more-list li,.plate,.lens,.map,.screens{break-inside:avoid}h2,h3{break-after:avoid}
 }
 </style>
@@ -310,7 +310,7 @@ a,button,[tabindex]{scroll-margin-top:calc(var(--nav) + 12px)}   /* Shift+Tab ne
         <a class="btn btn-quiet" href="#contact">Get in touch</a>
       </div>
     </div>
-    <div id="art" aria-hidden="true"><img src="/img/hero-still.webp" alt="" width="1032" height="564" loading="lazy"></div>
+    <div id="art" aria-hidden="true"><img src="/img/hero-drone.webp" alt="" width="1032" height="564" loading="lazy"></div>
   </div>
   <nav class="ideas" id="ideas" aria-label="Five of my ideas">
     <a href="#mars"><b>Enyo</b><span>Robots that look after themselves on Mars</span></a>
@@ -772,7 +772,7 @@ html:not(.js) #shirt{display:none}
         <p class="stack">TypeScript, React Native, Supabase, Mapbox, Puppeteer</p>
       </div>
     </div>
-    <div class="real screens" id="screens">
+    <div class="real screens" id="screens" role="group" aria-label="Screenshots of Go Out">
       <figure><img src="/img/go-out-home.webp" width="640" height="1308" loading="lazy" decoding="async" alt="Go Out's home screen: the Toronto skyline, friends going out, and recommended places like Bar Maaya."></figure>
       <figure><img src="/img/go-out-map.webp" width="640" height="1308" loading="lazy" decoding="async" alt="Go Out's map of downtown Toronto, with venues marked around King Street West."></figure>
       <figure><img src="/img/go-out-venue.webp" width="640" height="1196" loading="lazy" decoding="async" alt="A venue in Go Out: Isabelle's, marked quiet right now, with buttons to go tonight or make a plan."></figure>
@@ -1488,9 +1488,9 @@ void main(){
       o=vec4(mix(e,ma,mars)*fall,(.26+.14*t)*smoothstep(0.,.03,hg-c.y));return;
     }
   }
-  /* sun and stars. The stars only where the sky has no words in it */
+  /* sun and stars. The stars only where the sky has no words in it. The sun hangs lower on a desktop, clear of the offline bar */
   if(mars>.5&&f.x>box.x){
-    vec2 sun=floor((box.xy+box.zw-tall*vec2(.05,.03))/G);
+    vec2 sun=floor((box.xy+box.zw-tall*vec2(.05,box.x>tall*.2?.1:.03))/G);
     if(length(cell-sun)<max(2.,floor(tall*.042/G+.5))+.3)o=vec4(1.,.84,.66,.42);
     else if(f.y<box.y+box.w+tall*.04&&h2(cell)>.987)o=vec4(.62,.46,.4,.16);
   }
