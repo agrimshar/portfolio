@@ -289,7 +289,10 @@ def describe(n):
     """For search results and link previews: the note itself, from the picked sentence on."""
     text = " ".join(n["paras"])
     text = text[text.index(n["tease"]):]
-    return text if len(text) <= 155 else text[:155].rsplit(" ", 1)[0].rstrip(",.;") + "..."
+    if len(text) <= 155:
+        return text
+    whole = [m.end() for m in re.finditer(r"[.!?](?= )", text[:156]) if m.end() >= 70]  # stop at the end of a sentence if one ends in time
+    return text[:whole[-1]] if whole else text[:155].rsplit(" ", 1)[0].rstrip(",.;") + "..."
 
 def home_menu(home):
     """The links in the home page's menu, pointed back at the home page."""
@@ -331,7 +334,7 @@ def index_page(notes, menu):
 %s
     </div>
   </article>''' % (n["iso"], n["iso"], n["iso"], n["label"], paragraphs(n, "      ")) for n in notes)
-    return fill(SHELL, TITLE="Notes by Agrim Sharma", DESC="Dated notes by Agrim Sharma on local AI models, building with AI, and what he is making.",
+    return fill(SHELL, TITLE="Notes by Agrim Sharma", DESC="My notes on local AI models, building with AI, and what I'm making.",
                 TYPE="website", HEAD="", KEYS="", URL=SITE + "/notes/", NAV=menu, MAIN=main)
 
 # ---- writing it all out
