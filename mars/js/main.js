@@ -1,4 +1,4 @@
-import { lightDelay, position, spell } from './delay.js';
+import { lightDelay, spell } from './delay.js';
 import { GLYPH } from './glyphs.js';
 import { sound } from './sound.js';
 import './kit.js';
@@ -10,17 +10,17 @@ import('./steps.js').catch(() => {}); // the timeline is finished without it, so
 $$('.switches button').forEach(b => b.firstElementChild.innerHTML = GLYPH[b.dataset.k]);
 $('#map i').innerHTML = GLYPH.vision; $('#drop i').innerHTML = GLYPH.mesh; $('#sound').innerHTML = GLYPH.sound; $('#exit').innerHTML = $('#find button').innerHTML = GLYPH.close;
 $('#sound').setAttribute('aria-pressed', sound.on); $('#sound').onclick = e => { const v = !sound.on; sound.set(v); e.currentTarget.setAttribute('aria-pressed', v); if (v) sound.tap(); };
-$('#copy').onclick = async e => { const b = e.currentTarget; b.style.minWidth = b.offsetWidth + 'px'; try { await navigator.clipboard.writeText($('#mail').textContent); b.textContent = 'Email copied'; } catch { getSelection().selectAllChildren($('#mail')); b.textContent = 'Email selected'; } setTimeout(() => b.textContent = 'Copy my email', 2200); };
+{ // the same green tick as the copy buttons on the home page
+  const b = $('#copy'), said = $('#copySaid'), words = $('#copy .cp-b span'); let t = 0;
+  const show = ok => { clearTimeout(t); b.style.minWidth = b.offsetWidth + 'px'; b.classList.remove('copied', 'shown'); void b.offsetWidth; b.classList.add(ok ? 'copied' : 'shown'); said.textContent = words.textContent = ok ? 'Email copied' : 'Email selected'; t = setTimeout(() => { b.classList.remove('copied', 'shown'); said.textContent = ''; }, 2300); };
+  b.onclick = async () => { try { await navigator.clipboard.writeText($('#mail').textContent); show(true); } catch { getSelection().selectAllChildren($('#mail')); show(false); } };
+}
 
 // ---- the dot that is really travelling at the speed of light
 { const d = lightDelay(), t0 = Date.now(), trip = $('#trip'), p = $('#light'), one = spell(d); let last = '';
   const run = () => { const s = (Date.now() - t0) / 1000, back = s > d, k = back ? Math.min(1, (s - d) / d) : s / d; trip.style.setProperty('--at', k.toFixed(5)); trip.classList.toggle('back', back);
     const say = !back ? `This dot left Earth when you opened the page. It's moving at the speed of light, and it still needs ${spell(d - s)} to get to Mars.` : k < 1 ? `Your dot reached Mars after ${one}. Now you're waiting for the answer to come back.` : `There and back in ${spell(d * 2)}. That's one question.`; if (say !== last) p.textContent = last = say; };
   if (trip && p) { run(); setInterval(run, 1000); } }
-
-// ---- the little solar system, with both planets where they are today
-if ($('#wait')) { const T = (Date.now() / 864e5 - 10957.5) / 36525, a = -80 * Math.PI / 180, put = n => { const [x, y] = position(n, T), p = [180 + 98 * (x * Math.cos(a) - y * Math.sin(a)), 108 + 49 * (x * Math.sin(a) + y * Math.cos(a))].map(v => v.toFixed(1)), c = $('#now-' + n); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); return p.join(' '); };
-  $('#ray').setAttribute('d', `M${put('earth')} ${put('mars')}`); $('#wait').textContent = `Today it's ${spell(lightDelay()).replace(' ', '\u00a0')} each way.`; }
 
 // ---- take a part away and see what the rover does. The words work even when the picture can't.
 let world, game, studio;
