@@ -5,7 +5,7 @@
 @font-face{font-family:"Martian Mono";src:url(/fonts/martian-mono.woff2) format("woff2");font-weight:300 600;font-display:swap}
 :root{
   --void:#0c0b0a; --bone:#f3efe9; --ink:#2a120a; --oxide:#e4572e; --oxide-bright:#ff7a4d;
-  --sky:#f3d2b4; --sand:#e9b48c; --signal:#a9dcf0; --earth:#7fa6b8; --ash:#a39b92; --rule:#2c2723;
+  --sky:#f3d2b4; --sand:#e9b48c; --signal:#a9dcf0; --earth:#7fa6b8; --go:#6fd58e; --ash:#a39b92; --rule:#2c2723;
   --sans:"Host Grotesk","Helvetica Neue",Arial,sans-serif; --mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
   --pad:max(clamp(20px,5vw,72px),env(safe-area-inset-left,0px),50vw - 780px); /* past 1700px the words stay in one column and only the colour runs on */
    --r:12px; --spring:cubic-bezier(.2,1.4,.4,1);
@@ -186,19 +186,6 @@ header .name:hover svg{transform:translateX(-4px)}
 .switches [aria-pressed=false]{transform:translateY(5px);background:#d99f75;color:#5a2d16;text-decoration:line-through;text-decoration-thickness:2px}
 .verdict{grid-area:v;margin-top:34px;min-height:5.6em;max-width:19em;font-size:clamp(19px,1.6vw,23px);line-height:1.38;letter-spacing:-.012em;text-wrap:pretty}
 
-/* ---- what's real */
-.honest{background:var(--bone);padding:clamp(72px,11vh,132px) var(--pad)}
-.honest ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(20px,2.4vw,36px);margin-top:clamp(36px,6vh,60px)}
-.honest p{margin-top:20px;font-size:clamp(18px,1.5vw,22px);line-height:1.4;letter-spacing:-.012em;max-width:21em;text-wrap:pretty}
-.honest svg{display:block;width:100%;height:auto;border-radius:18px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.orbits{background:var(--void)}.route{background:var(--sky)}.radio{background:var(--signal)}
-.orbits ellipse{stroke:#6e655c;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.sun{fill:var(--sand)}#now-earth{fill:var(--earth)}#now-mars{fill:var(--oxide)}
-.guess{stroke:var(--ink);stroke-dasharray:0 8}.way{stroke:var(--oxide);stroke-width:4}
-.orbits .way{stroke:var(--signal);stroke-width:3;stroke-dasharray:0 7}
-.route .rock{fill:#dc9f78}.radio .rock{fill:#6fb0cb}
-.post,.route circle,.radio circle{fill:var(--bone);stroke:var(--ink)}
-
 /* ---- progress, footer */
 .progress{background:var(--oxide);color:var(--void);padding:clamp(72px,11vh,132px) var(--pad);overflow-x:clip}
 .progress .lede{margin-top:24px}
@@ -248,6 +235,23 @@ footer .row a.mono{color:var(--bone);min-height:44px;display:inline-flex;align-i
 .other a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .other b+span{margin-top:8px;font-size:16px;line-height:1.4;color:var(--ash);text-wrap:balance}
 footer>p{margin:24px 0 30px;font-size:clamp(18px,1.700vw,22px);max-width:27em;color:var(--ash);text-wrap:balance}
+/* the copy button says so in green, like the ones on the home page: the label swaps to a drawn tick, with one ring */
+#copy{position:relative}
+.cp-stack{display:inline-grid;align-items:center;justify-items:center}
+.cp-stack>span{grid-area:1/1;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:transform .4s cubic-bezier(.2,1.5,.4,1),opacity .18s}
+.cp-b{opacity:0;transform:translateY(80%) scale(.8)}
+.cp-b svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16}
+.copied .cp-a,.shown .cp-a{opacity:0;transform:translateY(-80%) scale(.8)}
+.copied .cp-b,.shown .cp-b{opacity:1;transform:none}
+.shown .cp-b svg{display:none}
+.copied .cp-b svg{animation:cpTick .38s .1s cubic-bezier(.6,0,.2,1) forwards,cpPop .45s .1s cubic-bezier(.2,1.8,.4,1) backwards}
+#copy.copied{background:#161412;color:var(--go);box-shadow:inset 0 0 0 1.5px var(--go),0 4px 0 #2f6b43}
+#copy.copied:active{box-shadow:inset 0 0 0 1.5px var(--go)}
+#copy.copied::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1.5px solid var(--go);pointer-events:none;animation:cpRing .7s ease-out forwards}
+@keyframes cpTick{to{stroke-dashoffset:0}}
+@keyframes cpPop{from{transform:scale(.3) rotate(-20deg)}}
+@keyframes cpRing{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.3,1.9)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 footer .links{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:clamp(36px,6vh,64px)}
 footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weight:400;text-underline-offset:4px}
 
@@ -308,7 +312,6 @@ footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weig
   .band{grid-template:none/minmax(0,1fr)}
   .trio .stage{width:calc(100% + var(--pad)*2);margin:0 calc(var(--pad)*-1)}
   .band dl{grid-template:none/minmax(0,1fr);margin-top:4px}
-  .honest ul{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){.kit .type,.bits{grid-template-columns:minmax(0,1fr)}.bits{gap:18px}.bits h3{margin-top:26px}.paint{grid-template-columns:repeat(6,minmax(0,1fr))}.paint button{grid-column:span 2;height:128px;padding:12px}.paint button:nth-child(1){grid-column:span 6;height:190px}.marks{grid-template-columns:minmax(0,1fr)}.marks button{grid-template-columns:96px 1fr;align-items:center}.kit .top canvas{width:calc(100% + var(--pad)*2);margin-inline:calc(var(--pad)*-1);height:300px}.keys button{flex:1 0 58px;height:112px}}
 @media (max-width:620px){
@@ -329,4 +332,5 @@ footer .links>*{min-height:44px;display:inline-flex;align-items:center;font-weig
 @media (max-width:350px){.intro .btn{padding:0 15px}}
 @media (max-height:560px) and (orientation:landscape){.hero{min-height:340px}.foot{grid-template-columns:minmax(0,1fr) auto}.dock{grid-row:1}.tools{grid-column:2;grid-row:1;flex-direction:column;gap:8px}.dock p{line-height:1.3}.intro{top:60px}.intro h1{font-size:12vh}.dock p{font-size:16px}.dock{padding-block:12px}.dock>i{top:11px;width:28px}.find{left:auto;right:var(--edge);width:320px;padding:14px 18px}.find h3{font-size:18px}.find p{margin-top:5px;font-size:14px;line-height:1.4}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (forced-colors:active){.btn,.tool,.switches button{border:1px solid}.trip i,.honest svg{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.cp-b svg{stroke-dashoffset:0}#copy.copied::after{display:none}}
+@media (forced-colors:active){.btn,.tool,.switches button{border:1px solid}.trip i{forced-color-adjust:none}}
